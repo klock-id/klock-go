@@ -12,6 +12,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/klock-id/klock-go/internal/sdk"
 	"github.com/oapi-codegen/runtime"
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
@@ -1430,6 +1431,8 @@ func NewListAPIKeysRequest(server string) (*http.Request, error) {
 		return nil, err
 	}
 
+	sdk.SetHeader(req)
+
 	return req, nil
 }
 
@@ -1469,6 +1472,7 @@ func NewCreateAPIKeyRequestWithBody(server string, contentType string, body io.R
 	}
 
 	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -1503,6 +1507,8 @@ func NewRevokeAPIKeyRequest(server string, id ResourceID) (*http.Request, error)
 	if err != nil {
 		return nil, err
 	}
+
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -1570,6 +1576,8 @@ func NewListAuditLogsRequest(server string, params *ListAuditLogsParams) (*http.
 		return nil, err
 	}
 
+	sdk.SetHeader(req)
+
 	return req, nil
 }
 
@@ -1596,6 +1604,8 @@ func NewListBrokersRequest(server string) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -1630,6 +1640,8 @@ func NewDeleteBrokerRequest(server string, brokerSlug string) (*http.Request, er
 	if err != nil {
 		return nil, err
 	}
+
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -1677,6 +1689,7 @@ func NewSaveBrokerRequestWithBody(server string, brokerSlug string, contentType 
 	}
 
 	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -1704,6 +1717,8 @@ func NewListClientsRequest(server string) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -1744,6 +1759,7 @@ func NewCreateClientRequestWithBody(server string, contentType string, body io.R
 	}
 
 	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -1778,6 +1794,8 @@ func NewDeleteClientRequest(server string, id ResourceID) (*http.Request, error)
 	if err != nil {
 		return nil, err
 	}
+
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -1825,6 +1843,7 @@ func NewUpdateClientRequestWithBody(server string, id ResourceID, contentType st
 	}
 
 	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -1860,6 +1879,8 @@ func NewRotateClientSecretRequest(server string, id ResourceID) (*http.Request, 
 		return nil, err
 	}
 
+	sdk.SetHeader(req)
+
 	return req, nil
 }
 
@@ -1893,6 +1914,8 @@ func NewCancelInviteRequest(server string, id ResourceID) (*http.Request, error)
 	if err != nil {
 		return nil, err
 	}
+
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -1928,6 +1951,8 @@ func NewRemoveMemberRequest(server string, id ResourceID) (*http.Request, error)
 		return nil, err
 	}
 
+	sdk.SetHeader(req)
+
 	return req, nil
 }
 
@@ -1954,6 +1979,8 @@ func NewListOrganizationsRequest(server string) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -1994,6 +2021,7 @@ func NewCreateOrganizationRequestWithBody(server string, contentType string, bod
 	}
 
 	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -2041,6 +2069,7 @@ func NewInviteMemberRequestWithBody(server string, id ResourceID, contentType st
 	}
 
 	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -2088,6 +2117,7 @@ func NewSetMemberRequestWithBody(server string, id ResourceID, contentType strin
 	}
 
 	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -2115,6 +2145,8 @@ func NewListRolesRequest(server string) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -2155,6 +2187,7 @@ func NewCreateRoleRequestWithBody(server string, contentType string, body io.Rea
 	}
 
 	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -2189,6 +2222,8 @@ func NewDeleteRoleRequest(server string, id ResourceID) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -2236,6 +2271,7 @@ func NewUpdateRoleRequestWithBody(server string, id ResourceID, contentType stri
 	}
 
 	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -2263,6 +2299,8 @@ func NewGetSecurityRequest(server string) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -2303,6 +2341,7 @@ func NewUpdateSecurityRequestWithBody(server string, contentType string, body io
 	}
 
 	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -2330,6 +2369,8 @@ func NewRotateSigningKeyRequest(server string) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -2365,6 +2406,8 @@ func NewRevokeSessionRequest(server string, id ResourceID) (*http.Request, error
 		return nil, err
 	}
 
+	sdk.SetHeader(req)
+
 	return req, nil
 }
 
@@ -2392,6 +2435,8 @@ func NewAdminTenantsRequest(server string) (*http.Request, error) {
 		return nil, err
 	}
 
+	sdk.SetHeader(req)
+
 	return req, nil
 }
 
@@ -2418,6 +2463,8 @@ func NewListUsersRequest(server string) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -2465,6 +2512,7 @@ func NewUpdateUserRequestWithBody(server string, id ResourceID, contentType stri
 	}
 
 	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -2500,6 +2548,8 @@ func NewListSessionsRequest(server string, id ResourceID) (*http.Request, error)
 		return nil, err
 	}
 
+	sdk.SetHeader(req)
+
 	return req, nil
 }
 
@@ -2526,6 +2576,8 @@ func NewListWebhooksRequest(server string) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -2566,6 +2618,7 @@ func NewCreateWebhookRequestWithBody(server string, contentType string, body io.
 	}
 
 	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -2600,6 +2653,8 @@ func NewDeleteWebhookRequest(server string, id ResourceID) (*http.Request, error
 	if err != nil {
 		return nil, err
 	}
+
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -2647,6 +2702,7 @@ func NewUpdateWebhookRequestWithBody(server string, id ResourceID, contentType s
 	}
 
 	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -2682,6 +2738,8 @@ func NewRotateWebhookSecretRequest(server string, id ResourceID) (*http.Request,
 		return nil, err
 	}
 
+	sdk.SetHeader(req)
+
 	return req, nil
 }
 
@@ -2708,6 +2766,8 @@ func NewListTenantsRequest(server string) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -2748,6 +2808,7 @@ func NewCreateTenantRequestWithBody(server string, contentType string, body io.R
 	}
 
 	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -2782,6 +2843,8 @@ func NewDeleteTenantRequest(server string, id ResourceID) (*http.Request, error)
 	if err != nil {
 		return nil, err
 	}
+
+	sdk.SetHeader(req)
 
 	return req, nil
 }
@@ -2829,6 +2892,7 @@ func NewUpdateTenantRequestWithBody(server string, id ResourceID, contentType st
 	}
 
 	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
 
 	return req, nil
 }

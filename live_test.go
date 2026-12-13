@@ -2,13 +2,18 @@ package klock_test
 
 import (
 	"bytes"
+	"crypto/ed25519"
+	"encoding/base64"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"strings"
 	"testing"
 
+	"github.com/golang-jwt/jwt/v5"
 	klock "github.com/klock-id/klock-go"
+	"github.com/klock-id/klock-go/internal/sdk"
 )
 
 // TestLiveSmoke authorizes a real klockd access token through the middleware.
@@ -27,7 +32,13 @@ func TestLiveSmoke(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	resp, err := http.Post(base+"/t/default/auth/signin", "application/json", bytes.NewReader(body))
+	signin, err := http.NewRequestWithContext(t.Context(), http.MethodPost, base+"/t/default/auth/signin", bytes.NewReader(body))
+	if err != nil {
+		t.Fatal(err)
+	}
+	signin.Header.Set("Content-Type", "application/json")
+	sdk.SetHeader(signin)
+	resp, err := http.DefaultClient.Do(signin)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -58,6 +69,20 @@ func TestLiveSmoke(t *testing.T) {
 	}
 	if code := serve(auth(plain), tokens.AccessToken); code != http.StatusNoContent {
 		t.Fatalf("RequireAuth denied a live token: %d", code)
+	}
+	// RequireAuth just verified the token. Confirm the live stack used
+	// Ed25519 and that changing only the signature invalidates the session.
+	token, parts, err := jwt.NewParser().ParseUnverified(tokens.AccessToken, &klock.Claims{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if token.Method != jwt.SigningMethodEdDSA || len(token.Signature) != ed25519.SignatureSize {
+		t.Fatalf("expected an Ed25519 access token, got %s", token.Method.Alg())
+	}
+	token.Signature[0] ^= 1
+	parts[2] = base64.RawURLEncoding.EncodeToString(token.Signature)
+	if code := serve(auth(plain), strings.Join(parts, ".")); code != http.StatusUnauthorized {
+		t.Fatalf("RequireAuth accepted a tampered signature: %d", code)
 	}
 	if code := serve(auth(plain), ""); code != http.StatusUnauthorized {
 		t.Fatalf("RequireAuth accepted an anonymous request: %d", code)

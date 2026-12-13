@@ -19,6 +19,7 @@ func TestConcurrentRollover(t *testing.T) {
 	started, release := make(chan struct{}), make(chan struct{})
 	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		checkSDKHeader(t, r)
 		switch calls.Add(1) {
 		case 1:
 			publish(w, old)
@@ -95,6 +96,36 @@ func TestConcurrentRollover(t *testing.T) {
 		t.Fatalf("unexpected refresh count across failed fetch: %d", n)
 	}
 	check("new", nil, now.Add(time.Hour))
+}
+
+func TestJWKSConditionalRevalidation(t *testing.T) {
+	body, _ := edKey(t, "stable")
+	const tag = `"stable-set"`
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Cache-Control") != "no-cache" {
+			t.Error("JWKS refresh must revalidate through intermediaries")
+		}
+		switch r.Header.Get("If-None-Match") {
+		case "":
+			w.Header().Set("ETag", tag)
+			publish(w, body)
+		case tag:
+			w.WriteHeader(http.StatusNotModified)
+		default:
+			t.Errorf("unexpected ETag %q", r.Header.Get("If-None-Match"))
+			w.WriteHeader(http.StatusBadRequest)
+		}
+	}))
+	defer server.Close()
+
+	cache := &keyCache{url: server.URL}
+	now := time.Now()
+	if _, ok := cache.lookup(t.Context(), "stable", now); !ok {
+		t.Fatal("initial JWKS lookup failed")
+	}
+	if _, ok := cache.lookup(t.Context(), "stable", now.Add(time.Hour)); !ok {
+		t.Fatal("304 did not renew the existing key set")
+	}
 }
 
 func waitForRefresh(t *testing.T, ctx context.Context, cache *keyCache) {
