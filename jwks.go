@@ -10,12 +10,12 @@ import (
 	"math/big"
 	"net"
 	"net/http"
-	"net/url"
 	"slices"
 	"sync"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
+	"github.com/klock-id/klock-go/internal/sdk"
 )
 
 type verificationKey struct {
@@ -28,6 +28,7 @@ type keyCache struct {
 
 	mu          sync.Mutex
 	keys        map[string]verificationKey
+	etag        string
 	expires     time.Time
 	nextRefresh time.Time
 	loading     chan struct{}
@@ -56,7 +57,7 @@ func (c *keyCache) lookup(ctx context.Context, kid string, now time.Time) (verif
 	if c.loading == nil && !now.Before(c.nextRefresh) {
 		c.loading = make(chan struct{})
 		c.nextRefresh = now.Add(10 * time.Second)
-		go c.refresh(kid, !fresh, now)
+		go c.refresh(kid, c.etag, !fresh, now)
 	}
 	done := c.loading
 	c.mu.Unlock()
@@ -78,15 +79,18 @@ func (c *keyCache) lookup(ctx context.Context, kid string, now time.Time) (verif
 	}
 }
 
-func (c *keyCache) refresh(kid string, cold bool, now time.Time) {
-	keys := fetchKeys(c.url)
+func (c *keyCache) refresh(kid, etag string, cold bool, now time.Time) {
+	keys, newTag, unchanged := fetchKeys(c.url, etag)
 	c.mu.Lock()
-	if keys != nil {
-		c.keys = keys
+	if keys != nil || unchanged {
+		if keys != nil {
+			c.keys = keys
+			c.etag = newTag
+		}
 		c.expires = now.Add(time.Hour) // Klock's JWKS max-age
 		// A successful initial hit isn't an unknown-kid refresh. Allow an
 		// immediate rollover, but throttle an initial miss like any other.
-		if _, hit := keys[kid]; cold && hit {
+		if _, hit := c.keys[kid]; cold && hit {
 			c.nextRefresh = time.Time{}
 		}
 	}
@@ -102,45 +106,59 @@ var jwksClient = &http.Client{
 	},
 }
 
-// A nil result preserves the last successful set until its expiry. A published
-// empty set, by contrast, immediately retires every cached key.
-func fetchKeys(endpoint string) map[string]verificationKey {
-	u, err := url.Parse(endpoint)
-	if err != nil || u.Hostname() == "" || u.User != nil || u.Fragment != "" {
-		return nil
+// A failed fetch preserves the last successful set until its expiry, whereas
+// an explicit empty set removes every key. A 304 renews only a known set.
+func fetchKeys(endpoint, etag string) (map[string]verificationKey, string, bool) {
+	req, err := http.NewRequest(http.MethodGet, endpoint, nil)
+	if err != nil {
+		return nil, "", false
+	}
+	u := req.URL
+	if u.Hostname() == "" || u.User != nil || u.Fragment != "" {
+		return nil, "", false
 	}
 	if u.Scheme != "https" && !(u.Scheme == "http" && (u.Hostname() == "localhost" || net.ParseIP(u.Hostname()).IsLoopback())) {
-		return nil
+		return nil, "", false
 	}
-	res, err := jwksClient.Get(endpoint)
+	// An unknown kid may indicate rotation even while an intermediary's
+	// cached set is fresh. Require revalidation against the origin.
+	req.Header.Set("Cache-Control", "no-cache")
+	if etag != "" {
+		req.Header.Set("If-None-Match", etag)
+	}
+	sdk.SetHeader(req)
+	res, err := jwksClient.Do(req)
 	if err != nil {
-		return nil
+		return nil, "", false
 	}
 	defer res.Body.Close()
+	if res.StatusCode == http.StatusNotModified {
+		return nil, "", etag != ""
+	}
 	if res.StatusCode != http.StatusOK {
-		return nil
+		return nil, "", false
 	}
 	const maxSize = 1 << 20
 	body, err := io.ReadAll(io.LimitReader(res.Body, maxSize+1))
 	if err != nil || len(body) > maxSize {
-		return nil
+		return nil, "", false
 	}
 	var set struct {
 		Keys []jwk `json:"keys"`
 	}
 	if json.Unmarshal(body, &set) != nil || set.Keys == nil {
-		return nil
+		return nil, "", false
 	}
 	keys := make(map[string]verificationKey, len(set.Keys))
 	for _, k := range set.Keys {
 		if _, duplicate := keys[k.Kid]; duplicate {
-			return nil
+			return nil, "", false
 		}
 		if key := k.decode(); key.key != nil {
 			keys[k.Kid] = key
 		}
 	}
-	return keys
+	return keys, res.Header.Get("ETag"), false
 }
 
 type jwk struct {

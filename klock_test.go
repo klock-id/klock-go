@@ -14,7 +14,41 @@ import (
 
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/google/uuid"
+	"github.com/klock-id/klock-go/client"
 )
+
+func checkSDKHeader(t *testing.T, r *http.Request) {
+	t.Helper()
+	if values := r.Header.Values("X-Klock-SDK"); len(values) != 1 || values[0] != "klock-go/0.1.0" {
+		t.Errorf("%s %s: X-Klock-SDK = %q", r.Method, r.URL.Path, values)
+	}
+}
+
+func TestClientSDKHeader(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		checkSDKHeader(t, r)
+		w.WriteHeader(http.StatusNoContent)
+	}))
+	defer server.Close()
+
+	admin, err := client.NewClient(server.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	res, err := admin.ListUsers(t.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	res.Body.Close()
+
+	ops, err := client.NewClientWithResponses(server.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := ops.CreateTenantWithResponse(t.Context(), client.CreateTenantJSONRequestBody{}); err != nil {
+		t.Fatal(err)
+	}
+}
 
 func edKey(t *testing.T, kid string) (map[string]string, ed25519.PrivateKey) {
 	t.Helper()
