@@ -1,4 +1,4 @@
-module github.com/waynehuang/klock-go
+module github.com/klock-id/klock-go
 
 go 1.26.0
 
