@@ -8,7 +8,7 @@ import (
 	"os"
 	"testing"
 
-	klock "github.com/waynehuang/klock-go"
+	klock "github.com/klock-id/klock-go"
 )
 
 // TestLiveSmoke authorizes a real klockd access token through the middleware.
