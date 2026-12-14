@@ -7,8 +7,7 @@ additional-imports:
   - package: github.com/klock-id/klock-go/internal/sdk
 output-options:
   include-tags: [Admin, InternalOps]
-  # These operations have no OpenAPI header parameters. Set the SDK default
-  # in the request builder, before any caller-supplied request editors.
+  # Keep the generated client on the Go 1.22-compatible runtime and apply
+  # X-Klock-SDK before caller-supplied request editors.
   user-templates:
-    client.headerParams: |
-      sdk.SetHeader(req)
+    client.tmpl: ./client.tmpl
