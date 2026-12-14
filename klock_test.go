@@ -1,6 +1,7 @@
 package klock
 
 import (
+	"context"
 	"crypto/ed25519"
 	"crypto/rand"
 	"crypto/rsa"
@@ -35,7 +36,7 @@ func TestClientSDKHeader(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	res, err := admin.ListUsers(t.Context())
+	res, err := admin.ListUsers(context.Background())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -45,7 +46,7 @@ func TestClientSDKHeader(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := ops.CreateTenantWithResponse(t.Context(), client.CreateTenantJSONRequestBody{}); err != nil {
+	if _, err := ops.CreateTenantWithResponse(context.Background(), client.CreateTenantJSONRequestBody{}); err != nil {
 		t.Fatal(err)
 	}
 }
