@@ -2,6 +2,7 @@ package klock_test
 
 import (
 	"bytes"
+	"context"
 	"crypto/ed25519"
 	"encoding/base64"
 	"encoding/json"
@@ -32,7 +33,7 @@ func TestLiveSmoke(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	signin, err := http.NewRequestWithContext(t.Context(), http.MethodPost, base+"/t/default/auth/signin", bytes.NewReader(body))
+	signin, err := http.NewRequestWithContext(context.Background(), http.MethodPost, base+"/t/default/auth/signin", bytes.NewReader(body))
 	if err != nil {
 		t.Fatal(err)
 	}

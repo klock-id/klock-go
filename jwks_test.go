@@ -17,7 +17,7 @@ func TestConcurrentRollover(t *testing.T) {
 	next, nextKey := edKey(t, "new")
 	var calls atomic.Int32
 	started, release := make(chan struct{}), make(chan struct{})
-	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		checkSDKHeader(t, r)
 		switch calls.Add(1) {
@@ -52,7 +52,11 @@ func TestConcurrentRollover(t *testing.T) {
 	concurrent := func(f func(int)) {
 		var wg sync.WaitGroup
 		for i := range 32 {
-			wg.Go(func() { f(i) })
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+				f(i)
+			}()
 		}
 		wg.Wait()
 	}
@@ -120,10 +124,10 @@ func TestJWKSConditionalRevalidation(t *testing.T) {
 
 	cache := &keyCache{url: server.URL}
 	now := time.Now()
-	if _, ok := cache.lookup(t.Context(), "stable", now); !ok {
+	if _, ok := cache.lookup(context.Background(), "stable", now); !ok {
 		t.Fatal("initial JWKS lookup failed")
 	}
-	if _, ok := cache.lookup(t.Context(), "stable", now.Add(time.Hour)); !ok {
+	if _, ok := cache.lookup(context.Background(), "stable", now.Add(time.Hour)); !ok {
 		t.Fatal("304 did not renew the existing key set")
 	}
 }
