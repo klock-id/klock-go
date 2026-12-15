@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: write
+      # git-cliff links (#N) commit references through the pulls API.
+      pull-requests: read
     env:
       INPUT_TAG: ${{ inputs.tag }}
       REF: ${{ github.ref }}
