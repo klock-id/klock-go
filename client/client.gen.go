@@ -40,6 +40,13 @@ const (
 	TenantInfoStatusSuspended TenantInfoStatus = "suspended"
 )
 
+// Defines values for UserImportResultResultsStatus.
+const (
+	UserImportResultResultsStatusCreated         UserImportResultResultsStatus = "created"
+	UserImportResultResultsStatusError           UserImportResultResultsStatus = "error"
+	UserImportResultResultsStatusSkippedExisting UserImportResultResultsStatus = "skipped_existing"
+)
+
 // Defines values for WebhookInputStatus.
 const (
 	WebhookInputStatusActive   WebhookInputStatus = "active"
@@ -50,6 +57,11 @@ const (
 const (
 	UpdateTenantJSONBodyStatusActive    UpdateTenantJSONBodyStatus = "active"
 	UpdateTenantJSONBodyStatusSuspended UpdateTenantJSONBodyStatus = "suspended"
+)
+
+// Defines values for CreateTenantApiKeysJSONBodyScopes.
+const (
+	KlockAdmin CreateTenantApiKeysJSONBodyScopes = "klock.admin"
 )
 
 // AdminAPIKey defines model for AdminAPIKey.
@@ -174,9 +186,12 @@ type ClientInput struct {
 
 // ErrorResponse defines model for ErrorResponse.
 type ErrorResponse struct {
-	Code    string `json:"code"`
-	Message string `json:"message"`
-	TraceId string `json:"trace_id"`
+	Code string `json:"code"`
+
+	// LinkToken Signed short-lived token attaching a pending broker identity
+	LinkToken *string `json:"linkToken,omitempty"`
+	Message   string  `json:"message"`
+	TraceId   string  `json:"trace_id"`
 }
 
 // OrgInvite defines model for OrgInvite.
@@ -208,13 +223,17 @@ type Secret struct {
 
 // SecurityPolicy defines model for SecurityPolicy.
 type SecurityPolicy struct {
-	AllowedOrigins         []string `json:"allowedOrigins"`
-	BlockBreachedPasswords bool     `json:"blockBreachedPasswords"`
-	BotProvider            string   `json:"botProvider"`
-	BotSecret              *string  `json:"botSecret,omitempty"`
-	MaxConcurrentSessions  int      `json:"maxConcurrentSessions"`
-	SelfSignup             bool     `json:"selfSignup"`
-	SiteKey                string   `json:"siteKey"`
+	AllowedOrigins          []string `json:"allowedOrigins"`
+	AutoLinkVerifiedEmails  *bool    `json:"autoLinkVerifiedEmails,omitempty"`
+	BlockBreachedPasswords  bool     `json:"blockBreachedPasswords"`
+	BotProvider             string   `json:"botProvider"`
+	BotSecret               *string  `json:"botSecret,omitempty"`
+	MaxConcurrentSessions   int      `json:"maxConcurrentSessions"`
+	PreTokenWebhookFailOpen *bool    `json:"preTokenWebhookFailOpen,omitempty"`
+	PreTokenWebhookSecret   *string  `json:"preTokenWebhookSecret,omitempty"`
+	PreTokenWebhookUrl      *string  `json:"preTokenWebhookUrl,omitempty"`
+	SelfSignup              bool     `json:"selfSignup"`
+	SiteKey                 string   `json:"siteKey"`
 }
 
 // TenantInfo defines model for TenantInfo.
@@ -228,6 +247,33 @@ type TenantInfo struct {
 
 // TenantInfoStatus defines model for TenantInfo.Status.
 type TenantInfoStatus string
+
+// UserImportItem defines model for UserImportItem.
+type UserImportItem struct {
+	// Email Invalid addresses surface as per-item errors
+	Email         string `json:"email"`
+	EmailVerified *bool  `json:"email_verified,omitempty"`
+
+	// PasswordHash PHC or modular hash stored as-is
+	PasswordHash    *string                 `json:"password_hash,omitempty"`
+	PrivateMetadata *map[string]interface{} `json:"private_metadata,omitempty"`
+	PublicMetadata  *map[string]interface{} `json:"public_metadata,omitempty"`
+
+	// TotpSecret Base32 TOTP secret encrypted at rest
+	TotpSecret *string `json:"totp_secret,omitempty"`
+}
+
+// UserImportResult defines model for UserImportResult.
+type UserImportResult struct {
+	Results []struct {
+		Email   string                        `json:"email"`
+		Message *string                       `json:"message,omitempty"`
+		Status  UserImportResultResultsStatus `json:"status"`
+	} `json:"results"`
+}
+
+// UserImportResultResultsStatus defines model for UserImportResult.Results.Status.
+type UserImportResultResultsStatus string
 
 // UserPatch defines model for UserPatch.
 type UserPatch struct {
@@ -291,6 +337,11 @@ type SetMemberJSONBody struct {
 	UserId openapi_types.UUID `json:"userId"`
 }
 
+// ImportUsersJSONBody defines parameters for ImportUsers.
+type ImportUsersJSONBody struct {
+	Users []UserImportItem `json:"users"`
+}
+
 // UpdateTenantJSONBody defines parameters for UpdateTenant.
 type UpdateTenantJSONBody struct {
 	Status UpdateTenantJSONBodyStatus `json:"status"`
@@ -298,6 +349,16 @@ type UpdateTenantJSONBody struct {
 
 // UpdateTenantJSONBodyStatus defines parameters for UpdateTenant.
 type UpdateTenantJSONBodyStatus string
+
+// CreateTenantApiKeysJSONBody defines parameters for CreateTenantApiKeys.
+type CreateTenantApiKeysJSONBody struct {
+	Name   string                              `json:"name"`
+	Scopes []CreateTenantApiKeysJSONBodyScopes `json:"scopes"`
+	Secret string                              `json:"secret"`
+}
+
+// CreateTenantApiKeysJSONBodyScopes defines parameters for CreateTenantApiKeys.
+type CreateTenantApiKeysJSONBodyScopes string
 
 // CreateAPIKeyJSONRequestBody defines body for CreateAPIKey for application/json ContentType.
 type CreateAPIKeyJSONRequestBody CreateAPIKeyJSONBody
@@ -329,6 +390,9 @@ type UpdateRoleJSONRequestBody = RoleInput
 // UpdateSecurityJSONRequestBody defines body for UpdateSecurity for application/json ContentType.
 type UpdateSecurityJSONRequestBody = SecurityPolicy
 
+// ImportUsersJSONRequestBody defines body for ImportUsers for application/json ContentType.
+type ImportUsersJSONRequestBody ImportUsersJSONBody
+
 // UpdateUserJSONRequestBody defines body for UpdateUser for application/json ContentType.
 type UpdateUserJSONRequestBody = UserPatch
 
@@ -343,6 +407,9 @@ type CreateTenantJSONRequestBody = TenantInfo
 
 // UpdateTenantJSONRequestBody defines body for UpdateTenant for application/json ContentType.
 type UpdateTenantJSONRequestBody UpdateTenantJSONBody
+
+// CreateTenantApiKeysJSONRequestBody defines body for CreateTenantApiKeys for application/json ContentType.
+type CreateTenantApiKeysJSONRequestBody CreateTenantApiKeysJSONBody
 
 // RequestEditorFn  is the function signature for the RequestEditor callback function
 type RequestEditorFn func(ctx context.Context, req *http.Request) error
@@ -527,6 +594,11 @@ type ClientInterface interface {
 	// ListUsers request
 	ListUsers(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ImportUsersWithBody request with any body
+	ImportUsersWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	ImportUsers(ctx context.Context, body ImportUsersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// UpdateUserWithBody request with any body
 	UpdateUserWithBody(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -569,6 +641,11 @@ type ClientInterface interface {
 	UpdateTenantWithBody(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	UpdateTenant(ctx context.Context, id ResourceID, body UpdateTenantJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateTenantApiKeysWithBody request with any body
+	CreateTenantApiKeysWithBody(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateTenantApiKeys(ctx context.Context, id ResourceID, body CreateTenantApiKeysJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 func (c *Client) ListAPIKeys(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -1027,6 +1104,30 @@ func (c *Client) ListUsers(ctx context.Context, reqEditors ...RequestEditorFn) (
 	return c.Client.Do(req)
 }
 
+func (c *Client) ImportUsersWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewImportUsersRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ImportUsers(ctx context.Context, body ImportUsersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewImportUsersRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) UpdateUserWithBody(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateUserRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -1209,6 +1310,30 @@ func (c *Client) UpdateTenantWithBody(ctx context.Context, id ResourceID, conten
 
 func (c *Client) UpdateTenant(ctx context.Context, id ResourceID, body UpdateTenantJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateTenantRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateTenantApiKeysWithBody(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateTenantApiKeysRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateTenantApiKeys(ctx context.Context, id ResourceID, body CreateTenantApiKeysJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateTenantApiKeysRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -2234,6 +2359,46 @@ func NewListUsersRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewImportUsersRequest calls the generic ImportUsers builder with application/json body
+func NewImportUsersRequest(server string, body ImportUsersJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewImportUsersRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewImportUsersRequestWithBody generates requests for ImportUsers with any type of body
+func NewImportUsersRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/admin/users/import")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewUpdateUserRequest calls the generic UpdateUser builder with application/json body
 func NewUpdateUserRequest(server string, id ResourceID, body UpdateUserJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -2645,6 +2810,53 @@ func NewUpdateTenantRequestWithBody(server string, id ResourceID, contentType st
 	return req, nil
 }
 
+// NewCreateTenantApiKeysRequest calls the generic CreateTenantApiKeys builder with application/json body
+func NewCreateTenantApiKeysRequest(server string, id ResourceID, body CreateTenantApiKeysJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateTenantApiKeysRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewCreateTenantApiKeysRequestWithBody generates requests for CreateTenantApiKeys with any type of body
+func NewCreateTenantApiKeysRequestWithBody(server string, id ResourceID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/internal/v1/tenants/%s/api-keys", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 func (c *Client) applyEditors(ctx context.Context, req *http.Request, additionalEditors []RequestEditorFn) error {
 	for _, r := range c.RequestEditors {
 		if err := r(ctx, req); err != nil {
@@ -2792,6 +3004,11 @@ type ClientWithResponsesInterface interface {
 	// ListUsersWithResponse request
 	ListUsersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListUsersResponse, error)
 
+	// ImportUsersWithBodyWithResponse request with any body
+	ImportUsersWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ImportUsersResponse, error)
+
+	ImportUsersWithResponse(ctx context.Context, body ImportUsersJSONRequestBody, reqEditors ...RequestEditorFn) (*ImportUsersResponse, error)
+
 	// UpdateUserWithBodyWithResponse request with any body
 	UpdateUserWithBodyWithResponse(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateUserResponse, error)
 
@@ -2834,6 +3051,11 @@ type ClientWithResponsesInterface interface {
 	UpdateTenantWithBodyWithResponse(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateTenantResponse, error)
 
 	UpdateTenantWithResponse(ctx context.Context, id ResourceID, body UpdateTenantJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateTenantResponse, error)
+
+	// CreateTenantApiKeysWithBodyWithResponse request with any body
+	CreateTenantApiKeysWithBodyWithResponse(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateTenantApiKeysResponse, error)
+
+	CreateTenantApiKeysWithResponse(ctx context.Context, id ResourceID, body CreateTenantApiKeysJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateTenantApiKeysResponse, error)
 }
 
 type ListAPIKeysResponse struct {
@@ -3465,6 +3687,29 @@ func (r ListUsersResponse) StatusCode() int {
 	return 0
 }
 
+type ImportUsersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *UserImportResult
+	JSONDefault  *Error
+}
+
+// Status returns HTTPResponse.Status
+func (r ImportUsersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ImportUsersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type UpdateUserResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -3707,6 +3952,29 @@ func (r UpdateTenantResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r UpdateTenantResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CreateTenantApiKeysResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *Secret
+	JSONDefault  *Error
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateTenantApiKeysResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateTenantApiKeysResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -4045,6 +4313,23 @@ func (c *ClientWithResponses) ListUsersWithResponse(ctx context.Context, reqEdit
 	return ParseListUsersResponse(rsp)
 }
 
+// ImportUsersWithBodyWithResponse request with arbitrary body returning *ImportUsersResponse
+func (c *ClientWithResponses) ImportUsersWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ImportUsersResponse, error) {
+	rsp, err := c.ImportUsersWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseImportUsersResponse(rsp)
+}
+
+func (c *ClientWithResponses) ImportUsersWithResponse(ctx context.Context, body ImportUsersJSONRequestBody, reqEditors ...RequestEditorFn) (*ImportUsersResponse, error) {
+	rsp, err := c.ImportUsers(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseImportUsersResponse(rsp)
+}
+
 // UpdateUserWithBodyWithResponse request with arbitrary body returning *UpdateUserResponse
 func (c *ClientWithResponses) UpdateUserWithBodyWithResponse(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateUserResponse, error) {
 	rsp, err := c.UpdateUserWithBody(ctx, id, contentType, body, reqEditors...)
@@ -4182,6 +4467,23 @@ func (c *ClientWithResponses) UpdateTenantWithResponse(ctx context.Context, id R
 		return nil, err
 	}
 	return ParseUpdateTenantResponse(rsp)
+}
+
+// CreateTenantApiKeysWithBodyWithResponse request with arbitrary body returning *CreateTenantApiKeysResponse
+func (c *ClientWithResponses) CreateTenantApiKeysWithBodyWithResponse(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateTenantApiKeysResponse, error) {
+	rsp, err := c.CreateTenantApiKeysWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateTenantApiKeysResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateTenantApiKeysWithResponse(ctx context.Context, id ResourceID, body CreateTenantApiKeysJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateTenantApiKeysResponse, error) {
+	rsp, err := c.CreateTenantApiKeys(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateTenantApiKeysResponse(rsp)
 }
 
 // ParseListAPIKeysResponse parses an HTTP response from a ListAPIKeysWithResponse call
@@ -5003,6 +5305,39 @@ func ParseListUsersResponse(rsp *http.Response) (*ListUsersResponse, error) {
 	return response, nil
 }
 
+// ParseImportUsersResponse parses an HTTP response from a ImportUsersWithResponse call
+func ParseImportUsersResponse(rsp *http.Response) (*ImportUsersResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ImportUsersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UserImportResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseUpdateUserResponse parses an HTTP response from a UpdateUserWithResponse call
 func ParseUpdateUserResponse(rsp *http.Response) (*UpdateUserResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -5319,6 +5654,39 @@ func ParseUpdateTenantResponse(rsp *http.Response) (*UpdateTenantResponse, error
 	}
 
 	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateTenantApiKeysResponse parses an HTTP response from a CreateTenantApiKeysWithResponse call
+func ParseCreateTenantApiKeysResponse(rsp *http.Response) (*CreateTenantApiKeysResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateTenantApiKeysResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Secret
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest Error
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
