@@ -34,10 +34,25 @@ const (
 	Saml   BrokerProtocol = "saml"
 )
 
+// Defines values for SecurityPolicyMfaPolicy.
+const (
+	Optional       SecurityPolicyMfaPolicy = "optional"
+	RequiredAll    SecurityPolicyMfaPolicy = "required_all"
+	RequiredNonSso SecurityPolicyMfaPolicy = "required_non_sso"
+)
+
 // Defines values for TenantInfoStatus.
 const (
 	TenantInfoStatusActive    TenantInfoStatus = "active"
 	TenantInfoStatusSuspended TenantInfoStatus = "suspended"
+)
+
+// Defines values for UserImportItemPasswordAlgorithm.
+const (
+	Argon2id UserImportItemPasswordAlgorithm = "argon2id"
+	Bcrypt   UserImportItemPasswordAlgorithm = "bcrypt"
+	Pbkdf2   UserImportItemPasswordAlgorithm = "pbkdf2"
+	Scrypt   UserImportItemPasswordAlgorithm = "scrypt"
 )
 
 // Defines values for UserImportResultResultsStatus.
@@ -158,17 +173,20 @@ type AuditPage struct {
 
 // Broker defines model for Broker.
 type Broker struct {
-	AuthorizationUrl *string        `json:"authorizationUrl,omitempty"`
-	ClientId         *string        `json:"clientId,omitempty"`
-	ClientSecret     *string        `json:"clientSecret,omitempty"`
-	IdpMetadataXml   *string        `json:"idpMetadataXml,omitempty"`
-	Issuer           *string        `json:"issuer,omitempty"`
-	JwksUrl          *string        `json:"jwksUrl,omitempty"`
-	Protocol         BrokerProtocol `json:"protocol"`
-	Scopes           *[]string      `json:"scopes,omitempty"`
-	Slug             string         `json:"slug"`
-	TokenUrl         *string        `json:"tokenUrl,omitempty"`
-	UserInfoUrl      *string        `json:"userInfoUrl,omitempty"`
+	AuthorizationUrl *string `json:"authorizationUrl,omitempty"`
+	ClientId         *string `json:"clientId,omitempty"`
+	ClientSecret     *string `json:"clientSecret,omitempty"`
+
+	// EmailDomains Verified email domains routed to this broker for Home Realm Discovery
+	EmailDomains   *[]string      `json:"emailDomains,omitempty"`
+	IdpMetadataXml *string        `json:"idpMetadataXml,omitempty"`
+	Issuer         *string        `json:"issuer,omitempty"`
+	JwksUrl        *string        `json:"jwksUrl,omitempty"`
+	Protocol       BrokerProtocol `json:"protocol"`
+	Scopes         *[]string      `json:"scopes,omitempty"`
+	Slug           string         `json:"slug"`
+	TokenUrl       *string        `json:"tokenUrl,omitempty"`
+	UserInfoUrl    *string        `json:"userInfoUrl,omitempty"`
 }
 
 // BrokerProtocol defines model for Broker.Protocol.
@@ -217,6 +235,51 @@ type RoleInput struct {
 	Permissions []string `json:"permissions"`
 }
 
+// ScimGroup defines model for ScimGroup.
+type ScimGroup struct {
+	CreatedAt      time.Time           `json:"createdAt"`
+	DisplayName    string              `json:"displayName"`
+	ExternalId     *string             `json:"externalId,omitempty"`
+	Id             openapi_types.UUID  `json:"id"`
+	MemberCount    int                 `json:"memberCount"`
+	OrganizationId *openapi_types.UUID `json:"organizationId,omitempty"`
+	RoleId         *openapi_types.UUID `json:"roleId,omitempty"`
+	UpdatedAt      *time.Time          `json:"updatedAt,omitempty"`
+}
+
+// ScimGroupMappingInput defines model for ScimGroupMappingInput.
+type ScimGroupMappingInput struct {
+	OrganizationId *openapi_types.UUID `json:"organizationId,omitempty"`
+	RoleId         *openapi_types.UUID `json:"roleId,omitempty"`
+}
+
+// ScimToken defines model for ScimToken.
+type ScimToken struct {
+	CreatedAt      time.Time           `json:"createdAt"`
+	ExpiresAt      *time.Time          `json:"expiresAt,omitempty"`
+	Id             openapi_types.UUID  `json:"id"`
+	LastUsedAt     *time.Time          `json:"lastUsedAt,omitempty"`
+	Name           string              `json:"name"`
+	OrganizationId *openapi_types.UUID `json:"organizationId,omitempty"`
+	Prefix         string              `json:"prefix"`
+	RevokedAt      *time.Time          `json:"revokedAt,omitempty"`
+	RoleId         *openapi_types.UUID `json:"roleId,omitempty"`
+}
+
+// ScimTokenInput defines model for ScimTokenInput.
+type ScimTokenInput struct {
+	ExpiresAt      *time.Time          `json:"expiresAt,omitempty"`
+	Name           string              `json:"name"`
+	OrganizationId *openapi_types.UUID `json:"organizationId,omitempty"`
+	RoleId         *openapi_types.UUID `json:"roleId,omitempty"`
+}
+
+// ScimTokenSecret defines model for ScimTokenSecret.
+type ScimTokenSecret struct {
+	Secret string    `json:"secret"`
+	Token  ScimToken `json:"token"`
+}
+
 // Secret defines model for Secret.
 type Secret struct {
 	Secret string `json:"secret"`
@@ -224,17 +287,34 @@ type Secret struct {
 
 // SecurityPolicy defines model for SecurityPolicy.
 type SecurityPolicy struct {
-	AllowedOrigins          []string `json:"allowedOrigins"`
-	AutoLinkVerifiedEmails  *bool    `json:"autoLinkVerifiedEmails,omitempty"`
-	BlockBreachedPasswords  bool     `json:"blockBreachedPasswords"`
-	BotProvider             string   `json:"botProvider"`
-	BotSecret               *string  `json:"botSecret,omitempty"`
-	MaxConcurrentSessions   int      `json:"maxConcurrentSessions"`
-	PreTokenWebhookFailOpen *bool    `json:"preTokenWebhookFailOpen,omitempty"`
-	PreTokenWebhookSecret   *string  `json:"preTokenWebhookSecret,omitempty"`
-	PreTokenWebhookUrl      *string  `json:"preTokenWebhookUrl,omitempty"`
-	SelfSignup              bool     `json:"selfSignup"`
-	SiteKey                 string   `json:"siteKey"`
+	AllowedOrigins                []string `json:"allowedOrigins"`
+	AutoLinkVerifiedEmails        *bool    `json:"autoLinkVerifiedEmails,omitempty"`
+	BlockBreachedPasswords        bool     `json:"blockBreachedPasswords"`
+	BotProvider                   string   `json:"botProvider"`
+	BotSecret                     *string  `json:"botSecret,omitempty"`
+	CredentialIpRateLimit         *int     `json:"credentialIpRateLimit,omitempty"`
+	CredentialIpRateWindowSeconds *int     `json:"credentialIpRateWindowSeconds,omitempty"`
+	FailedLoginLimit              *int     `json:"failedLoginLimit,omitempty"`
+	FailedLoginWindowSeconds      *int     `json:"failedLoginWindowSeconds,omitempty"`
+	LockoutSeconds                *int     `json:"lockoutSeconds,omitempty"`
+	MaxConcurrentSessions         int      `json:"maxConcurrentSessions"`
+
+	// MfaPolicy Per-tenant MFA enforcement policy
+	MfaPolicy               *SecurityPolicyMfaPolicy `json:"mfaPolicy,omitempty"`
+	PreTokenWebhookFailOpen *bool                    `json:"preTokenWebhookFailOpen,omitempty"`
+	PreTokenWebhookSecret   *string                  `json:"preTokenWebhookSecret,omitempty"`
+	PreTokenWebhookUrl      *string                  `json:"preTokenWebhookUrl,omitempty"`
+	SelfSignup              bool                     `json:"selfSignup"`
+	SiteKey                 string                   `json:"siteKey"`
+	SmsOtpEnabled           *bool                    `json:"smsOtpEnabled,omitempty"`
+}
+
+// SecurityPolicyMfaPolicy Per-tenant MFA enforcement policy
+type SecurityPolicyMfaPolicy string
+
+// TenantFeatures defines model for TenantFeatures.
+type TenantFeatures struct {
+	Features map[string]bool `json:"features"`
 }
 
 // TenantInfo defines model for TenantInfo.
@@ -255,13 +335,28 @@ type UserImportItem struct {
 	Email         string `json:"email"`
 	EmailVerified *bool  `json:"email_verified,omitempty"`
 
+	// ExternalId Stable external identity-provider user ID
+	ExternalId        *string                          `json:"external_id,omitempty"`
+	PasswordAlgorithm *UserImportItemPasswordAlgorithm `json:"password_algorithm,omitempty"`
+
 	// PasswordHash PHC or modular hash stored as-is
 	PasswordHash    *string                 `json:"password_hash,omitempty"`
 	PrivateMetadata *map[string]interface{} `json:"private_metadata,omitempty"`
 	PublicMetadata  *map[string]interface{} `json:"public_metadata,omitempty"`
 
+	// Roles Tenant role names to assign
+	Roles *[]string `json:"roles,omitempty"`
+
 	// TotpSecret Base32 TOTP secret encrypted at rest
 	TotpSecret *string `json:"totp_secret,omitempty"`
+}
+
+// UserImportItemPasswordAlgorithm defines model for UserImportItem.PasswordAlgorithm.
+type UserImportItemPasswordAlgorithm string
+
+// UserImportRequest defines model for UserImportRequest.
+type UserImportRequest struct {
+	Users []UserImportItem `json:"users"`
 }
 
 // UserImportResult defines model for UserImportResult.
@@ -345,14 +440,15 @@ type SetMemberJSONBody struct {
 	UserId openapi_types.UUID `json:"userId"`
 }
 
-// ImportUsersJSONBody defines parameters for ImportUsers.
-type ImportUsersJSONBody struct {
-	Users []UserImportItem `json:"users"`
+// ImportUsersParams defines parameters for ImportUsers.
+type ImportUsersParams struct {
+	DryRun *bool `form:"dry_run,omitempty" json:"dry_run,omitempty"`
 }
 
 // UpdateTenantJSONBody defines parameters for UpdateTenant.
 type UpdateTenantJSONBody struct {
 	IssuerUrl *string                     `json:"issuerUrl,omitempty"`
+	Name      *string                     `json:"name,omitempty"`
 	Slug      *string                     `json:"slug,omitempty"`
 	Status    *UpdateTenantJSONBodyStatus `json:"status,omitempty"`
 }
@@ -382,6 +478,9 @@ type CreateClientJSONRequestBody = ClientInput
 // UpdateClientJSONRequestBody defines body for UpdateClient for application/json ContentType.
 type UpdateClientJSONRequestBody = ClientInput
 
+// UpdateFeaturesJSONRequestBody defines body for UpdateFeatures for application/json ContentType.
+type UpdateFeaturesJSONRequestBody = TenantFeatures
+
 // CreateInviteJSONRequestBody defines body for CreateInvite for application/json ContentType.
 type CreateInviteJSONRequestBody CreateInviteJSONBody
 
@@ -400,11 +499,17 @@ type CreateRoleJSONRequestBody = RoleInput
 // UpdateRoleJSONRequestBody defines body for UpdateRole for application/json ContentType.
 type UpdateRoleJSONRequestBody = RoleInput
 
+// UpdateScimGroupMappingJSONRequestBody defines body for UpdateScimGroupMapping for application/json ContentType.
+type UpdateScimGroupMappingJSONRequestBody = ScimGroupMappingInput
+
+// CreateScimTokenJSONRequestBody defines body for CreateScimToken for application/json ContentType.
+type CreateScimTokenJSONRequestBody = ScimTokenInput
+
 // UpdateSecurityJSONRequestBody defines body for UpdateSecurity for application/json ContentType.
 type UpdateSecurityJSONRequestBody = SecurityPolicy
 
 // ImportUsersJSONRequestBody defines body for ImportUsers for application/json ContentType.
-type ImportUsersJSONRequestBody ImportUsersJSONBody
+type ImportUsersJSONRequestBody = UserImportRequest
 
 // UpdateUserJSONRequestBody defines body for UpdateUser for application/json ContentType.
 type UpdateUserJSONRequestBody = UserPatch
@@ -547,6 +652,14 @@ type ClientInterface interface {
 	// RotateClientSecret request
 	RotateClientSecret(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetFeatures request
+	GetFeatures(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateFeaturesWithBody request with any body
+	UpdateFeaturesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	UpdateFeatures(ctx context.Context, body UpdateFeaturesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListInvites request
 	ListInvites(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -598,6 +711,25 @@ type ClientInterface interface {
 
 	UpdateRole(ctx context.Context, id ResourceID, body UpdateRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListScimGroups request
+	ListScimGroups(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateScimGroupMappingWithBody request with any body
+	UpdateScimGroupMappingWithBody(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	UpdateScimGroupMapping(ctx context.Context, id ResourceID, body UpdateScimGroupMappingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListScimTokens request
+	ListScimTokens(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateScimTokenWithBody request with any body
+	CreateScimTokenWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateScimToken(ctx context.Context, body CreateScimTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeScimToken request
+	RevokeScimToken(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetSecurity request
 	GetSecurity(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -619,9 +751,9 @@ type ClientInterface interface {
 	ListUsers(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ImportUsersWithBody request with any body
-	ImportUsersWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ImportUsersWithBody(ctx context.Context, params *ImportUsersParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	ImportUsers(ctx context.Context, body ImportUsersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ImportUsers(ctx context.Context, params *ImportUsersParams, body ImportUsersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteUser request
 	DeleteUser(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -873,6 +1005,42 @@ func (c *Client) RotateClientSecret(ctx context.Context, id ResourceID, reqEdito
 	return c.Client.Do(req)
 }
 
+func (c *Client) GetFeatures(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetFeaturesRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateFeaturesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateFeaturesRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateFeatures(ctx context.Context, body UpdateFeaturesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateFeaturesRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) ListInvites(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListInvitesRequest(c.Server)
 	if err != nil {
@@ -1101,6 +1269,90 @@ func (c *Client) UpdateRole(ctx context.Context, id ResourceID, body UpdateRoleJ
 	return c.Client.Do(req)
 }
 
+func (c *Client) ListScimGroups(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListScimGroupsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateScimGroupMappingWithBody(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateScimGroupMappingRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateScimGroupMapping(ctx context.Context, id ResourceID, body UpdateScimGroupMappingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateScimGroupMappingRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListScimTokens(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListScimTokensRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateScimTokenWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateScimTokenRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateScimToken(ctx context.Context, body CreateScimTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateScimTokenRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) RevokeScimToken(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeScimTokenRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) GetSecurity(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSecurityRequest(c.Server)
 	if err != nil {
@@ -1185,8 +1437,8 @@ func (c *Client) ListUsers(ctx context.Context, reqEditors ...RequestEditorFn) (
 	return c.Client.Do(req)
 }
 
-func (c *Client) ImportUsersWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewImportUsersRequestWithBody(c.Server, contentType, body)
+func (c *Client) ImportUsersWithBody(ctx context.Context, params *ImportUsersParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewImportUsersRequestWithBody(c.Server, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -1197,8 +1449,8 @@ func (c *Client) ImportUsersWithBody(ctx context.Context, contentType string, bo
 	return c.Client.Do(req)
 }
 
-func (c *Client) ImportUsers(ctx context.Context, body ImportUsersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewImportUsersRequest(c.Server, body)
+func (c *Client) ImportUsers(ctx context.Context, params *ImportUsersParams, body ImportUsersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewImportUsersRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -1917,6 +2169,73 @@ func NewRotateClientSecretRequest(server string, id ResourceID) (*http.Request, 
 	return req, nil
 }
 
+// NewGetFeaturesRequest generates requests for GetFeatures
+func NewGetFeaturesRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/admin/features")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateFeaturesRequest calls the generic UpdateFeatures builder with application/json body
+func NewUpdateFeaturesRequest(server string, body UpdateFeaturesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateFeaturesRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewUpdateFeaturesRequestWithBody generates requests for UpdateFeatures with any type of body
+func NewUpdateFeaturesRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/admin/features")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PUT", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewListInvitesRequest generates requests for ListInvites
 func NewListInvitesRequest(server string) (*http.Request, error) {
 	var err error
@@ -2395,6 +2714,181 @@ func NewUpdateRoleRequestWithBody(server string, id ResourceID, contentType stri
 	return req, nil
 }
 
+// NewListScimGroupsRequest generates requests for ListScimGroups
+func NewListScimGroupsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/admin/scim/groups")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateScimGroupMappingRequest calls the generic UpdateScimGroupMapping builder with application/json body
+func NewUpdateScimGroupMappingRequest(server string, id ResourceID, body UpdateScimGroupMappingJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateScimGroupMappingRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewUpdateScimGroupMappingRequestWithBody generates requests for UpdateScimGroupMapping with any type of body
+func NewUpdateScimGroupMappingRequestWithBody(server string, id ResourceID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/admin/scim/groups/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PUT", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListScimTokensRequest generates requests for ListScimTokens
+func NewListScimTokensRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/admin/scim/tokens")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateScimTokenRequest calls the generic CreateScimToken builder with application/json body
+func NewCreateScimTokenRequest(server string, body CreateScimTokenJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateScimTokenRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateScimTokenRequestWithBody generates requests for CreateScimToken with any type of body
+func NewCreateScimTokenRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/admin/scim/tokens")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRevokeScimTokenRequest generates requests for RevokeScimToken
+func NewRevokeScimTokenRequest(server string, id ResourceID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/admin/scim/tokens/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetSecurityRequest generates requests for GetSecurity
 func NewGetSecurityRequest(server string) (*http.Request, error) {
 	var err error
@@ -2578,18 +3072,18 @@ func NewListUsersRequest(server string) (*http.Request, error) {
 }
 
 // NewImportUsersRequest calls the generic ImportUsers builder with application/json body
-func NewImportUsersRequest(server string, body ImportUsersJSONRequestBody) (*http.Request, error) {
+func NewImportUsersRequest(server string, params *ImportUsersParams, body ImportUsersJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewImportUsersRequestWithBody(server, "application/json", bodyReader)
+	return NewImportUsersRequestWithBody(server, params, "application/json", bodyReader)
 }
 
 // NewImportUsersRequestWithBody generates requests for ImportUsers with any type of body
-func NewImportUsersRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+func NewImportUsersRequestWithBody(server string, params *ImportUsersParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -2605,6 +3099,28 @@ func NewImportUsersRequestWithBody(server string, contentType string, body io.Re
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "dry_run", runtime.ParamLocationQuery, *params.DryRun); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
 	}
 
 	req, err := http.NewRequest("POST", queryURL.String(), body)
@@ -3264,6 +3780,14 @@ type ClientWithResponsesInterface interface {
 	// RotateClientSecretWithResponse request
 	RotateClientSecretWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*RotateClientSecretResponse, error)
 
+	// GetFeaturesWithResponse request
+	GetFeaturesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetFeaturesResponse, error)
+
+	// UpdateFeaturesWithBodyWithResponse request with any body
+	UpdateFeaturesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateFeaturesResponse, error)
+
+	UpdateFeaturesWithResponse(ctx context.Context, body UpdateFeaturesJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateFeaturesResponse, error)
+
 	// ListInvitesWithResponse request
 	ListInvitesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListInvitesResponse, error)
 
@@ -3315,6 +3839,25 @@ type ClientWithResponsesInterface interface {
 
 	UpdateRoleWithResponse(ctx context.Context, id ResourceID, body UpdateRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateRoleResponse, error)
 
+	// ListScimGroupsWithResponse request
+	ListScimGroupsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListScimGroupsResponse, error)
+
+	// UpdateScimGroupMappingWithBodyWithResponse request with any body
+	UpdateScimGroupMappingWithBodyWithResponse(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateScimGroupMappingResponse, error)
+
+	UpdateScimGroupMappingWithResponse(ctx context.Context, id ResourceID, body UpdateScimGroupMappingJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateScimGroupMappingResponse, error)
+
+	// ListScimTokensWithResponse request
+	ListScimTokensWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListScimTokensResponse, error)
+
+	// CreateScimTokenWithBodyWithResponse request with any body
+	CreateScimTokenWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateScimTokenResponse, error)
+
+	CreateScimTokenWithResponse(ctx context.Context, body CreateScimTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateScimTokenResponse, error)
+
+	// RevokeScimTokenWithResponse request
+	RevokeScimTokenWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*RevokeScimTokenResponse, error)
+
 	// GetSecurityWithResponse request
 	GetSecurityWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetSecurityResponse, error)
 
@@ -3336,9 +3879,9 @@ type ClientWithResponsesInterface interface {
 	ListUsersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListUsersResponse, error)
 
 	// ImportUsersWithBodyWithResponse request with any body
-	ImportUsersWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ImportUsersResponse, error)
+	ImportUsersWithBodyWithResponse(ctx context.Context, params *ImportUsersParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ImportUsersResponse, error)
 
-	ImportUsersWithResponse(ctx context.Context, body ImportUsersJSONRequestBody, reqEditors ...RequestEditorFn) (*ImportUsersResponse, error)
+	ImportUsersWithResponse(ctx context.Context, params *ImportUsersParams, body ImportUsersJSONRequestBody, reqEditors ...RequestEditorFn) (*ImportUsersResponse, error)
 
 	// DeleteUserWithResponse request
 	DeleteUserWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*DeleteUserResponse, error)
@@ -3669,6 +4212,51 @@ func (r RotateClientSecretResponse) StatusCode() int {
 	return 0
 }
 
+type GetFeaturesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *TenantFeatures
+	JSONDefault  *Error
+}
+
+// Status returns HTTPResponse.Status
+func (r GetFeaturesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetFeaturesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type UpdateFeaturesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSONDefault  *Error
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateFeaturesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateFeaturesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type ListInvitesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -3955,6 +4543,119 @@ func (r UpdateRoleResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r UpdateRoleResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ListScimGroupsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *[]ScimGroup
+	JSONDefault  *Error
+}
+
+// Status returns HTTPResponse.Status
+func (r ListScimGroupsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListScimGroupsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type UpdateScimGroupMappingResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSONDefault  *Error
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateScimGroupMappingResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateScimGroupMappingResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ListScimTokensResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *[]ScimToken
+	JSONDefault  *Error
+}
+
+// Status returns HTTPResponse.Status
+func (r ListScimTokensResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListScimTokensResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CreateScimTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *ScimTokenSecret
+	JSONDefault  *Error
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateScimTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateScimTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type RevokeScimTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSONDefault  *Error
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeScimTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeScimTokenResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -4597,6 +5298,32 @@ func (c *ClientWithResponses) RotateClientSecretWithResponse(ctx context.Context
 	return ParseRotateClientSecretResponse(rsp)
 }
 
+// GetFeaturesWithResponse request returning *GetFeaturesResponse
+func (c *ClientWithResponses) GetFeaturesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetFeaturesResponse, error) {
+	rsp, err := c.GetFeatures(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetFeaturesResponse(rsp)
+}
+
+// UpdateFeaturesWithBodyWithResponse request with arbitrary body returning *UpdateFeaturesResponse
+func (c *ClientWithResponses) UpdateFeaturesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateFeaturesResponse, error) {
+	rsp, err := c.UpdateFeaturesWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateFeaturesResponse(rsp)
+}
+
+func (c *ClientWithResponses) UpdateFeaturesWithResponse(ctx context.Context, body UpdateFeaturesJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateFeaturesResponse, error) {
+	rsp, err := c.UpdateFeatures(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateFeaturesResponse(rsp)
+}
+
 // ListInvitesWithResponse request returning *ListInvitesResponse
 func (c *ClientWithResponses) ListInvitesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListInvitesResponse, error) {
 	rsp, err := c.ListInvites(ctx, reqEditors...)
@@ -4762,6 +5489,67 @@ func (c *ClientWithResponses) UpdateRoleWithResponse(ctx context.Context, id Res
 	return ParseUpdateRoleResponse(rsp)
 }
 
+// ListScimGroupsWithResponse request returning *ListScimGroupsResponse
+func (c *ClientWithResponses) ListScimGroupsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListScimGroupsResponse, error) {
+	rsp, err := c.ListScimGroups(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListScimGroupsResponse(rsp)
+}
+
+// UpdateScimGroupMappingWithBodyWithResponse request with arbitrary body returning *UpdateScimGroupMappingResponse
+func (c *ClientWithResponses) UpdateScimGroupMappingWithBodyWithResponse(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateScimGroupMappingResponse, error) {
+	rsp, err := c.UpdateScimGroupMappingWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateScimGroupMappingResponse(rsp)
+}
+
+func (c *ClientWithResponses) UpdateScimGroupMappingWithResponse(ctx context.Context, id ResourceID, body UpdateScimGroupMappingJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateScimGroupMappingResponse, error) {
+	rsp, err := c.UpdateScimGroupMapping(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateScimGroupMappingResponse(rsp)
+}
+
+// ListScimTokensWithResponse request returning *ListScimTokensResponse
+func (c *ClientWithResponses) ListScimTokensWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListScimTokensResponse, error) {
+	rsp, err := c.ListScimTokens(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListScimTokensResponse(rsp)
+}
+
+// CreateScimTokenWithBodyWithResponse request with arbitrary body returning *CreateScimTokenResponse
+func (c *ClientWithResponses) CreateScimTokenWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateScimTokenResponse, error) {
+	rsp, err := c.CreateScimTokenWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateScimTokenResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateScimTokenWithResponse(ctx context.Context, body CreateScimTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateScimTokenResponse, error) {
+	rsp, err := c.CreateScimToken(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateScimTokenResponse(rsp)
+}
+
+// RevokeScimTokenWithResponse request returning *RevokeScimTokenResponse
+func (c *ClientWithResponses) RevokeScimTokenWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*RevokeScimTokenResponse, error) {
+	rsp, err := c.RevokeScimToken(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeScimTokenResponse(rsp)
+}
+
 // GetSecurityWithResponse request returning *GetSecurityResponse
 func (c *ClientWithResponses) GetSecurityWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetSecurityResponse, error) {
 	rsp, err := c.GetSecurity(ctx, reqEditors...)
@@ -4825,16 +5613,16 @@ func (c *ClientWithResponses) ListUsersWithResponse(ctx context.Context, reqEdit
 }
 
 // ImportUsersWithBodyWithResponse request with arbitrary body returning *ImportUsersResponse
-func (c *ClientWithResponses) ImportUsersWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ImportUsersResponse, error) {
-	rsp, err := c.ImportUsersWithBody(ctx, contentType, body, reqEditors...)
+func (c *ClientWithResponses) ImportUsersWithBodyWithResponse(ctx context.Context, params *ImportUsersParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ImportUsersResponse, error) {
+	rsp, err := c.ImportUsersWithBody(ctx, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseImportUsersResponse(rsp)
 }
 
-func (c *ClientWithResponses) ImportUsersWithResponse(ctx context.Context, body ImportUsersJSONRequestBody, reqEditors ...RequestEditorFn) (*ImportUsersResponse, error) {
-	rsp, err := c.ImportUsers(ctx, body, reqEditors...)
+func (c *ClientWithResponses) ImportUsersWithResponse(ctx context.Context, params *ImportUsersParams, body ImportUsersJSONRequestBody, reqEditors ...RequestEditorFn) (*ImportUsersResponse, error) {
+	rsp, err := c.ImportUsers(ctx, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -5385,6 +6173,65 @@ func ParseRotateClientSecretResponse(rsp *http.Response) (*RotateClientSecretRes
 	return response, nil
 }
 
+// ParseGetFeaturesResponse parses an HTTP response from a GetFeaturesWithResponse call
+func ParseGetFeaturesResponse(rsp *http.Response) (*GetFeaturesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetFeaturesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TenantFeatures
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateFeaturesResponse parses an HTTP response from a UpdateFeaturesWithResponse call
+func ParseUpdateFeaturesResponse(rsp *http.Response) (*UpdateFeaturesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateFeaturesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListInvitesResponse parses an HTTP response from a ListInvitesWithResponse call
 func ParseListInvitesResponse(rsp *http.Response) (*ListInvitesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -5748,6 +6595,157 @@ func ParseUpdateRoleResponse(rsp *http.Response) (*UpdateRoleResponse, error) {
 	}
 
 	response := &UpdateRoleResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListScimGroupsResponse parses an HTTP response from a ListScimGroupsWithResponse call
+func ParseListScimGroupsResponse(rsp *http.Response) (*ListScimGroupsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListScimGroupsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []ScimGroup
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateScimGroupMappingResponse parses an HTTP response from a UpdateScimGroupMappingWithResponse call
+func ParseUpdateScimGroupMappingResponse(rsp *http.Response) (*UpdateScimGroupMappingResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateScimGroupMappingResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListScimTokensResponse parses an HTTP response from a ListScimTokensWithResponse call
+func ParseListScimTokensResponse(rsp *http.Response) (*ListScimTokensResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListScimTokensResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []ScimToken
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateScimTokenResponse parses an HTTP response from a CreateScimTokenWithResponse call
+func ParseCreateScimTokenResponse(rsp *http.Response) (*CreateScimTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateScimTokenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ScimTokenSecret
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRevokeScimTokenResponse parses an HTTP response from a RevokeScimTokenWithResponse call
+func ParseRevokeScimTokenResponse(rsp *http.Response) (*RevokeScimTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeScimTokenResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
