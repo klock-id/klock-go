@@ -1,7 +1,7 @@
 // Package klock authorizes HTTP requests using Klock session access tokens.
 package klock
 
-//go:generate go run github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@v2.4.0 -config oapi-codegen.yaml ../klock-core/api/openapi.yaml
+//go:generate go run github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@v2.9.0 -config oapi-codegen.yaml ../klock-core/api/openapi.yaml
 
 import (
 	"context"

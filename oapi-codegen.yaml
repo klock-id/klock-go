@@ -7,7 +7,7 @@ additional-imports:
   - package: github.com/klock-id/klock-go/internal/sdk
 output-options:
   include-tags: [Admin, InternalOps]
-  # Keep the generated client on the Go 1.22-compatible runtime and apply
-  # X-Klock-SDK before caller-supplied request editors.
+  # Apply X-Klock-SDK before caller-supplied request editors.
   user-templates:
-    client.tmpl: ./client.tmpl
+    client.headerParams: |
+      sdk.SetHeader(req)
