@@ -4,5 +4,5 @@ package sdk
 import "net/http"
 
 func SetHeader(req *http.Request) {
-	req.Header.Set("X-Klock-SDK", "klock-go/0.4.0")
+	req.Header.Set("X-Klock-SDK", "klock-go/0.4.2")
 }
