@@ -185,6 +185,30 @@ func (e TenantInfoStatus) Valid() bool {
 	}
 }
 
+// Defines values for TokenEndpointAuthMethod.
+const (
+	TokenEndpointAuthMethodClientSecretBasic TokenEndpointAuthMethod = "client_secret_basic"
+	TokenEndpointAuthMethodClientSecretBoth  TokenEndpointAuthMethod = "client_secret_both"
+	TokenEndpointAuthMethodClientSecretPost  TokenEndpointAuthMethod = "client_secret_post"
+	TokenEndpointAuthMethodNone              TokenEndpointAuthMethod = "none"
+)
+
+// Valid indicates whether the value is a known member of the TokenEndpointAuthMethod enum.
+func (e TokenEndpointAuthMethod) Valid() bool {
+	switch e {
+	case TokenEndpointAuthMethodClientSecretBasic:
+		return true
+	case TokenEndpointAuthMethodClientSecretBoth:
+		return true
+	case TokenEndpointAuthMethodClientSecretPost:
+		return true
+	case TokenEndpointAuthMethodNone:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UserImportItemPasswordAlgorithm.
 const (
 	Argon2id UserImportItemPasswordAlgorithm = "argon2id"
@@ -319,8 +343,17 @@ type AdminClient struct {
 	GrantTypes   []string           `json:"grantTypes"`
 	Id           openapi_types.UUID `json:"id"`
 	Name         string             `json:"name"`
-	RedirectUris []string           `json:"redirectUris"`
-	Scopes       []string           `json:"scopes"`
+
+	// PostLogoutRedirectUris Exact URIs allowed for RP-Initiated Logout redirects.
+	PostLogoutRedirectUris *[]string `json:"postLogoutRedirectUris,omitempty"`
+	RedirectUris           []string  `json:"redirectUris"`
+
+	// RequirePkce Require PKCE S256 for authorization code flows. Public clients always require PKCE.
+	RequirePkce *bool    `json:"requirePkce,omitempty"`
+	Scopes      []string `json:"scopes"`
+
+	// TokenEndpointAuthMethod Client authentication method accepted at the token endpoint.
+	TokenEndpointAuthMethod *TokenEndpointAuthMethod `json:"tokenEndpointAuthMethod,omitempty"`
 }
 
 // AdminOrganization defines model for AdminOrganization.
@@ -421,8 +454,17 @@ type ClientInput struct {
 	Confidential bool     `json:"confidential"`
 	GrantTypes   []string `json:"grantTypes"`
 	Name         string   `json:"name"`
-	RedirectUris []string `json:"redirectUris"`
-	Scopes       []string `json:"scopes"`
+
+	// PostLogoutRedirectUris Exact URIs allowed for RP-Initiated Logout redirects.
+	PostLogoutRedirectUris *[]string `json:"postLogoutRedirectUris,omitempty"`
+	RedirectUris           []string  `json:"redirectUris"`
+
+	// RequirePkce Require PKCE S256 for authorization code flows. Public clients always require PKCE.
+	RequirePkce *bool    `json:"requirePkce,omitempty"`
+	Scopes      []string `json:"scopes"`
+
+	// TokenEndpointAuthMethod Client authentication method accepted at the token endpoint.
+	TokenEndpointAuthMethod *TokenEndpointAuthMethod `json:"tokenEndpointAuthMethod,omitempty"`
 }
 
 // EmailTemplate defines model for EmailTemplate.
@@ -615,6 +657,9 @@ type TestEmailInput struct {
 type TestSMSInput struct {
 	To string `json:"to"`
 }
+
+// TokenEndpointAuthMethod Client authentication method accepted at the token endpoint.
+type TokenEndpointAuthMethod string
 
 // UserImportItem defines model for UserImportItem.
 type UserImportItem struct {
