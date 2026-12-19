@@ -62,6 +62,90 @@ func (e BrokerProtocol) Valid() bool {
 	}
 }
 
+// Defines values for NotificationSettingsSmsProvider.
+const (
+	NotificationSettingsSmsProviderNone    NotificationSettingsSmsProvider = "none"
+	NotificationSettingsSmsProviderTwilio  NotificationSettingsSmsProvider = "twilio"
+	NotificationSettingsSmsProviderWebhook NotificationSettingsSmsProvider = "webhook"
+)
+
+// Valid indicates whether the value is a known member of the NotificationSettingsSmsProvider enum.
+func (e NotificationSettingsSmsProvider) Valid() bool {
+	switch e {
+	case NotificationSettingsSmsProviderNone:
+		return true
+	case NotificationSettingsSmsProviderTwilio:
+		return true
+	case NotificationSettingsSmsProviderWebhook:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for NotificationSettingsSmtpTlsMode.
+const (
+	NotificationSettingsSmtpTlsModeNone     NotificationSettingsSmtpTlsMode = "none"
+	NotificationSettingsSmtpTlsModeStarttls NotificationSettingsSmtpTlsMode = "starttls"
+	NotificationSettingsSmtpTlsModeTls      NotificationSettingsSmtpTlsMode = "tls"
+)
+
+// Valid indicates whether the value is a known member of the NotificationSettingsSmtpTlsMode enum.
+func (e NotificationSettingsSmtpTlsMode) Valid() bool {
+	switch e {
+	case NotificationSettingsSmtpTlsModeNone:
+		return true
+	case NotificationSettingsSmtpTlsModeStarttls:
+		return true
+	case NotificationSettingsSmtpTlsModeTls:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for NotificationSettingsInputSmsProvider.
+const (
+	NotificationSettingsInputSmsProviderNone    NotificationSettingsInputSmsProvider = "none"
+	NotificationSettingsInputSmsProviderTwilio  NotificationSettingsInputSmsProvider = "twilio"
+	NotificationSettingsInputSmsProviderWebhook NotificationSettingsInputSmsProvider = "webhook"
+)
+
+// Valid indicates whether the value is a known member of the NotificationSettingsInputSmsProvider enum.
+func (e NotificationSettingsInputSmsProvider) Valid() bool {
+	switch e {
+	case NotificationSettingsInputSmsProviderNone:
+		return true
+	case NotificationSettingsInputSmsProviderTwilio:
+		return true
+	case NotificationSettingsInputSmsProviderWebhook:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for NotificationSettingsInputSmtpTlsMode.
+const (
+	NotificationSettingsInputSmtpTlsModeNone     NotificationSettingsInputSmtpTlsMode = "none"
+	NotificationSettingsInputSmtpTlsModeStarttls NotificationSettingsInputSmtpTlsMode = "starttls"
+	NotificationSettingsInputSmtpTlsModeTls      NotificationSettingsInputSmtpTlsMode = "tls"
+)
+
+// Valid indicates whether the value is a known member of the NotificationSettingsInputSmtpTlsMode enum.
+func (e NotificationSettingsInputSmtpTlsMode) Valid() bool {
+	switch e {
+	case NotificationSettingsInputSmtpTlsModeNone:
+		return true
+	case NotificationSettingsInputSmtpTlsModeStarttls:
+		return true
+	case NotificationSettingsInputSmtpTlsModeTls:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SecurityPolicyMfaPolicy.
 const (
 	Optional       SecurityPolicyMfaPolicy = "optional"
@@ -140,6 +224,27 @@ func (e UserImportResultResultsStatus) Valid() bool {
 	case UserImportResultResultsStatusError:
 		return true
 	case UserImportResultResultsStatusSkippedExisting:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WebhookDeliveryStatus.
+const (
+	Delivered WebhookDeliveryStatus = "delivered"
+	Failed    WebhookDeliveryStatus = "failed"
+	Pending   WebhookDeliveryStatus = "pending"
+)
+
+// Valid indicates whether the value is a known member of the WebhookDeliveryStatus enum.
+func (e WebhookDeliveryStatus) Valid() bool {
+	switch e {
+	case Delivered:
+		return true
+	case Failed:
+		return true
+	case Pending:
 		return true
 	default:
 		return false
@@ -320,6 +425,12 @@ type ClientInput struct {
 	Scopes       []string `json:"scopes"`
 }
 
+// EmailTemplate defines model for EmailTemplate.
+type EmailTemplate struct {
+	Body    *string `json:"body,omitempty"`
+	Subject *string `json:"subject,omitempty"`
+}
+
 // ErrorResponse defines model for ErrorResponse.
 type ErrorResponse struct {
 	Code string `json:"code"`
@@ -329,6 +440,54 @@ type ErrorResponse struct {
 	Message   string  `json:"message"`
 	TraceId   string  `json:"trace_id"`
 }
+
+// NotificationSettings defines model for NotificationSettings.
+type NotificationSettings struct {
+	FromAddress                  string                          `json:"fromAddress"`
+	FromName                     string                          `json:"fromName"`
+	SmsFromNumber                string                          `json:"smsFromNumber"`
+	SmsProvider                  NotificationSettingsSmsProvider `json:"smsProvider"`
+	SmsTwilioAccountSid          string                          `json:"smsTwilioAccountSid"`
+	SmsTwilioAuthTokenConfigured bool                            `json:"smsTwilioAuthTokenConfigured"`
+	SmsWebhookSecretConfigured   bool                            `json:"smsWebhookSecretConfigured"`
+	SmsWebhookUrl                string                          `json:"smsWebhookUrl"`
+	SmtpHost                     string                          `json:"smtpHost"`
+	SmtpPasswordConfigured       bool                            `json:"smtpPasswordConfigured"`
+	SmtpPort                     int                             `json:"smtpPort"`
+	SmtpTlsMode                  NotificationSettingsSmtpTlsMode `json:"smtpTlsMode"`
+	SmtpUsername                 string                          `json:"smtpUsername"`
+	Templates                    map[string]EmailTemplate        `json:"templates"`
+}
+
+// NotificationSettingsSmsProvider defines model for NotificationSettings.SmsProvider.
+type NotificationSettingsSmsProvider string
+
+// NotificationSettingsSmtpTlsMode defines model for NotificationSettings.SmtpTlsMode.
+type NotificationSettingsSmtpTlsMode string
+
+// NotificationSettingsInput defines model for NotificationSettingsInput.
+type NotificationSettingsInput struct {
+	FromAddress         string                               `json:"fromAddress"`
+	FromName            string                               `json:"fromName"`
+	SmsFromNumber       string                               `json:"smsFromNumber"`
+	SmsProvider         NotificationSettingsInputSmsProvider `json:"smsProvider"`
+	SmsTwilioAccountSid string                               `json:"smsTwilioAccountSid"`
+	SmsTwilioAuthToken  *string                              `json:"smsTwilioAuthToken,omitempty"`
+	SmsWebhookSecret    *string                              `json:"smsWebhookSecret,omitempty"`
+	SmsWebhookUrl       string                               `json:"smsWebhookUrl"`
+	SmtpHost            string                               `json:"smtpHost"`
+	SmtpPassword        *string                              `json:"smtpPassword,omitempty"`
+	SmtpPort            int                                  `json:"smtpPort"`
+	SmtpTlsMode         NotificationSettingsInputSmtpTlsMode `json:"smtpTlsMode"`
+	SmtpUsername        string                               `json:"smtpUsername"`
+	Templates           map[string]EmailTemplate             `json:"templates"`
+}
+
+// NotificationSettingsInputSmsProvider defines model for NotificationSettingsInput.SmsProvider.
+type NotificationSettingsInputSmsProvider string
+
+// NotificationSettingsInputSmtpTlsMode defines model for NotificationSettingsInput.SmtpTlsMode.
+type NotificationSettingsInputSmtpTlsMode string
 
 // OrgInvite defines model for OrgInvite.
 type OrgInvite struct {
@@ -447,6 +606,16 @@ type TenantInfo struct {
 // TenantInfoStatus defines model for TenantInfo.Status.
 type TenantInfoStatus string
 
+// TestEmailInput defines model for TestEmailInput.
+type TestEmailInput struct {
+	To string `json:"to"`
+}
+
+// TestSMSInput defines model for TestSMSInput.
+type TestSMSInput struct {
+	To string `json:"to"`
+}
+
 // UserImportItem defines model for UserImportItem.
 type UserImportItem struct {
 	// Email Invalid addresses surface as per-item errors
@@ -496,6 +665,29 @@ type UserPatch struct {
 	PublicMetadata  *map[string]any       `json:"publicMetadata,omitempty"`
 	Reason          *string               `json:"reason,omitempty"`
 	RoleIds         *[]openapi_types.UUID `json:"roleIds,omitempty"`
+}
+
+// WebhookDelivery defines model for WebhookDelivery.
+type WebhookDelivery struct {
+	AttemptCount int                   `json:"attemptCount"`
+	CreatedAt    time.Time             `json:"createdAt"`
+	ErrorSummary *string               `json:"errorSummary,omitempty"`
+	EventType    string                `json:"eventType"`
+	HttpStatus   *int                  `json:"httpStatus,omitempty"`
+	Id           openapi_types.UUID    `json:"id"`
+	LatencyMs    *int                  `json:"latencyMs,omitempty"`
+	Status       WebhookDeliveryStatus `json:"status"`
+	UpdatedAt    time.Time             `json:"updatedAt"`
+	WebhookId    openapi_types.UUID    `json:"webhookId"`
+}
+
+// WebhookDeliveryStatus defines model for WebhookDelivery.Status.
+type WebhookDeliveryStatus string
+
+// WebhookDeliveryPage defines model for WebhookDeliveryPage.
+type WebhookDeliveryPage struct {
+	Items      []WebhookDelivery `json:"items"`
+	NextCursor *string           `json:"nextCursor,omitempty"`
 }
 
 // WebhookInput defines model for WebhookInput.
@@ -563,6 +755,12 @@ type ImportUsersParams struct {
 	DryRun *bool `form:"dry_run,omitempty" json:"dry_run,omitempty"`
 }
 
+// ListWebhookDeliveriesParams defines parameters for ListWebhookDeliveries.
+type ListWebhookDeliveriesParams struct {
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Limit  *int    `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
 // UpdateTenantJSONBody defines body for UpdateTenant for application/json ContentType.
 type UpdateTenantJSONBody struct {
 	IssuerUrl *string                     `json:"issuerUrl,omitempty"`
@@ -601,6 +799,15 @@ type UpdateFeaturesJSONRequestBody = TenantFeatures
 
 // CreateInviteJSONRequestBody defines body for CreateInvite for application/json ContentType.
 type CreateInviteJSONRequestBody CreateInviteJSONBody
+
+// UpdateNotificationsJSONRequestBody defines body for UpdateNotifications for application/json ContentType.
+type UpdateNotificationsJSONRequestBody = NotificationSettingsInput
+
+// SendTestEmailJSONRequestBody defines body for SendTestEmail for application/json ContentType.
+type SendTestEmailJSONRequestBody = TestEmailInput
+
+// SendTestSMSJSONRequestBody defines body for SendTestSMS for application/json ContentType.
+type SendTestSMSJSONRequestBody = TestSMSInput
 
 // CreateOrganizationJSONRequestBody defines body for CreateOrganization for application/json ContentType.
 type CreateOrganizationJSONRequestBody CreateOrganizationJSONBody
@@ -816,6 +1023,33 @@ type ClientInterface interface {
 	// RemoveMember performs a DELETE /api/v1/admin/members/{id} (the `RemoveMember` operationId) request.
 	RemoveMember(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetNotifications performs a GET /api/v1/admin/notifications (the `GetNotifications` operationId) request.
+	GetNotifications(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateNotificationsWithBody performs a PUT /api/v1/admin/notifications (the `UpdateNotifications` operationId) request,
+	// with any type of body and a specified content type.
+	UpdateNotificationsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateNotifications performs a PUT /api/v1/admin/notifications (the `UpdateNotifications` operationId) request.
+	// Takes a body of the `application/json` content type.
+	UpdateNotifications(ctx context.Context, body UpdateNotificationsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SendTestEmailWithBody performs a POST /api/v1/admin/notifications/test-email (the `SendTestEmail` operationId) request,
+	// with any type of body and a specified content type.
+	SendTestEmailWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SendTestEmail performs a POST /api/v1/admin/notifications/test-email (the `SendTestEmail` operationId) request.
+	// Takes a body of the `application/json` content type.
+	SendTestEmail(ctx context.Context, body SendTestEmailJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SendTestSMSWithBody performs a POST /api/v1/admin/notifications/test-sms (the `SendTestSMS` operationId) request,
+	// with any type of body and a specified content type.
+	SendTestSMSWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SendTestSMS performs a POST /api/v1/admin/notifications/test-sms (the `SendTestSMS` operationId) request.
+	// Takes a body of the `application/json` content type.
+	SendTestSMS(ctx context.Context, body SendTestSMSJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListOrganizations performs a GET /api/v1/admin/organizations (the `ListOrganizations` operationId) request.
 	ListOrganizations(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -968,6 +1202,12 @@ type ClientInterface interface {
 	// UpdateWebhook performs a PUT /api/v1/admin/webhooks/{id} (the `UpdateWebhook` operationId) request.
 	// Takes a body of the `application/json` content type.
 	UpdateWebhook(ctx context.Context, id ResourceID, body UpdateWebhookJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListWebhookDeliveries performs a GET /api/v1/admin/webhooks/{id}/deliveries (the `ListWebhookDeliveries` operationId) request.
+	ListWebhookDeliveries(ctx context.Context, id ResourceID, params *ListWebhookDeliveriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReplayWebhookDelivery performs a POST /api/v1/admin/webhooks/{id}/deliveries/{deliveryId}/replay (the `ReplayWebhookDelivery` operationId) request.
+	ReplayWebhookDelivery(ctx context.Context, id ResourceID, deliveryId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RotateWebhookSecret performs a POST /api/v1/admin/webhooks/{id}/rotate (the `RotateWebhookSecret` operationId) request.
 	RotateWebhookSecret(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -1338,6 +1578,103 @@ func (c *Client) GetInvite(ctx context.Context, id ResourceID, reqEditors ...Req
 // RemoveMember performs a DELETE /api/v1/admin/members/{id} (the `RemoveMember` operationId) request.
 func (c *Client) RemoveMember(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRemoveMemberRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetNotifications performs a GET /api/v1/admin/notifications (the `GetNotifications` operationId) request.
+func (c *Client) GetNotifications(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetNotificationsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateNotificationsWithBody performs a PUT /api/v1/admin/notifications (the `UpdateNotifications` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) UpdateNotificationsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateNotificationsRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateNotifications performs a PUT /api/v1/admin/notifications (the `UpdateNotifications` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) UpdateNotifications(ctx context.Context, body UpdateNotificationsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateNotificationsRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SendTestEmailWithBody performs a POST /api/v1/admin/notifications/test-email (the `SendTestEmail` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) SendTestEmailWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSendTestEmailRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SendTestEmail performs a POST /api/v1/admin/notifications/test-email (the `SendTestEmail` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) SendTestEmail(ctx context.Context, body SendTestEmailJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSendTestEmailRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SendTestSMSWithBody performs a POST /api/v1/admin/notifications/test-sms (the `SendTestSMS` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) SendTestSMSWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSendTestSMSRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SendTestSMS performs a POST /api/v1/admin/notifications/test-sms (the `SendTestSMS` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) SendTestSMS(ctx context.Context, body SendTestSMSJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSendTestSMSRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -1901,6 +2238,32 @@ func (c *Client) UpdateWebhookWithBody(ctx context.Context, id ResourceID, conte
 // Takes a body of the `application/json` content type.
 func (c *Client) UpdateWebhook(ctx context.Context, id ResourceID, body UpdateWebhookJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateWebhookRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListWebhookDeliveries performs a GET /api/v1/admin/webhooks/{id}/deliveries (the `ListWebhookDeliveries` operationId) request.
+func (c *Client) ListWebhookDeliveries(ctx context.Context, id ResourceID, params *ListWebhookDeliveriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListWebhookDeliveriesRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReplayWebhookDelivery performs a POST /api/v1/admin/webhooks/{id}/deliveries/{deliveryId}/replay (the `ReplayWebhookDelivery` operationId) request.
+func (c *Client) ReplayWebhookDelivery(ctx context.Context, id ResourceID, deliveryId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReplayWebhookDeliveryRequest(c.Server, id, deliveryId)
 	if err != nil {
 		return nil, err
 	}
@@ -2754,6 +3117,158 @@ func NewRemoveMemberRequest(server string, id ResourceID) (*http.Request, error)
 		return nil, err
 	}
 
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewGetNotificationsRequest constructs an http.Request for the GetNotifications method
+func NewGetNotificationsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/notifications"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewUpdateNotificationsRequest calls the generic UpdateNotifications builder with application/json body
+func NewUpdateNotificationsRequest(server string, body UpdateNotificationsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateNotificationsRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewUpdateNotificationsRequestWithBody constructs an http.Request for the UpdateNotifications method, with any body, and a specified content type
+func NewUpdateNotificationsRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/notifications"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewSendTestEmailRequest calls the generic SendTestEmail builder with application/json body
+func NewSendTestEmailRequest(server string, body SendTestEmailJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSendTestEmailRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewSendTestEmailRequestWithBody constructs an http.Request for the SendTestEmail method, with any body, and a specified content type
+func NewSendTestEmailRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/notifications/test-email"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewSendTestSMSRequest calls the generic SendTestSMS builder with application/json body
+func NewSendTestSMSRequest(server string, body SendTestSMSJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSendTestSMSRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewSendTestSMSRequestWithBody constructs an http.Request for the SendTestSMS method, with any body, and a specified content type
+func NewSendTestSMSRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/notifications/test-sms"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 	sdk.SetHeader(req)
 
 	return req, nil
@@ -3869,6 +4384,124 @@ func NewUpdateWebhookRequestWithBody(server string, id ResourceID, contentType s
 	return req, nil
 }
 
+// NewListWebhookDeliveriesRequest constructs an http.Request for the ListWebhookDeliveries method
+func NewListWebhookDeliveriesRequest(server string, id ResourceID, params *ListWebhookDeliveriesParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/webhooks/" + pathParam0 + "/deliveries"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewReplayWebhookDeliveryRequest constructs an http.Request for the ReplayWebhookDelivery method
+func NewReplayWebhookDeliveryRequest(server string, id ResourceID, deliveryId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "deliveryId", deliveryId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/webhooks/" + pathParam0 + "/deliveries/" + pathParam1 + "/replay"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
 // NewRotateWebhookSecretRequest constructs an http.Request for the RotateWebhookSecret method
 func NewRotateWebhookSecretRequest(server string, id ResourceID) (*http.Request, error) {
 	var err error
@@ -4282,6 +4915,41 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	RemoveMemberWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*RemoveMemberResponse, error)
 
+	// GetNotificationsWithResponse performs a GET /api/v1/admin/notifications (the `GetNotifications` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetNotificationsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetNotificationsResponse, error)
+
+	// UpdateNotificationsWithBodyWithResponse performs a PUT /api/v1/admin/notifications (the `UpdateNotifications` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UpdateNotificationsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateNotificationsResponse, error)
+
+	// UpdateNotificationsWithResponse performs a PUT /api/v1/admin/notifications (the `UpdateNotifications` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	UpdateNotificationsWithResponse(ctx context.Context, body UpdateNotificationsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateNotificationsResponse, error)
+
+	// SendTestEmailWithBodyWithResponse performs a POST /api/v1/admin/notifications/test-email (the `SendTestEmail` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	SendTestEmailWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SendTestEmailResponse, error)
+
+	// SendTestEmailWithResponse performs a POST /api/v1/admin/notifications/test-email (the `SendTestEmail` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	SendTestEmailWithResponse(ctx context.Context, body SendTestEmailJSONRequestBody, reqEditors ...RequestEditorFn) (*SendTestEmailResponse, error)
+
+	// SendTestSMSWithBodyWithResponse performs a POST /api/v1/admin/notifications/test-sms (the `SendTestSMS` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	SendTestSMSWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SendTestSMSResponse, error)
+
+	// SendTestSMSWithResponse performs a POST /api/v1/admin/notifications/test-sms (the `SendTestSMS` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	SendTestSMSWithResponse(ctx context.Context, body SendTestSMSJSONRequestBody, reqEditors ...RequestEditorFn) (*SendTestSMSResponse, error)
+
 	// ListOrganizationsWithResponse performs a GET /api/v1/admin/organizations (the `ListOrganizations` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -4490,6 +5158,16 @@ type ClientWithResponsesInterface interface {
 	// UpdateWebhookWithResponse performs a PUT /api/v1/admin/webhooks/{id} (the `UpdateWebhook` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	UpdateWebhookWithResponse(ctx context.Context, id ResourceID, body UpdateWebhookJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWebhookResponse, error)
+
+	// ListWebhookDeliveriesWithResponse performs a GET /api/v1/admin/webhooks/{id}/deliveries (the `ListWebhookDeliveries` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListWebhookDeliveriesWithResponse(ctx context.Context, id ResourceID, params *ListWebhookDeliveriesParams, reqEditors ...RequestEditorFn) (*ListWebhookDeliveriesResponse, error)
+
+	// ReplayWebhookDeliveryWithResponse performs a POST /api/v1/admin/webhooks/{id}/deliveries/{deliveryId}/replay (the `ReplayWebhookDelivery` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ReplayWebhookDeliveryWithResponse(ctx context.Context, id ResourceID, deliveryId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ReplayWebhookDeliveryResponse, error)
 
 	// RotateWebhookSecretWithResponse performs a POST /api/v1/admin/webhooks/{id}/rotate (the `RotateWebhookSecret` operationId) request.
 	//
@@ -5387,6 +6065,177 @@ func (r RemoveMemberResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r RemoveMemberResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetNotificationsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *NotificationSettings
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetNotificationsResponse) GetJSON200() *NotificationSettings {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetNotificationsResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetNotificationsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetNotificationsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetNotificationsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetNotificationsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateNotificationsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r UpdateNotificationsResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateNotificationsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateNotificationsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateNotificationsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateNotificationsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SendTestEmailResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r SendTestEmailResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r SendTestEmailResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SendTestEmailResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SendTestEmailResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SendTestEmailResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SendTestSMSResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r SendTestSMSResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r SendTestSMSResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SendTestSMSResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SendTestSMSResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SendTestSMSResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -6680,6 +7529,102 @@ func (r UpdateWebhookResponse) ContentType() string {
 	return ""
 }
 
+type ListWebhookDeliveriesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WebhookDeliveryPage
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListWebhookDeliveriesResponse) GetJSON200() *WebhookDeliveryPage {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r ListWebhookDeliveriesResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListWebhookDeliveriesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListWebhookDeliveriesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListWebhookDeliveriesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListWebhookDeliveriesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReplayWebhookDeliveryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WebhookDelivery
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReplayWebhookDeliveryResponse) GetJSON200() *WebhookDelivery {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r ReplayWebhookDeliveryResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ReplayWebhookDeliveryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReplayWebhookDeliveryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReplayWebhookDeliveryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReplayWebhookDeliveryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type RotateWebhookSecretResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -7235,6 +8180,83 @@ func (c *ClientWithResponses) RemoveMemberWithResponse(ctx context.Context, id R
 	return ParseRemoveMemberResponse(rsp)
 }
 
+// GetNotificationsWithResponse performs a GET /api/v1/admin/notifications (the `GetNotifications` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetNotificationsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetNotificationsResponse, error) {
+	rsp, err := c.GetNotifications(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetNotificationsResponse(rsp)
+}
+
+// UpdateNotificationsWithBodyWithResponse performs a PUT /api/v1/admin/notifications (the `UpdateNotifications` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UpdateNotificationsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateNotificationsResponse, error) {
+	rsp, err := c.UpdateNotificationsWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateNotificationsResponse(rsp)
+}
+
+// UpdateNotificationsWithResponse performs a PUT /api/v1/admin/notifications (the `UpdateNotifications` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UpdateNotificationsWithResponse(ctx context.Context, body UpdateNotificationsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateNotificationsResponse, error) {
+	rsp, err := c.UpdateNotifications(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateNotificationsResponse(rsp)
+}
+
+// SendTestEmailWithBodyWithResponse performs a POST /api/v1/admin/notifications/test-email (the `SendTestEmail` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) SendTestEmailWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SendTestEmailResponse, error) {
+	rsp, err := c.SendTestEmailWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSendTestEmailResponse(rsp)
+}
+
+// SendTestEmailWithResponse performs a POST /api/v1/admin/notifications/test-email (the `SendTestEmail` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) SendTestEmailWithResponse(ctx context.Context, body SendTestEmailJSONRequestBody, reqEditors ...RequestEditorFn) (*SendTestEmailResponse, error) {
+	rsp, err := c.SendTestEmail(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSendTestEmailResponse(rsp)
+}
+
+// SendTestSMSWithBodyWithResponse performs a POST /api/v1/admin/notifications/test-sms (the `SendTestSMS` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) SendTestSMSWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SendTestSMSResponse, error) {
+	rsp, err := c.SendTestSMSWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSendTestSMSResponse(rsp)
+}
+
+// SendTestSMSWithResponse performs a POST /api/v1/admin/notifications/test-sms (the `SendTestSMS` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) SendTestSMSWithResponse(ctx context.Context, body SendTestSMSJSONRequestBody, reqEditors ...RequestEditorFn) (*SendTestSMSResponse, error) {
+	rsp, err := c.SendTestSMS(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSendTestSMSResponse(rsp)
+}
+
 // ListOrganizationsWithResponse performs a GET /api/v1/admin/organizations (the `ListOrganizations` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -7688,6 +8710,28 @@ func (c *ClientWithResponses) UpdateWebhookWithResponse(ctx context.Context, id 
 		return nil, err
 	}
 	return ParseUpdateWebhookResponse(rsp)
+}
+
+// ListWebhookDeliveriesWithResponse performs a GET /api/v1/admin/webhooks/{id}/deliveries (the `ListWebhookDeliveries` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListWebhookDeliveriesWithResponse(ctx context.Context, id ResourceID, params *ListWebhookDeliveriesParams, reqEditors ...RequestEditorFn) (*ListWebhookDeliveriesResponse, error) {
+	rsp, err := c.ListWebhookDeliveries(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListWebhookDeliveriesResponse(rsp)
+}
+
+// ReplayWebhookDeliveryWithResponse performs a POST /api/v1/admin/webhooks/{id}/deliveries/{deliveryId}/replay (the `ReplayWebhookDelivery` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ReplayWebhookDeliveryWithResponse(ctx context.Context, id ResourceID, deliveryId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ReplayWebhookDeliveryResponse, error) {
+	rsp, err := c.ReplayWebhookDelivery(ctx, id, deliveryId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReplayWebhookDeliveryResponse(rsp)
 }
 
 // RotateWebhookSecretWithResponse performs a POST /api/v1/admin/webhooks/{id}/rotate (the `RotateWebhookSecret` operationId) request.
@@ -8364,6 +9408,126 @@ func ParseRemoveMemberResponse(rsp *http.Response) (*RemoveMemberResponse, error
 	}
 
 	response := &RemoveMemberResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetNotificationsResponse parses an HTTP response from a GetNotificationsWithResponse call
+func ParseGetNotificationsResponse(rsp *http.Response) (*GetNotificationsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetNotificationsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest NotificationSettings
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateNotificationsResponse parses an HTTP response from a UpdateNotificationsWithResponse call
+func ParseUpdateNotificationsResponse(rsp *http.Response) (*UpdateNotificationsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateNotificationsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSendTestEmailResponse parses an HTTP response from a SendTestEmailWithResponse call
+func ParseSendTestEmailResponse(rsp *http.Response) (*SendTestEmailResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SendTestEmailResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSendTestSMSResponse parses an HTTP response from a SendTestSMSWithResponse call
+func ParseSendTestSMSResponse(rsp *http.Response) (*SendTestSMSResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SendTestSMSResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -9268,6 +10432,72 @@ func ParseUpdateWebhookResponse(rsp *http.Response) (*UpdateWebhookResponse, err
 	switch {
 	case rsp.StatusCode == 204:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListWebhookDeliveriesResponse parses an HTTP response from a ListWebhookDeliveriesWithResponse call
+func ParseListWebhookDeliveriesResponse(rsp *http.Response) (*ListWebhookDeliveriesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListWebhookDeliveriesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WebhookDeliveryPage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReplayWebhookDeliveryResponse parses an HTTP response from a ReplayWebhookDeliveryWithResponse call
+func ParseReplayWebhookDeliveryResponse(rsp *http.Response) (*ReplayWebhookDeliveryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReplayWebhookDeliveryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WebhookDelivery
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest Error
