@@ -393,10 +393,12 @@ type AdminOrganization struct {
 
 // AdminRole defines model for AdminRole.
 type AdminRole struct {
-	Description string             `json:"description"`
-	Id          openapi_types.UUID `json:"id"`
-	Name        string             `json:"name"`
-	Permissions []string           `json:"permissions"`
+	Description                 string             `json:"description"`
+	Id                          openapi_types.UUID `json:"id"`
+	Name                        string             `json:"name"`
+	OrganizationAssignmentCount *int               `json:"organizationAssignmentCount,omitempty"`
+	Permissions                 []string           `json:"permissions"`
+	TenantAssignmentCount       *int               `json:"tenantAssignmentCount,omitempty"`
 }
 
 // AdminSession defines model for AdminSession.
@@ -408,12 +410,15 @@ type AdminSession struct {
 
 // AdminUser defines model for AdminUser.
 type AdminUser struct {
-	CreatedAt       time.Time             `json:"createdAt"`
-	Email           string                `json:"email"`
-	EmailVerified   bool                  `json:"emailVerified"`
-	ExternalId      *string               `json:"externalId,omitempty"`
-	Id              openapi_types.UUID    `json:"id"`
-	LastSignInAt    *time.Time            `json:"lastSignInAt,omitempty"`
+	CreatedAt     time.Time          `json:"createdAt"`
+	Email         string             `json:"email"`
+	EmailVerified bool               `json:"emailVerified"`
+	ExternalId    *string            `json:"externalId,omitempty"`
+	Id            openapi_types.UUID `json:"id"`
+	LastSignInAt  *time.Time         `json:"lastSignInAt,omitempty"`
+
+	// ManagedRoleIds Effective tenant roles managed by a directory and not editable manually.
+	ManagedRoleIds  *[]openapi_types.UUID `json:"managedRoleIds,omitempty"`
 	MfaEnrolled     *bool                 `json:"mfaEnrolled,omitempty"`
 	MfaMethods      *[]string             `json:"mfaMethods,omitempty"`
 	OrganizationIds *[]openapi_types.UUID `json:"organizationIds,omitempty"`
@@ -618,6 +623,7 @@ type OrgInvite struct {
 type OrgMember struct {
 	Id     openapi_types.UUID `json:"id"`
 	RoleId openapi_types.UUID `json:"roleId"`
+	Source *string            `json:"source,omitempty"`
 	UserId openapi_types.UUID `json:"userId"`
 }
 
@@ -645,7 +651,10 @@ type ScimGroup struct {
 	MemberCount    int                 `json:"memberCount"`
 	OrganizationId *openapi_types.UUID `json:"organizationId,omitempty"`
 	RoleId         *openapi_types.UUID `json:"roleId,omitempty"`
-	UpdatedAt      *time.Time          `json:"updatedAt,omitempty"`
+
+	// ScopedOrganizationId Immutable provisioning scope independent of the current group mapping.
+	ScopedOrganizationId *openapi_types.UUID `json:"scopedOrganizationId,omitempty"`
+	UpdatedAt            *time.Time          `json:"updatedAt,omitempty"`
 }
 
 // ScimGroupMappingInput defines model for ScimGroupMappingInput.
@@ -725,12 +734,23 @@ type SecurityPolicy struct {
 	PreTokenWebhookSecret   *string                  `json:"preTokenWebhookSecret,omitempty"`
 	PreTokenWebhookUrl      *string                  `json:"preTokenWebhookUrl,omitempty"`
 	SelfSignup              bool                     `json:"selfSignup"`
-	SiteKey                 string                   `json:"siteKey"`
-	SmsOtpEnabled           *bool                    `json:"smsOtpEnabled,omitempty"`
+
+	// SigningKeys Current signing keys and recent rotation history, newest first
+	SigningKeys   *[]SigningKeyInfo `json:"signingKeys,omitempty"`
+	SiteKey       string            `json:"siteKey"`
+	SmsOtpEnabled *bool             `json:"smsOtpEnabled,omitempty"`
 }
 
 // SecurityPolicyMfaPolicy Per-tenant MFA enforcement policy
 type SecurityPolicyMfaPolicy string
+
+// SigningKeyInfo defines model for SigningKeyInfo.
+type SigningKeyInfo struct {
+	CreatedAt time.Time  `json:"createdAt"`
+	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
+	Kid       string     `json:"kid"`
+	Status    string     `json:"status"`
+}
 
 // TenantFeatures defines model for TenantFeatures.
 type TenantFeatures struct {
