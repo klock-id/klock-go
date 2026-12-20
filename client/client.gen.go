@@ -293,6 +293,24 @@ func (e WebhookInputStatus) Valid() bool {
 	}
 }
 
+// Defines values for ListDirectoryParamsMfa.
+const (
+	Enrolled    ListDirectoryParamsMfa = "enrolled"
+	NotEnrolled ListDirectoryParamsMfa = "not_enrolled"
+)
+
+// Valid indicates whether the value is a known member of the ListDirectoryParamsMfa enum.
+func (e ListDirectoryParamsMfa) Valid() bool {
+	switch e {
+	case Enrolled:
+		return true
+	case NotEnrolled:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UpdateTenantJSONBodyStatus.
 const (
 	UpdateTenantJSONBodyStatusActive    UpdateTenantJSONBodyStatus = "active"
@@ -356,6 +374,14 @@ type AdminClient struct {
 	TokenEndpointAuthMethod *TokenEndpointAuthMethod `json:"tokenEndpointAuthMethod,omitempty"`
 }
 
+// AdminDirectory defines model for AdminDirectory.
+type AdminDirectory struct {
+	Page     int         `json:"page"`
+	PageSize int         `json:"pageSize"`
+	Total    int         `json:"total"`
+	Users    []AdminUser `json:"users"`
+}
+
 // AdminOrganization defines model for AdminOrganization.
 type AdminOrganization struct {
 	Id      openapi_types.UUID `json:"id"`
@@ -382,14 +408,29 @@ type AdminSession struct {
 
 // AdminUser defines model for AdminUser.
 type AdminUser struct {
-	CreatedAt       time.Time            `json:"createdAt"`
-	Email           string               `json:"email"`
-	EmailVerified   bool                 `json:"emailVerified"`
-	Id              openapi_types.UUID   `json:"id"`
-	PrivateMetadata map[string]any       `json:"privateMetadata"`
-	PublicMetadata  map[string]any       `json:"publicMetadata"`
-	RoleIds         []openapi_types.UUID `json:"roleIds"`
-	Status          string               `json:"status"`
+	CreatedAt       time.Time             `json:"createdAt"`
+	Email           string                `json:"email"`
+	EmailVerified   bool                  `json:"emailVerified"`
+	ExternalId      *string               `json:"externalId,omitempty"`
+	Id              openapi_types.UUID    `json:"id"`
+	LastSignInAt    *time.Time            `json:"lastSignInAt,omitempty"`
+	MfaEnrolled     *bool                 `json:"mfaEnrolled,omitempty"`
+	MfaMethods      *[]string             `json:"mfaMethods,omitempty"`
+	OrganizationIds *[]openapi_types.UUID `json:"organizationIds,omitempty"`
+	PrivateMetadata map[string]any        `json:"privateMetadata"`
+	PublicMetadata  map[string]any        `json:"publicMetadata"`
+	RoleIds         []openapi_types.UUID  `json:"roleIds"`
+	Status          string                `json:"status"`
+}
+
+// AdminUserDetail defines model for AdminUserDetail.
+type AdminUserDetail struct {
+	Activity      []AuditEntry       `json:"activity"`
+	Organizations []UserOrganization `json:"organizations"`
+	Passkeys      []Passkey          `json:"passkeys"`
+	Roles         []AdminRole        `json:"roles"`
+	Sessions      []AdminSession     `json:"sessions"`
+	User          AdminUser          `json:"user"`
 }
 
 // AdminWebhook defines model for AdminWebhook.
@@ -434,15 +475,17 @@ type Broker struct {
 	ClientSecret     *string `json:"clientSecret,omitempty"`
 
 	// EmailDomains Verified email domains routed to this broker for Home Realm Discovery
-	EmailDomains   *[]string      `json:"emailDomains,omitempty"`
-	IdpMetadataXml *string        `json:"idpMetadataXml,omitempty"`
-	Issuer         *string        `json:"issuer,omitempty"`
-	JwksUrl        *string        `json:"jwksUrl,omitempty"`
-	Protocol       BrokerProtocol `json:"protocol"`
-	Scopes         *[]string      `json:"scopes,omitempty"`
-	Slug           string         `json:"slug"`
-	TokenUrl       *string        `json:"tokenUrl,omitempty"`
-	UserInfoUrl    *string        `json:"userInfoUrl,omitempty"`
+	EmailDomains   *[]string           `json:"emailDomains,omitempty"`
+	Enabled        *bool               `json:"enabled,omitempty"`
+	IdpMetadataXml *string             `json:"idpMetadataXml,omitempty"`
+	Issuer         *string             `json:"issuer,omitempty"`
+	JwksUrl        *string             `json:"jwksUrl,omitempty"`
+	OrganizationId *openapi_types.UUID `json:"organizationId,omitempty"`
+	Protocol       BrokerProtocol      `json:"protocol"`
+	Scopes         *[]string           `json:"scopes,omitempty"`
+	Slug           string              `json:"slug"`
+	TokenUrl       *string             `json:"tokenUrl,omitempty"`
+	UserInfoUrl    *string             `json:"userInfoUrl,omitempty"`
 }
 
 // BrokerProtocol defines model for Broker.Protocol.
@@ -480,6 +523,22 @@ type CreateUserRequest struct {
 	PrivateMetadata *map[string]any       `json:"privateMetadata,omitempty"`
 	PublicMetadata  *map[string]any       `json:"publicMetadata,omitempty"`
 	RoleIds         *[]openapi_types.UUID `json:"roleIds,omitempty"`
+}
+
+// DomainVerification defines model for DomainVerification.
+type DomainVerification struct {
+	BrokerSlug *string    `json:"brokerSlug,omitempty"`
+	Domain     string     `json:"domain"`
+	TxtName    string     `json:"txtName"`
+	TxtValue   string     `json:"txtValue"`
+	Verified   bool       `json:"verified"`
+	VerifiedAt *time.Time `json:"verifiedAt,omitempty"`
+}
+
+// DomainVerificationInput defines model for DomainVerificationInput.
+type DomainVerificationInput struct {
+	BrokerSlug *string `json:"brokerSlug,omitempty"`
+	Domain     string  `json:"domain"`
 }
 
 // EmailTemplate defines model for EmailTemplate.
@@ -562,6 +621,14 @@ type OrgMember struct {
 	UserId openapi_types.UUID `json:"userId"`
 }
 
+// Passkey defines model for Passkey.
+type Passkey struct {
+	CreatedAt  time.Time          `json:"createdAt"`
+	Id         openapi_types.UUID `json:"id"`
+	LastUsedAt *time.Time         `json:"lastUsedAt,omitempty"`
+	Name       string             `json:"name"`
+}
+
 // RoleInput defines model for RoleInput.
 type RoleInput struct {
 	Description string   `json:"description"`
@@ -587,6 +654,18 @@ type ScimGroupMappingInput struct {
 	RoleId         *openapi_types.UUID `json:"roleId,omitempty"`
 }
 
+// ScimStats defines model for ScimStats.
+type ScimStats struct {
+	ActiveTokens     int        `json:"activeTokens"`
+	DeactivatedUsers int        `json:"deactivatedUsers"`
+	Groups           int        `json:"groups"`
+	LastSyncAt       *time.Time `json:"lastSyncAt,omitempty"`
+	LastUsedAt       *time.Time `json:"lastUsedAt,omitempty"`
+	Members          int        `json:"members"`
+	ProvisionedUsers int        `json:"provisionedUsers"`
+	RevokedTokens    int        `json:"revokedTokens"`
+}
+
 // ScimToken defines model for ScimToken.
 type ScimToken struct {
 	CreatedAt      time.Time           `json:"createdAt"`
@@ -598,6 +677,13 @@ type ScimToken struct {
 	Prefix         string              `json:"prefix"`
 	RevokedAt      *time.Time          `json:"revokedAt,omitempty"`
 	RoleId         *openapi_types.UUID `json:"roleId,omitempty"`
+}
+
+// ScimTokenCheck defines model for ScimTokenCheck.
+type ScimTokenCheck struct {
+	Reason *string    `json:"reason,omitempty"`
+	Token  *ScimToken `json:"token,omitempty"`
+	Valid  bool       `json:"valid"`
 }
 
 // ScimTokenInput defines model for ScimTokenInput.
@@ -718,6 +804,16 @@ type UserImportResult struct {
 // UserImportResultResultsStatus defines model for UserImportResult.Results.Status.
 type UserImportResultResultsStatus string
 
+// UserOrganization defines model for UserOrganization.
+type UserOrganization struct {
+	OrgId    openapi_types.UUID `json:"orgId"`
+	OrgName  string             `json:"orgName"`
+	OrgSlug  string             `json:"orgSlug"`
+	RoleId   openapi_types.UUID `json:"roleId"`
+	RoleName string             `json:"roleName"`
+	Source   string             `json:"source"`
+}
+
 // UserPatch defines model for UserPatch.
 type UserPatch struct {
 	Banned          *bool                 `json:"banned,omitempty"`
@@ -784,6 +880,20 @@ type ListAuditLogsParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 	Limit  *int    `form:"limit,omitempty" json:"limit,omitempty"`
 }
+
+// ListDirectoryParams defines parameters for ListDirectory.
+type ListDirectoryParams struct {
+	Search         *string                 `form:"search,omitempty" json:"search,omitempty"`
+	Status         *string                 `form:"status,omitempty" json:"status,omitempty"`
+	RoleId         *openapi_types.UUID     `form:"roleId,omitempty" json:"roleId,omitempty"`
+	OrganizationId *openapi_types.UUID     `form:"organizationId,omitempty" json:"organizationId,omitempty"`
+	Mfa            *ListDirectoryParamsMfa `form:"mfa,omitempty" json:"mfa,omitempty"`
+	Page           *int                    `form:"page,omitempty" json:"page,omitempty"`
+	PageSize       *int                    `form:"pageSize,omitempty" json:"pageSize,omitempty"`
+}
+
+// ListDirectoryParamsMfa defines parameters for ListDirectory.
+type ListDirectoryParamsMfa string
 
 // CreateInviteJSONBody defines body for CreateInvite for application/json ContentType.
 type CreateInviteJSONBody struct {
@@ -853,6 +963,9 @@ type CreateClientJSONRequestBody = ClientInput
 
 // UpdateClientJSONRequestBody defines body for UpdateClient for application/json ContentType.
 type UpdateClientJSONRequestBody = ClientInput
+
+// VerifyEmailDomainJSONRequestBody defines body for VerifyEmailDomain for application/json ContentType.
+type VerifyEmailDomainJSONRequestBody = DomainVerificationInput
 
 // UpdateFeaturesJSONRequestBody defines body for UpdateFeatures for application/json ContentType.
 type UpdateFeaturesJSONRequestBody = TenantFeatures
@@ -1047,6 +1160,25 @@ type ClientInterface interface {
 	// RotateClientSecret performs a POST /api/v1/admin/clients/{id}/rotate (the `RotateClientSecret` operationId) request.
 	RotateClientSecret(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListDirectory Search and filter tenant users with server-side pagination
+	//
+	// Corresponds with GET /api/v1/admin/directory (the `ListDirectory` operationId).
+	ListDirectory(ctx context.Context, params *ListDirectoryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// VerifyEmailDomainWithBody Create or check a DNS TXT ownership proof for an email domain
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/admin/domain-verifications (the `VerifyEmailDomain` operationId).
+	VerifyEmailDomainWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// VerifyEmailDomain Create or check a DNS TXT ownership proof for an email domain
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/admin/domain-verifications (the `VerifyEmailDomain` operationId).
+	VerifyEmailDomain(ctx context.Context, body VerifyEmailDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetFeatures performs a GET /api/v1/admin/features (the `GetFeatures` operationId) request.
 	GetFeatures(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -1173,6 +1305,9 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	UpdateScimGroupMapping(ctx context.Context, id ResourceID, body UpdateScimGroupMappingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetScimStats performs a GET /api/v1/admin/scim/stats (the `GetScimStats` operationId) request.
+	GetScimStats(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListScimTokens performs a GET /api/v1/admin/scim/tokens (the `ListScimTokens` operationId) request.
 	ListScimTokens(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -1186,6 +1321,12 @@ type ClientInterface interface {
 
 	// RevokeScimToken performs a DELETE /api/v1/admin/scim/tokens/{id} (the `RevokeScimToken` operationId) request.
 	RevokeScimToken(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CheckScimToken performs a POST /api/v1/admin/scim/tokens/{id}/check (the `CheckScimToken` operationId) request.
+	CheckScimToken(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RotateScimToken performs a POST /api/v1/admin/scim/tokens/{id}/rotate (the `RotateScimToken` operationId) request.
+	RotateScimToken(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSecurity performs a GET /api/v1/admin/security (the `GetSecurity` operationId) request.
 	GetSecurity(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -1251,6 +1392,9 @@ type ClientInterface interface {
 	// UpdateUser performs a PATCH /api/v1/admin/users/{id} (the `UpdateUser` operationId) request.
 	// Takes a body of the `application/json` content type.
 	UpdateUser(ctx context.Context, id ResourceID, body UpdateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetUserDetails performs a GET /api/v1/admin/users/{id}/details (the `GetUserDetails` operationId) request.
+	GetUserDetails(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ResetUserMFA performs a POST /api/v1/admin/users/{id}/mfa/reset (the `ResetUserMFA` operationId) request.
 	ResetUserMFA(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -1526,6 +1670,55 @@ func (c *Client) UpdateClient(ctx context.Context, id ResourceID, body UpdateCli
 // RotateClientSecret performs a POST /api/v1/admin/clients/{id}/rotate (the `RotateClientSecret` operationId) request.
 func (c *Client) RotateClientSecret(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRotateClientSecretRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListDirectory Search and filter tenant users with server-side pagination
+//
+// Corresponds with GET /api/v1/admin/directory (the `ListDirectory` operationId).
+func (c *Client) ListDirectory(ctx context.Context, params *ListDirectoryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDirectoryRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// VerifyEmailDomainWithBody Create or check a DNS TXT ownership proof for an email domain
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/admin/domain-verifications (the `VerifyEmailDomain` operationId).
+func (c *Client) VerifyEmailDomainWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewVerifyEmailDomainRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// VerifyEmailDomain Create or check a DNS TXT ownership proof for an email domain
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/admin/domain-verifications (the `VerifyEmailDomain` operationId).
+func (c *Client) VerifyEmailDomain(ctx context.Context, body VerifyEmailDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewVerifyEmailDomainRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -1982,6 +2175,19 @@ func (c *Client) UpdateScimGroupMapping(ctx context.Context, id ResourceID, body
 	return c.Client.Do(req)
 }
 
+// GetScimStats performs a GET /api/v1/admin/scim/stats (the `GetScimStats` operationId) request.
+func (c *Client) GetScimStats(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetScimStatsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListScimTokens performs a GET /api/v1/admin/scim/tokens (the `ListScimTokens` operationId) request.
 func (c *Client) ListScimTokens(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListScimTokensRequest(c.Server)
@@ -2026,6 +2232,32 @@ func (c *Client) CreateScimToken(ctx context.Context, body CreateScimTokenJSONRe
 // RevokeScimToken performs a DELETE /api/v1/admin/scim/tokens/{id} (the `RevokeScimToken` operationId) request.
 func (c *Client) RevokeScimToken(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRevokeScimTokenRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CheckScimToken performs a POST /api/v1/admin/scim/tokens/{id}/check (the `CheckScimToken` operationId) request.
+func (c *Client) CheckScimToken(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCheckScimTokenRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RotateScimToken performs a POST /api/v1/admin/scim/tokens/{id}/rotate (the `RotateScimToken` operationId) request.
+func (c *Client) RotateScimToken(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRotateScimTokenRequest(c.Server, id)
 	if err != nil {
 		return nil, err
 	}
@@ -2241,6 +2473,19 @@ func (c *Client) UpdateUserWithBody(ctx context.Context, id ResourceID, contentT
 // Takes a body of the `application/json` content type.
 func (c *Client) UpdateUser(ctx context.Context, id ResourceID, body UpdateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateUserRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetUserDetails performs a GET /api/v1/admin/users/{id}/details (the `GetUserDetails` operationId) request.
+func (c *Client) GetUserDetails(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetUserDetailsRequest(c.Server, id)
 	if err != nil {
 		return nil, err
 	}
@@ -2980,6 +3225,175 @@ func NewRotateClientSecretRequest(server string, id ResourceID) (*http.Request, 
 		return nil, err
 	}
 
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewListDirectoryRequest constructs an http.Request for the ListDirectory method
+func NewListDirectoryRequest(server string, params *ListDirectoryParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/directory"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoleId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "roleId", *params.RoleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organizationId", *params.OrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Mfa != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "mfa", *params.Mfa, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pageSize", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewVerifyEmailDomainRequest calls the generic VerifyEmailDomain builder with application/json body
+func NewVerifyEmailDomainRequest(server string, body VerifyEmailDomainJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewVerifyEmailDomainRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewVerifyEmailDomainRequestWithBody constructs an http.Request for the VerifyEmailDomain method, with any body, and a specified content type
+func NewVerifyEmailDomainRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/domain-verifications"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 	sdk.SetHeader(req)
 
 	return req, nil
@@ -3782,6 +4196,35 @@ func NewUpdateScimGroupMappingRequestWithBody(server string, id ResourceID, cont
 	return req, nil
 }
 
+// NewGetScimStatsRequest constructs an http.Request for the GetScimStats method
+func NewGetScimStatsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/scim/stats"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
 // NewListScimTokensRequest constructs an http.Request for the ListScimTokens method
 func NewListScimTokensRequest(server string) (*http.Request, error) {
 	var err error
@@ -3879,6 +4322,78 @@ func NewRevokeScimTokenRequest(server string, id ResourceID) (*http.Request, err
 	}
 
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewCheckScimTokenRequest constructs an http.Request for the CheckScimToken method
+func NewCheckScimTokenRequest(server string, id ResourceID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/scim/tokens/" + pathParam0 + "/check"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewRotateScimTokenRequest constructs an http.Request for the RotateScimToken method
+func NewRotateScimTokenRequest(server string, id ResourceID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/scim/tokens/" + pathParam0 + "/rotate"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -4305,6 +4820,42 @@ func NewUpdateUserRequestWithBody(server string, id ResourceID, contentType stri
 	}
 
 	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewGetUserDetailsRequest constructs an http.Request for the GetUserDetails method
+func NewGetUserDetailsRequest(server string, id ResourceID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/users/" + pathParam0 + "/details"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
 	sdk.SetHeader(req)
 
 	return req, nil
@@ -5016,6 +5567,27 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	RotateClientSecretWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*RotateClientSecretResponse, error)
 
+	// ListDirectoryWithResponse Search and filter tenant users with server-side pagination
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/admin/directory (the `ListDirectory` operationId).
+	ListDirectoryWithResponse(ctx context.Context, params *ListDirectoryParams, reqEditors ...RequestEditorFn) (*ListDirectoryResponse, error)
+
+	// VerifyEmailDomainWithBodyWithResponse Create or check a DNS TXT ownership proof for an email domain
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/domain-verifications (the `VerifyEmailDomain` operationId).
+	VerifyEmailDomainWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*VerifyEmailDomainResponse, error)
+
+	// VerifyEmailDomainWithResponse Create or check a DNS TXT ownership proof for an email domain
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/domain-verifications (the `VerifyEmailDomain` operationId).
+	VerifyEmailDomainWithResponse(ctx context.Context, body VerifyEmailDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*VerifyEmailDomainResponse, error)
+
 	// GetFeaturesWithResponse performs a GET /api/v1/admin/features (the `GetFeatures` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -5182,6 +5754,11 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	UpdateScimGroupMappingWithResponse(ctx context.Context, id ResourceID, body UpdateScimGroupMappingJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateScimGroupMappingResponse, error)
 
+	// GetScimStatsWithResponse performs a GET /api/v1/admin/scim/stats (the `GetScimStats` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetScimStatsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetScimStatsResponse, error)
+
 	// ListScimTokensWithResponse performs a GET /api/v1/admin/scim/tokens (the `ListScimTokens` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -5201,6 +5778,16 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	RevokeScimTokenWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*RevokeScimTokenResponse, error)
+
+	// CheckScimTokenWithResponse performs a POST /api/v1/admin/scim/tokens/{id}/check (the `CheckScimToken` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	CheckScimTokenWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*CheckScimTokenResponse, error)
+
+	// RotateScimTokenWithResponse performs a POST /api/v1/admin/scim/tokens/{id}/rotate (the `RotateScimToken` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	RotateScimTokenWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*RotateScimTokenResponse, error)
 
 	// GetSecurityWithResponse performs a GET /api/v1/admin/security (the `GetSecurity` operationId) request.
 	//
@@ -5284,6 +5871,11 @@ type ClientWithResponsesInterface interface {
 	// UpdateUserWithResponse performs a PATCH /api/v1/admin/users/{id} (the `UpdateUser` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	UpdateUserWithResponse(ctx context.Context, id ResourceID, body UpdateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateUserResponse, error)
+
+	// GetUserDetailsWithResponse performs a GET /api/v1/admin/users/{id}/details (the `GetUserDetails` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetUserDetailsWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*GetUserDetailsResponse, error)
 
 	// ResetUserMFAWithResponse performs a POST /api/v1/admin/users/{id}/mfa/reset (the `ResetUserMFA` operationId) request.
 	//
@@ -5916,6 +6508,102 @@ func (r RotateClientSecretResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r RotateClientSecretResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListDirectoryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AdminDirectory
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListDirectoryResponse) GetJSON200() *AdminDirectory {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r ListDirectoryResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListDirectoryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDirectoryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDirectoryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDirectoryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type VerifyEmailDomainResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DomainVerification
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r VerifyEmailDomainResponse) GetJSON200() *DomainVerification {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r VerifyEmailDomainResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r VerifyEmailDomainResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r VerifyEmailDomainResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r VerifyEmailDomainResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r VerifyEmailDomainResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -6846,6 +7534,54 @@ func (r UpdateScimGroupMappingResponse) ContentType() string {
 	return ""
 }
 
+type GetScimStatsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ScimStats
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetScimStatsResponse) GetJSON200() *ScimStats {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetScimStatsResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetScimStatsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetScimStatsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetScimStatsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetScimStatsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListScimTokensResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -6977,6 +7713,102 @@ func (r RevokeScimTokenResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r RevokeScimTokenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CheckScimTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ScimTokenCheck
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CheckScimTokenResponse) GetJSON200() *ScimTokenCheck {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r CheckScimTokenResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r CheckScimTokenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CheckScimTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CheckScimTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CheckScimTokenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RotateScimTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ScimTokenSecret
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RotateScimTokenResponse) GetJSON200() *ScimTokenSecret {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r RotateScimTokenResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r RotateScimTokenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RotateScimTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RotateScimTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RotateScimTokenResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -7470,6 +8302,54 @@ func (r UpdateUserResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateUserResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetUserDetailsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AdminUserDetail
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetUserDetailsResponse) GetJSON200() *AdminUserDetail {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetUserDetailsResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetUserDetailsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetUserDetailsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetUserDetailsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetUserDetailsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -8289,6 +9169,45 @@ func (c *ClientWithResponses) RotateClientSecretWithResponse(ctx context.Context
 	return ParseRotateClientSecretResponse(rsp)
 }
 
+// ListDirectoryWithResponse Search and filter tenant users with server-side pagination
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/admin/directory (the `ListDirectory` operationId).
+func (c *ClientWithResponses) ListDirectoryWithResponse(ctx context.Context, params *ListDirectoryParams, reqEditors ...RequestEditorFn) (*ListDirectoryResponse, error) {
+	rsp, err := c.ListDirectory(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDirectoryResponse(rsp)
+}
+
+// VerifyEmailDomainWithBodyWithResponse Create or check a DNS TXT ownership proof for an email domain
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/domain-verifications (the `VerifyEmailDomain` operationId).
+func (c *ClientWithResponses) VerifyEmailDomainWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*VerifyEmailDomainResponse, error) {
+	rsp, err := c.VerifyEmailDomainWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseVerifyEmailDomainResponse(rsp)
+}
+
+// VerifyEmailDomainWithResponse Create or check a DNS TXT ownership proof for an email domain
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/domain-verifications (the `VerifyEmailDomain` operationId).
+func (c *ClientWithResponses) VerifyEmailDomainWithResponse(ctx context.Context, body VerifyEmailDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*VerifyEmailDomainResponse, error) {
+	rsp, err := c.VerifyEmailDomain(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseVerifyEmailDomainResponse(rsp)
+}
+
 // GetFeaturesWithResponse performs a GET /api/v1/admin/features (the `GetFeatures` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -8647,6 +9566,17 @@ func (c *ClientWithResponses) UpdateScimGroupMappingWithResponse(ctx context.Con
 	return ParseUpdateScimGroupMappingResponse(rsp)
 }
 
+// GetScimStatsWithResponse performs a GET /api/v1/admin/scim/stats (the `GetScimStats` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetScimStatsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetScimStatsResponse, error) {
+	rsp, err := c.GetScimStats(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetScimStatsResponse(rsp)
+}
+
 // ListScimTokensWithResponse performs a GET /api/v1/admin/scim/tokens (the `ListScimTokens` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -8689,6 +9619,28 @@ func (c *ClientWithResponses) RevokeScimTokenWithResponse(ctx context.Context, i
 		return nil, err
 	}
 	return ParseRevokeScimTokenResponse(rsp)
+}
+
+// CheckScimTokenWithResponse performs a POST /api/v1/admin/scim/tokens/{id}/check (the `CheckScimToken` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) CheckScimTokenWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*CheckScimTokenResponse, error) {
+	rsp, err := c.CheckScimToken(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCheckScimTokenResponse(rsp)
+}
+
+// RotateScimTokenWithResponse performs a POST /api/v1/admin/scim/tokens/{id}/rotate (the `RotateScimToken` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) RotateScimTokenWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*RotateScimTokenResponse, error) {
+	rsp, err := c.RotateScimToken(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRotateScimTokenResponse(rsp)
 }
 
 // GetSecurityWithResponse performs a GET /api/v1/admin/security (the `GetSecurity` operationId) request.
@@ -8862,6 +9814,17 @@ func (c *ClientWithResponses) UpdateUserWithResponse(ctx context.Context, id Res
 		return nil, err
 	}
 	return ParseUpdateUserResponse(rsp)
+}
+
+// GetUserDetailsWithResponse performs a GET /api/v1/admin/users/{id}/details (the `GetUserDetails` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetUserDetailsWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*GetUserDetailsResponse, error) {
+	rsp, err := c.GetUserDetails(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetUserDetailsResponse(rsp)
 }
 
 // ResetUserMFAWithResponse performs a POST /api/v1/admin/users/{id}/mfa/reset (the `ResetUserMFA` operationId) request.
@@ -9432,6 +10395,72 @@ func ParseRotateClientSecretResponse(rsp *http.Response) (*RotateClientSecretRes
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest Secret
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListDirectoryResponse parses an HTTP response from a ListDirectoryWithResponse call
+func ParseListDirectoryResponse(rsp *http.Response) (*ListDirectoryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDirectoryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AdminDirectory
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseVerifyEmailDomainResponse parses an HTTP response from a VerifyEmailDomainWithResponse call
+func ParseVerifyEmailDomainResponse(rsp *http.Response) (*VerifyEmailDomainResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &VerifyEmailDomainResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DomainVerification
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -10094,6 +11123,39 @@ func ParseUpdateScimGroupMappingResponse(rsp *http.Response) (*UpdateScimGroupMa
 	return response, nil
 }
 
+// ParseGetScimStatsResponse parses an HTTP response from a GetScimStatsWithResponse call
+func ParseGetScimStatsResponse(rsp *http.Response) (*GetScimStatsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetScimStatsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ScimStats
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListScimTokensResponse parses an HTTP response from a ListScimTokensWithResponse call
 func ParseListScimTokensResponse(rsp *http.Response) (*ListScimTokensResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -10176,6 +11238,72 @@ func ParseRevokeScimTokenResponse(rsp *http.Response) (*RevokeScimTokenResponse,
 	switch {
 	case rsp.StatusCode == 204:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCheckScimTokenResponse parses an HTTP response from a CheckScimTokenWithResponse call
+func ParseCheckScimTokenResponse(rsp *http.Response) (*CheckScimTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CheckScimTokenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ScimTokenCheck
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRotateScimTokenResponse parses an HTTP response from a RotateScimTokenWithResponse call
+func ParseRotateScimTokenResponse(rsp *http.Response) (*RotateScimTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RotateScimTokenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ScimTokenSecret
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest Error
@@ -10519,6 +11647,39 @@ func ParseUpdateUserResponse(rsp *http.Response) (*UpdateUserResponse, error) {
 	switch {
 	case rsp.StatusCode == 204:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetUserDetailsResponse parses an HTTP response from a GetUserDetailsWithResponse call
+func ParseGetUserDetailsResponse(rsp *http.Response) (*GetUserDetailsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetUserDetailsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AdminUserDetail
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest Error
