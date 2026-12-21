@@ -381,20 +381,26 @@ type AdminAPIKey struct {
 type AdminClient struct {
 	ClientId     string             `json:"clientId"`
 	Confidential bool               `json:"confidential"`
+	Description  *string            `json:"description,omitempty"`
 	GrantTypes   []string           `json:"grantTypes"`
 	Id           openapi_types.UUID `json:"id"`
+	LaunchUrl    *string            `json:"launchUrl,omitempty"`
+	Logo         *string            `json:"logo,omitempty"`
 	Name         string             `json:"name"`
 
 	// PostLogoutRedirectUris Exact URIs allowed for RP-Initiated Logout redirects.
 	PostLogoutRedirectUris *[]string `json:"postLogoutRedirectUris,omitempty"`
+	Published              *bool     `json:"published,omitempty"`
 	RedirectUris           []string  `json:"redirectUris"`
 
 	// RequirePkce Require PKCE S256 for authorization code flows. Public clients always require PKCE.
-	RequirePkce *bool    `json:"requirePkce,omitempty"`
-	Scopes      []string `json:"scopes"`
+	RequirePkce *bool     `json:"requirePkce,omitempty"`
+	Roles       *[]string `json:"roles,omitempty"`
+	Scopes      []string  `json:"scopes"`
 
 	// TokenEndpointAuthMethod Client authentication method accepted at the token endpoint.
 	TokenEndpointAuthMethod *TokenEndpointAuthMethod `json:"tokenEndpointAuthMethod,omitempty"`
+	UserIds                 *[]string                `json:"userIds,omitempty"`
 }
 
 // AdminDirectory defines model for AdminDirectory.
@@ -519,6 +525,29 @@ type Broker struct {
 // BrokerProtocol defines model for Broker.Protocol.
 type BrokerProtocol string
 
+// ClientApp defines model for ClientApp.
+type ClientApp struct {
+	ClientId    string             `json:"clientId"`
+	Description string             `json:"description"`
+	Id          openapi_types.UUID `json:"id"`
+	LaunchUrl   string             `json:"launchUrl"`
+	Logo        string             `json:"logo"`
+	Name        string             `json:"name"`
+	Published   bool               `json:"published"`
+	Roles       []string           `json:"roles"`
+	UserIds     []string           `json:"userIds"`
+}
+
+// ClientAppInput defines model for ClientAppInput.
+type ClientAppInput struct {
+	Description *string   `json:"description,omitempty"`
+	LaunchUrl   *string   `json:"launchUrl,omitempty"`
+	Logo        *string   `json:"logo,omitempty"`
+	Published   *bool     `json:"published,omitempty"`
+	Roles       *[]string `json:"roles,omitempty"`
+	UserIds     *[]string `json:"userIds,omitempty"`
+}
+
 // ClientInput defines model for ClientInput.
 type ClientInput struct {
 	ClientId     string   `json:"clientId"`
@@ -583,6 +612,12 @@ type ErrorResponse struct {
 	LinkToken *string `json:"linkToken,omitempty"`
 	Message   string  `json:"message"`
 	TraceId   string  `json:"trace_id"`
+}
+
+// FetchedAppIcon defines model for FetchedAppIcon.
+type FetchedAppIcon struct {
+	Logo      string `json:"logo"`
+	SourceUrl string `json:"sourceUrl"`
 }
 
 // NotificationSettings defines model for NotificationSettings.
@@ -918,6 +953,11 @@ type CreateAPIKeyJSONBody struct {
 	Scopes    []string   `json:"scopes"`
 }
 
+// FetchClientIconJSONBody defines body for FetchClientIcon for application/json ContentType.
+type FetchClientIconJSONBody struct {
+	Url string `json:"url"`
+}
+
 // ListAuditLogsParams defines parameters for ListAuditLogs.
 type ListAuditLogsParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
@@ -1003,6 +1043,9 @@ type CreateTenantApiKeysJSONBodyScopes string
 // CreateAPIKeyJSONRequestBody defines body for CreateAPIKey for application/json ContentType.
 type CreateAPIKeyJSONRequestBody CreateAPIKeyJSONBody
 
+// FetchClientIconJSONRequestBody defines body for FetchClientIcon for application/json ContentType.
+type FetchClientIconJSONRequestBody FetchClientIconJSONBody
+
 // SaveBrokerJSONRequestBody defines body for SaveBroker for application/json ContentType.
 type SaveBrokerJSONRequestBody = Broker
 
@@ -1011,6 +1054,9 @@ type CreateClientJSONRequestBody = ClientInput
 
 // UpdateClientJSONRequestBody defines body for UpdateClient for application/json ContentType.
 type UpdateClientJSONRequestBody = ClientInput
+
+// UpdateClientAppJSONRequestBody defines body for UpdateClientApp for application/json ContentType.
+type UpdateClientAppJSONRequestBody = ClientAppInput
 
 // VerifyEmailDomainJSONRequestBody defines body for VerifyEmailDomain for application/json ContentType.
 type VerifyEmailDomainJSONRequestBody = DomainVerificationInput
@@ -1166,6 +1212,14 @@ type ClientInterface interface {
 	// RevokeAPIKey performs a DELETE /api/v1/admin/api-keys/{id} (the `RevokeAPIKey` operationId) request.
 	RevokeAPIKey(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// FetchClientIconWithBody performs a POST /api/v1/admin/apps/fetch-icon (the `FetchClientIcon` operationId) request,
+	// with any type of body and a specified content type.
+	FetchClientIconWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FetchClientIcon performs a POST /api/v1/admin/apps/fetch-icon (the `FetchClientIcon` operationId) request.
+	// Takes a body of the `application/json` content type.
+	FetchClientIcon(ctx context.Context, body FetchClientIconJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListAuditLogs performs a GET /api/v1/admin/audit-logs (the `ListAuditLogs` operationId) request.
 	ListAuditLogs(ctx context.Context, params *ListAuditLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -1204,6 +1258,14 @@ type ClientInterface interface {
 	// UpdateClient performs a PUT /api/v1/admin/clients/{id} (the `UpdateClient` operationId) request.
 	// Takes a body of the `application/json` content type.
 	UpdateClient(ctx context.Context, id ResourceID, body UpdateClientJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateClientAppWithBody performs a PUT /api/v1/admin/clients/{id}/app (the `UpdateClientApp` operationId) request,
+	// with any type of body and a specified content type.
+	UpdateClientAppWithBody(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateClientApp performs a PUT /api/v1/admin/clients/{id}/app (the `UpdateClientApp` operationId) request.
+	// Takes a body of the `application/json` content type.
+	UpdateClientApp(ctx context.Context, id ResourceID, body UpdateClientAppJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RotateClientSecret performs a POST /api/v1/admin/clients/{id}/rotate (the `RotateClientSecret` operationId) request.
 	RotateClientSecret(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -1569,6 +1631,34 @@ func (c *Client) RevokeAPIKey(ctx context.Context, id ResourceID, reqEditors ...
 	return c.Client.Do(req)
 }
 
+// FetchClientIconWithBody performs a POST /api/v1/admin/apps/fetch-icon (the `FetchClientIcon` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) FetchClientIconWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFetchClientIconRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FetchClientIcon performs a POST /api/v1/admin/apps/fetch-icon (the `FetchClientIcon` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) FetchClientIcon(ctx context.Context, body FetchClientIconJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFetchClientIconRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListAuditLogs performs a GET /api/v1/admin/audit-logs (the `ListAuditLogs` operationId) request.
 func (c *Client) ListAuditLogs(ctx context.Context, params *ListAuditLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListAuditLogsRequest(c.Server, params)
@@ -1708,6 +1798,34 @@ func (c *Client) UpdateClientWithBody(ctx context.Context, id ResourceID, conten
 // Takes a body of the `application/json` content type.
 func (c *Client) UpdateClient(ctx context.Context, id ResourceID, body UpdateClientJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateClientRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateClientAppWithBody performs a PUT /api/v1/admin/clients/{id}/app (the `UpdateClientApp` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) UpdateClientAppWithBody(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateClientAppRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateClientApp performs a PUT /api/v1/admin/clients/{id}/app (the `UpdateClientApp` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) UpdateClientApp(ctx context.Context, id ResourceID, body UpdateClientAppJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateClientAppRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -2923,6 +3041,47 @@ func NewRevokeAPIKeyRequest(server string, id ResourceID) (*http.Request, error)
 	return req, nil
 }
 
+// NewFetchClientIconRequest calls the generic FetchClientIcon builder with application/json body
+func NewFetchClientIconRequest(server string, body FetchClientIconJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFetchClientIconRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewFetchClientIconRequestWithBody constructs an http.Request for the FetchClientIcon method, with any body, and a specified content type
+func NewFetchClientIconRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/apps/fetch-icon"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
 // NewListAuditLogsRequest constructs an http.Request for the ListAuditLogs method
 func NewListAuditLogsRequest(server string, params *ListAuditLogsParams) (*http.Request, error) {
 	var err error
@@ -3238,6 +3397,54 @@ func NewUpdateClientRequestWithBody(server string, id ResourceID, contentType st
 	}
 
 	operationPath := "/api/v1/admin/clients/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewUpdateClientAppRequest calls the generic UpdateClientApp builder with application/json body
+func NewUpdateClientAppRequest(server string, id ResourceID, body UpdateClientAppJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateClientAppRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewUpdateClientAppRequestWithBody constructs an http.Request for the UpdateClientApp method, with any body, and a specified content type
+func NewUpdateClientAppRequestWithBody(server string, id ResourceID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/clients/" + pathParam0 + "/app"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -5631,6 +5838,16 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	RevokeAPIKeyWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*RevokeAPIKeyResponse, error)
 
+	// FetchClientIconWithBodyWithResponse performs a POST /api/v1/admin/apps/fetch-icon (the `FetchClientIcon` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FetchClientIconWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FetchClientIconResponse, error)
+
+	// FetchClientIconWithResponse performs a POST /api/v1/admin/apps/fetch-icon (the `FetchClientIcon` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	FetchClientIconWithResponse(ctx context.Context, body FetchClientIconJSONRequestBody, reqEditors ...RequestEditorFn) (*FetchClientIconResponse, error)
+
 	// ListAuditLogsWithResponse performs a GET /api/v1/admin/audit-logs (the `ListAuditLogs` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -5685,6 +5902,16 @@ type ClientWithResponsesInterface interface {
 	// UpdateClientWithResponse performs a PUT /api/v1/admin/clients/{id} (the `UpdateClient` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	UpdateClientWithResponse(ctx context.Context, id ResourceID, body UpdateClientJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateClientResponse, error)
+
+	// UpdateClientAppWithBodyWithResponse performs a PUT /api/v1/admin/clients/{id}/app (the `UpdateClientApp` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UpdateClientAppWithBodyWithResponse(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateClientAppResponse, error)
+
+	// UpdateClientAppWithResponse performs a PUT /api/v1/admin/clients/{id}/app (the `UpdateClientApp` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	UpdateClientAppWithResponse(ctx context.Context, id ResourceID, body UpdateClientAppJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateClientAppResponse, error)
 
 	// RotateClientSecretWithResponse performs a POST /api/v1/admin/clients/{id}/rotate (the `RotateClientSecret` operationId) request.
 	//
@@ -6239,6 +6466,54 @@ func (r RevokeAPIKeyResponse) ContentType() string {
 	return ""
 }
 
+type FetchClientIconResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FetchedAppIcon
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FetchClientIconResponse) GetJSON200() *FetchedAppIcon {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r FetchClientIconResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r FetchClientIconResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FetchClientIconResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FetchClientIconResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FetchClientIconResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListAuditLogsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -6589,6 +6864,54 @@ func (r UpdateClientResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateClientResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateClientAppResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ClientApp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateClientAppResponse) GetJSON200() *ClientApp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r UpdateClientAppResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateClientAppResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateClientAppResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateClientAppResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateClientAppResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -9214,6 +9537,28 @@ func (c *ClientWithResponses) RevokeAPIKeyWithResponse(ctx context.Context, id R
 	return ParseRevokeAPIKeyResponse(rsp)
 }
 
+// FetchClientIconWithBodyWithResponse performs a POST /api/v1/admin/apps/fetch-icon (the `FetchClientIcon` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FetchClientIconWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FetchClientIconResponse, error) {
+	rsp, err := c.FetchClientIconWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFetchClientIconResponse(rsp)
+}
+
+// FetchClientIconWithResponse performs a POST /api/v1/admin/apps/fetch-icon (the `FetchClientIcon` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FetchClientIconWithResponse(ctx context.Context, body FetchClientIconJSONRequestBody, reqEditors ...RequestEditorFn) (*FetchClientIconResponse, error) {
+	rsp, err := c.FetchClientIcon(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFetchClientIconResponse(rsp)
+}
+
 // ListAuditLogsWithResponse performs a GET /api/v1/admin/audit-logs (the `ListAuditLogs` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -9333,6 +9678,28 @@ func (c *ClientWithResponses) UpdateClientWithResponse(ctx context.Context, id R
 		return nil, err
 	}
 	return ParseUpdateClientResponse(rsp)
+}
+
+// UpdateClientAppWithBodyWithResponse performs a PUT /api/v1/admin/clients/{id}/app (the `UpdateClientApp` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UpdateClientAppWithBodyWithResponse(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateClientAppResponse, error) {
+	rsp, err := c.UpdateClientAppWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateClientAppResponse(rsp)
+}
+
+// UpdateClientAppWithResponse performs a PUT /api/v1/admin/clients/{id}/app (the `UpdateClientApp` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UpdateClientAppWithResponse(ctx context.Context, id ResourceID, body UpdateClientAppJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateClientAppResponse, error) {
+	rsp, err := c.UpdateClientApp(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateClientAppResponse(rsp)
 }
 
 // RotateClientSecretWithResponse performs a POST /api/v1/admin/clients/{id}/rotate (the `RotateClientSecret` operationId) request.
@@ -10319,6 +10686,39 @@ func ParseRevokeAPIKeyResponse(rsp *http.Response) (*RevokeAPIKeyResponse, error
 	return response, nil
 }
 
+// ParseFetchClientIconResponse parses an HTTP response from a FetchClientIconWithResponse call
+func ParseFetchClientIconResponse(rsp *http.Response) (*FetchClientIconResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FetchClientIconResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FetchedAppIcon
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListAuditLogsResponse parses an HTTP response from a ListAuditLogsWithResponse call
 func ParseListAuditLogsResponse(rsp *http.Response) (*ListAuditLogsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -10554,6 +10954,39 @@ func ParseUpdateClientResponse(rsp *http.Response) (*UpdateClientResponse, error
 	switch {
 	case rsp.StatusCode == 204:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateClientAppResponse parses an HTTP response from a UpdateClientAppWithResponse call
+func ParseUpdateClientAppResponse(rsp *http.Response) (*UpdateClientAppResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateClientAppResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ClientApp
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest Error
