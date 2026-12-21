@@ -293,6 +293,30 @@ func (e WebhookInputStatus) Valid() bool {
 	}
 }
 
+// Defines values for GetAdminAnalyticsParamsRange.
+const (
+	Custom GetAdminAnalyticsParamsRange = "custom"
+	N24h   GetAdminAnalyticsParamsRange = "24h"
+	N30d   GetAdminAnalyticsParamsRange = "30d"
+	N7d    GetAdminAnalyticsParamsRange = "7d"
+)
+
+// Valid indicates whether the value is a known member of the GetAdminAnalyticsParamsRange enum.
+func (e GetAdminAnalyticsParamsRange) Valid() bool {
+	switch e {
+	case Custom:
+		return true
+	case N24h:
+		return true
+	case N30d:
+		return true
+	case N7d:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ListDirectoryParamsMfa.
 const (
 	Enrolled    ListDirectoryParamsMfa = "enrolled"
@@ -305,6 +329,30 @@ func (e ListDirectoryParamsMfa) Valid() bool {
 	case Enrolled:
 		return true
 	case NotEnrolled:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListSecurityAlertsParamsStatus.
+const (
+	Acknowledged ListSecurityAlertsParamsStatus = "acknowledged"
+	Open         ListSecurityAlertsParamsStatus = "open"
+	Resolved     ListSecurityAlertsParamsStatus = "resolved"
+	Unresolved   ListSecurityAlertsParamsStatus = "unresolved"
+)
+
+// Valid indicates whether the value is a known member of the ListSecurityAlertsParamsStatus enum.
+func (e ListSecurityAlertsParamsStatus) Valid() bool {
+	switch e {
+	case Acknowledged:
+		return true
+	case Open:
+		return true
+	case Resolved:
+		return true
+	case Unresolved:
 		return true
 	default:
 		return false
@@ -375,6 +423,63 @@ type AdminAPIKey struct {
 	Prefix     string             `json:"prefix"`
 	RevokedAt  *time.Time         `json:"revokedAt,omitempty"`
 	Scopes     []string           `json:"scopes"`
+}
+
+// AdminAnalyticsBreakdownRow defines model for AdminAnalyticsBreakdownRow.
+type AdminAnalyticsBreakdownRow struct {
+	Total int    `json:"total"`
+	Value string `json:"value"`
+}
+
+// AdminAnalyticsDay defines model for AdminAnalyticsDay.
+type AdminAnalyticsDay struct {
+	Date             string `json:"date"`
+	MfaChallenges    *int   `json:"mfaChallenges,omitempty"`
+	MfaEnrollments   *int   `json:"mfaEnrollments,omitempty"`
+	ScimFailures     *int   `json:"scimFailures,omitempty"`
+	SigninsFailed    *int   `json:"signinsFailed,omitempty"`
+	SigninsSucceeded *int   `json:"signinsSucceeded,omitempty"`
+	TheftDetected    *int   `json:"theftDetected,omitempty"`
+	TotalEvents      *int   `json:"totalEvents,omitempty"`
+}
+
+// AdminAnalyticsEventTotal defines model for AdminAnalyticsEventTotal.
+type AdminAnalyticsEventTotal struct {
+	Denied    *int   `json:"denied,omitempty"`
+	EventType string `json:"eventType"`
+	Success   *int   `json:"success,omitempty"`
+	Total     *int   `json:"total,omitempty"`
+}
+
+// AdminAnalyticsResponse defines model for AdminAnalyticsResponse.
+type AdminAnalyticsResponse struct {
+	Available bool                                    `json:"available"`
+	Breakdown map[string][]AdminAnalyticsBreakdownRow `json:"breakdown"`
+	Daily     []AdminAnalyticsDay                     `json:"daily"`
+	Deltas    *map[string]float32                     `json:"deltas,omitempty"`
+	Events    []AdminAnalyticsEventTotal              `json:"events"`
+	Freshness time.Time                               `json:"freshness"`
+	From      time.Time                               `json:"from"`
+	Previous  AdminAnalyticsSummary                   `json:"previous"`
+	Range     string                                  `json:"range"`
+	Summary   AdminAnalyticsSummary                   `json:"summary"`
+	To        time.Time                               `json:"to"`
+}
+
+// AdminAnalyticsSummary defines model for AdminAnalyticsSummary.
+type AdminAnalyticsSummary struct {
+	MfaAdoption       *float32 `json:"mfaAdoption,omitempty"`
+	MfaChallenges     *int     `json:"mfaChallenges,omitempty"`
+	MfaEnrollments    *int     `json:"mfaEnrollments,omitempty"`
+	ScimFailures      *int     `json:"scimFailures,omitempty"`
+	SigninsFailed     *int     `json:"signinsFailed,omitempty"`
+	SigninsSucceeded  *int     `json:"signinsSucceeded,omitempty"`
+	SsoAttempts       *int     `json:"ssoAttempts,omitempty"`
+	SsoSuccessRate    *float32 `json:"ssoSuccessRate,omitempty"`
+	SuccessRate       *float32 `json:"successRate,omitempty"`
+	TheftDetected     *int     `json:"theftDetected,omitempty"`
+	TotalEvents       *int     `json:"totalEvents,omitempty"`
+	UniqueActiveUsers *int     `json:"uniqueActiveUsers,omitempty"`
 }
 
 // AdminClient defines model for AdminClient.
@@ -480,19 +585,24 @@ type AdminWebhookStatus string
 
 // AuditEntry defines model for AuditEntry.
 type AuditEntry struct {
-	Action        string             `json:"action"`
-	ActorEmail    *string            `json:"actorEmail,omitempty"`
-	ActorId       *string            `json:"actorId,omitempty"`
-	ActorType     string             `json:"actorType"`
-	CreatedAt     time.Time          `json:"createdAt"`
-	FailureReason *string            `json:"failureReason,omitempty"`
-	Id            openapi_types.UUID `json:"id"`
-	IpAddress     *string            `json:"ipAddress,omitempty"`
-	Metadata      map[string]any     `json:"metadata"`
-	Outcome       string             `json:"outcome"`
-	TargetId      *string            `json:"targetId,omitempty"`
-	TargetType    *string            `json:"targetType,omitempty"`
-	TraceId       *string            `json:"traceId,omitempty"`
+	Action         string              `json:"action"`
+	ActorEmail     *string             `json:"actorEmail,omitempty"`
+	ActorId        *string             `json:"actorId,omitempty"`
+	ActorType      string              `json:"actorType"`
+	AuthMethod     *string             `json:"authMethod,omitempty"`
+	ClientId       *string             `json:"clientId,omitempty"`
+	CreatedAt      time.Time           `json:"createdAt"`
+	FailureReason  *string             `json:"failureReason,omitempty"`
+	Id             openapi_types.UUID  `json:"id"`
+	IpAddress      *string             `json:"ipAddress,omitempty"`
+	Metadata       map[string]any      `json:"metadata"`
+	OrganizationId *openapi_types.UUID `json:"organizationId,omitempty"`
+	Outcome        string              `json:"outcome"`
+	Provider       *string             `json:"provider,omitempty"`
+	TargetId       *string             `json:"targetId,omitempty"`
+	TargetType     *string             `json:"targetType,omitempty"`
+	TraceId        *string             `json:"traceId,omitempty"`
+	UserAgent      *string             `json:"userAgent,omitempty"`
 }
 
 // AuditPage defines model for AuditPage.
@@ -524,6 +634,12 @@ type Broker struct {
 
 // BrokerProtocol defines model for Broker.Protocol.
 type BrokerProtocol string
+
+// BrokerTestResult defines model for BrokerTestResult.
+type BrokerTestResult struct {
+	Message string `json:"message"`
+	Ok      bool   `json:"ok"`
+}
 
 // ClientApp defines model for ClientApp.
 type ClientApp struct {
@@ -725,7 +841,9 @@ type ScimGroupMappingInput struct {
 type ScimStats struct {
 	ActiveTokens     int        `json:"activeTokens"`
 	DeactivatedUsers int        `json:"deactivatedUsers"`
+	FailedOperations *int       `json:"failedOperations,omitempty"`
 	Groups           int        `json:"groups"`
+	LastFailureAt    *time.Time `json:"lastFailureAt,omitempty"`
 	LastSyncAt       *time.Time `json:"lastSyncAt,omitempty"`
 	LastUsedAt       *time.Time `json:"lastUsedAt,omitempty"`
 	Members          int        `json:"members"`
@@ -769,7 +887,43 @@ type ScimTokenSecret struct {
 
 // Secret defines model for Secret.
 type Secret struct {
-	Secret string `json:"secret"`
+	Id     *openapi_types.UUID `json:"id,omitempty"`
+	Secret string              `json:"secret"`
+}
+
+// SecurityAlert defines model for SecurityAlert.
+type SecurityAlert struct {
+	AcknowledgedAt     *time.Time          `json:"acknowledgedAt,omitempty"`
+	AcknowledgedBy     *openapi_types.UUID `json:"acknowledgedBy,omitempty"`
+	AcknowledgmentNote *string             `json:"acknowledgmentNote,omitempty"`
+	ActorId            *openapi_types.UUID `json:"actorId,omitempty"`
+	AlertType          string              `json:"alertType"`
+	CreatedAt          time.Time           `json:"createdAt"`
+	EventId            *openapi_types.UUID `json:"eventId,omitempty"`
+	Id                 openapi_types.UUID  `json:"id"`
+	Metadata           *map[string]any     `json:"metadata,omitempty"`
+	ResolutionNote     *string             `json:"resolutionNote,omitempty"`
+	ResolvedAt         *time.Time          `json:"resolvedAt,omitempty"`
+	ResolvedBy         *openapi_types.UUID `json:"resolvedBy,omitempty"`
+	ResourceId         *string             `json:"resourceId,omitempty"`
+	ResourceType       *string             `json:"resourceType,omitempty"`
+	Severity           string              `json:"severity"`
+	Status             string              `json:"status"`
+	Summary            *string             `json:"summary,omitempty"`
+	Title              string              `json:"title"`
+	UpdatedAt          time.Time           `json:"updatedAt"`
+}
+
+// SecurityAlertPage defines model for SecurityAlertPage.
+type SecurityAlertPage struct {
+	Counts     *map[string]int `json:"counts,omitempty"`
+	Items      []SecurityAlert `json:"items"`
+	NextCursor *string         `json:"nextCursor,omitempty"`
+}
+
+// SecurityAlertResolution defines model for SecurityAlertResolution.
+type SecurityAlertResolution struct {
+	Note *string `json:"note,omitempty"`
 }
 
 // SecurityPolicy defines model for SecurityPolicy.
@@ -910,6 +1064,7 @@ type WebhookDelivery struct {
 	HttpStatus   *int                  `json:"httpStatus,omitempty"`
 	Id           openapi_types.UUID    `json:"id"`
 	LatencyMs    *int                  `json:"latencyMs,omitempty"`
+	NextRetryAt  *time.Time            `json:"nextRetryAt,omitempty"`
 	Status       WebhookDeliveryStatus `json:"status"`
 	UpdatedAt    time.Time             `json:"updatedAt"`
 	WebhookId    openapi_types.UUID    `json:"webhookId"`
@@ -946,6 +1101,19 @@ type ResourceID = openapi_types.UUID
 // Error defines model for Error.
 type Error = ErrorResponse
 
+// GetAdminAnalyticsParams defines parameters for GetAdminAnalytics.
+type GetAdminAnalyticsParams struct {
+	Range          *GetAdminAnalyticsParamsRange `form:"range,omitempty" json:"range,omitempty"`
+	From           *time.Time                    `form:"from,omitempty" json:"from,omitempty"`
+	To             *time.Time                    `form:"to,omitempty" json:"to,omitempty"`
+	OrganizationId *openapi_types.UUID           `form:"organization_id,omitempty" json:"organization_id,omitempty"`
+	ApplicationId  *string                       `form:"application_id,omitempty" json:"application_id,omitempty"`
+	Provider       *string                       `form:"provider,omitempty" json:"provider,omitempty"`
+}
+
+// GetAdminAnalyticsParamsRange defines parameters for GetAdminAnalytics.
+type GetAdminAnalyticsParamsRange string
+
 // CreateAPIKeyJSONBody defines body for CreateAPIKey for application/json ContentType.
 type CreateAPIKeyJSONBody struct {
 	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
@@ -960,8 +1128,18 @@ type FetchClientIconJSONBody struct {
 
 // ListAuditLogsParams defines parameters for ListAuditLogs.
 type ListAuditLogsParams struct {
-	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
-	Limit  *int    `form:"limit,omitempty" json:"limit,omitempty"`
+	Cursor         *string             `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Limit          *int                `form:"limit,omitempty" json:"limit,omitempty"`
+	Action         *string             `form:"action,omitempty" json:"action,omitempty"`
+	Outcome        *string             `form:"outcome,omitempty" json:"outcome,omitempty"`
+	ActorId        *string             `form:"actor_id,omitempty" json:"actor_id,omitempty"`
+	Event          *openapi_types.UUID `form:"event,omitempty" json:"event,omitempty"`
+	Search         *string             `form:"search,omitempty" json:"search,omitempty"`
+	OrganizationId *openapi_types.UUID `form:"organization_id,omitempty" json:"organization_id,omitempty"`
+	ApplicationId  *string             `form:"application_id,omitempty" json:"application_id,omitempty"`
+	Provider       *string             `form:"provider,omitempty" json:"provider,omitempty"`
+	From           *time.Time          `form:"from,omitempty" json:"from,omitempty"`
+	To             *time.Time          `form:"to,omitempty" json:"to,omitempty"`
 }
 
 // ListDirectoryParams defines parameters for ListDirectory.
@@ -985,6 +1163,12 @@ type CreateInviteJSONBody struct {
 	RoleId openapi_types.UUID `json:"roleId"`
 }
 
+// ListOrganizationsParams defines parameters for ListOrganizations.
+type ListOrganizationsParams struct {
+	// Summary Omit member and pending-invite expansions when true
+	Summary *bool `form:"summary,omitempty" json:"summary,omitempty"`
+}
+
 // CreateOrganizationJSONBody defines body for CreateOrganization for application/json ContentType.
 type CreateOrganizationJSONBody struct {
 	Name string `json:"name"`
@@ -1002,6 +1186,18 @@ type SetMemberJSONBody struct {
 	RoleId openapi_types.UUID `json:"roleId"`
 	UserId openapi_types.UUID `json:"userId"`
 }
+
+// ListSecurityAlertsParams defines parameters for ListSecurityAlerts.
+type ListSecurityAlertsParams struct {
+	Status    *ListSecurityAlertsParamsStatus `form:"status,omitempty" json:"status,omitempty"`
+	Severity  *string                         `form:"severity,omitempty" json:"severity,omitempty"`
+	AlertType *string                         `form:"alert_type,omitempty" json:"alert_type,omitempty"`
+	Cursor    *string                         `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Limit     *int                            `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// ListSecurityAlertsParamsStatus defines parameters for ListSecurityAlerts.
+type ListSecurityAlertsParamsStatus string
 
 // ImportUsersParams defines parameters for ImportUsers.
 type ImportUsersParams struct {
@@ -1099,6 +1295,12 @@ type CreateScimTokenJSONRequestBody = ScimTokenInput
 
 // UpdateSecurityJSONRequestBody defines body for UpdateSecurity for application/json ContentType.
 type UpdateSecurityJSONRequestBody = SecurityPolicy
+
+// AcknowledgeSecurityAlertJSONRequestBody defines body for AcknowledgeSecurityAlert for application/json ContentType.
+type AcknowledgeSecurityAlertJSONRequestBody = SecurityAlertResolution
+
+// ResolveSecurityAlertJSONRequestBody defines body for ResolveSecurityAlert for application/json ContentType.
+type ResolveSecurityAlertJSONRequestBody = SecurityAlertResolution
 
 // CreateUserJSONRequestBody defines body for CreateUser for application/json ContentType.
 type CreateUserJSONRequestBody = CreateUserRequest
@@ -1198,6 +1400,9 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 // The interface specification for the client above.
 type ClientInterface interface {
 
+	// GetAdminAnalytics performs a GET /api/v1/admin/analytics (the `GetAdminAnalytics` operationId) request.
+	GetAdminAnalytics(ctx context.Context, params *GetAdminAnalyticsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListAPIKeys performs a GET /api/v1/admin/api-keys (the `ListAPIKeys` operationId) request.
 	ListAPIKeys(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -1236,6 +1441,11 @@ type ClientInterface interface {
 	// SaveBroker performs a PUT /api/v1/admin/brokers/{brokerSlug} (the `SaveBroker` operationId) request.
 	// Takes a body of the `application/json` content type.
 	SaveBroker(ctx context.Context, brokerSlug string, body SaveBrokerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TestBroker Probe a configured identity provider endpoint or validate SAML metadata
+	//
+	// Corresponds with POST /api/v1/admin/brokers/{brokerSlug}/test (the `TestBroker` operationId).
+	TestBroker(ctx context.Context, brokerSlug string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListClients performs a GET /api/v1/admin/clients (the `ListClients` operationId) request.
 	ListClients(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -1356,7 +1566,7 @@ type ClientInterface interface {
 	SendTestSMS(ctx context.Context, body SendTestSMSJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListOrganizations performs a GET /api/v1/admin/organizations (the `ListOrganizations` operationId) request.
-	ListOrganizations(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ListOrganizations(ctx context.Context, params *ListOrganizationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateOrganizationWithBody performs a POST /api/v1/admin/organizations (the `CreateOrganization` operationId) request,
 	// with any type of body and a specified content type.
@@ -1448,6 +1658,25 @@ type ClientInterface interface {
 	// UpdateSecurity performs a PUT /api/v1/admin/security (the `UpdateSecurity` operationId) request.
 	// Takes a body of the `application/json` content type.
 	UpdateSecurity(ctx context.Context, body UpdateSecurityJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListSecurityAlerts performs a GET /api/v1/admin/security-alerts (the `ListSecurityAlerts` operationId) request.
+	ListSecurityAlerts(ctx context.Context, params *ListSecurityAlertsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AcknowledgeSecurityAlertWithBody performs a POST /api/v1/admin/security-alerts/{id}/acknowledge (the `AcknowledgeSecurityAlert` operationId) request,
+	// with any type of body and a specified content type.
+	AcknowledgeSecurityAlertWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AcknowledgeSecurityAlert performs a POST /api/v1/admin/security-alerts/{id}/acknowledge (the `AcknowledgeSecurityAlert` operationId) request.
+	// Takes a body of the `application/json` content type.
+	AcknowledgeSecurityAlert(ctx context.Context, id openapi_types.UUID, body AcknowledgeSecurityAlertJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ResolveSecurityAlertWithBody performs a POST /api/v1/admin/security-alerts/{id}/resolve (the `ResolveSecurityAlert` operationId) request,
+	// with any type of body and a specified content type.
+	ResolveSecurityAlertWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ResolveSecurityAlert performs a POST /api/v1/admin/security-alerts/{id}/resolve (the `ResolveSecurityAlert` operationId) request.
+	// Takes a body of the `application/json` content type.
+	ResolveSecurityAlert(ctx context.Context, id openapi_types.UUID, body ResolveSecurityAlertJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RotateSigningKey performs a POST /api/v1/admin/security/rotate (the `RotateSigningKey` operationId) request.
 	RotateSigningKey(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -1575,6 +1804,19 @@ type ClientInterface interface {
 	// CreateTenantApiKeys performs a POST /internal/v1/tenants/{id}/api-keys (the `CreateTenantApiKeys` operationId) request.
 	// Takes a body of the `application/json` content type.
 	CreateTenantApiKeys(ctx context.Context, id ResourceID, body CreateTenantApiKeysJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+}
+
+// GetAdminAnalytics performs a GET /api/v1/admin/analytics (the `GetAdminAnalytics` operationId) request.
+func (c *Client) GetAdminAnalytics(ctx context.Context, params *GetAdminAnalyticsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetAdminAnalyticsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
 }
 
 // ListAPIKeys performs a GET /api/v1/admin/api-keys (the `ListAPIKeys` operationId) request.
@@ -1716,6 +1958,21 @@ func (c *Client) SaveBrokerWithBody(ctx context.Context, brokerSlug string, cont
 // Takes a body of the `application/json` content type.
 func (c *Client) SaveBroker(ctx context.Context, brokerSlug string, body SaveBrokerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSaveBrokerRequest(c.Server, brokerSlug, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TestBroker Probe a configured identity provider endpoint or validate SAML metadata
+//
+// Corresponds with POST /api/v1/admin/brokers/{brokerSlug}/test (the `TestBroker` operationId).
+func (c *Client) TestBroker(ctx context.Context, brokerSlug string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTestBrokerRequest(c.Server, brokerSlug)
 	if err != nil {
 		return nil, err
 	}
@@ -2125,8 +2382,8 @@ func (c *Client) SendTestSMS(ctx context.Context, body SendTestSMSJSONRequestBod
 }
 
 // ListOrganizations performs a GET /api/v1/admin/organizations (the `ListOrganizations` operationId) request.
-func (c *Client) ListOrganizations(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListOrganizationsRequest(c.Server)
+func (c *Client) ListOrganizations(ctx context.Context, params *ListOrganizationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListOrganizationsRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -2468,6 +2725,75 @@ func (c *Client) UpdateSecurityWithBody(ctx context.Context, contentType string,
 // Takes a body of the `application/json` content type.
 func (c *Client) UpdateSecurity(ctx context.Context, body UpdateSecurityJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateSecurityRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListSecurityAlerts performs a GET /api/v1/admin/security-alerts (the `ListSecurityAlerts` operationId) request.
+func (c *Client) ListSecurityAlerts(ctx context.Context, params *ListSecurityAlertsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListSecurityAlertsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AcknowledgeSecurityAlertWithBody performs a POST /api/v1/admin/security-alerts/{id}/acknowledge (the `AcknowledgeSecurityAlert` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) AcknowledgeSecurityAlertWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAcknowledgeSecurityAlertRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AcknowledgeSecurityAlert performs a POST /api/v1/admin/security-alerts/{id}/acknowledge (the `AcknowledgeSecurityAlert` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) AcknowledgeSecurityAlert(ctx context.Context, id openapi_types.UUID, body AcknowledgeSecurityAlertJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAcknowledgeSecurityAlertRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ResolveSecurityAlertWithBody performs a POST /api/v1/admin/security-alerts/{id}/resolve (the `ResolveSecurityAlert` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) ResolveSecurityAlertWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewResolveSecurityAlertRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ResolveSecurityAlert performs a POST /api/v1/admin/security-alerts/{id}/resolve (the `ResolveSecurityAlert` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) ResolveSecurityAlert(ctx context.Context, id openapi_types.UUID, body ResolveSecurityAlertJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewResolveSecurityAlertRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -2935,6 +3261,122 @@ func (c *Client) CreateTenantApiKeys(ctx context.Context, id ResourceID, body Cr
 	return c.Client.Do(req)
 }
 
+// NewGetAdminAnalyticsRequest constructs an http.Request for the GetAdminAnalytics method
+func NewGetAdminAnalyticsRequest(server string, params *GetAdminAnalyticsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/analytics"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Range != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "range", *params.Range, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization_id", *params.OrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ApplicationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "application_id", *params.ApplicationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Provider != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "provider", *params.Provider, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
 // NewListAPIKeysRequest constructs an http.Request for the ListAPIKeys method
 func NewListAPIKeysRequest(server string) (*http.Request, error) {
 	var err error
@@ -3134,6 +3576,126 @@ func NewListAuditLogsRequest(server string, params *ListAuditLogsParams) (*http.
 
 		}
 
+		if params.Action != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "action", *params.Action, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Outcome != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "outcome", *params.Outcome, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ActorId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "actor_id", *params.ActorId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Event != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "event", *params.Event, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization_id", *params.OrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ApplicationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "application_id", *params.ApplicationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Provider != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "provider", *params.Provider, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -3258,6 +3820,42 @@ func NewSaveBrokerRequestWithBody(server string, brokerSlug string, contentType 
 	}
 
 	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewTestBrokerRequest constructs an http.Request for the TestBroker method
+func NewTestBrokerRequest(server string, brokerSlug string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "brokerSlug", brokerSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/brokers/" + pathParam0 + "/test"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
 	sdk.SetHeader(req)
 
 	return req, nil
@@ -4071,7 +4669,7 @@ func NewSendTestSMSRequestWithBody(server string, contentType string, body io.Re
 }
 
 // NewListOrganizationsRequest constructs an http.Request for the ListOrganizations method
-func NewListOrganizationsRequest(server string) (*http.Request, error) {
+func NewListOrganizationsRequest(server string, params *ListOrganizationsParams) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -4087,6 +4685,33 @@ func NewListOrganizationsRequest(server string) (*http.Request, error) {
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Summary != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "summary", *params.Summary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -4734,6 +5359,206 @@ func NewUpdateSecurityRequestWithBody(server string, contentType string, body io
 	}
 
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewListSecurityAlertsRequest constructs an http.Request for the ListSecurityAlerts method
+func NewListSecurityAlertsRequest(server string, params *ListSecurityAlertsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/security-alerts"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Severity != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "severity", *params.Severity, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.AlertType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "alert_type", *params.AlertType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewAcknowledgeSecurityAlertRequest calls the generic AcknowledgeSecurityAlert builder with application/json body
+func NewAcknowledgeSecurityAlertRequest(server string, id openapi_types.UUID, body AcknowledgeSecurityAlertJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAcknowledgeSecurityAlertRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewAcknowledgeSecurityAlertRequestWithBody constructs an http.Request for the AcknowledgeSecurityAlert method, with any body, and a specified content type
+func NewAcknowledgeSecurityAlertRequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/security-alerts/" + pathParam0 + "/acknowledge"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewResolveSecurityAlertRequest calls the generic ResolveSecurityAlert builder with application/json body
+func NewResolveSecurityAlertRequest(server string, id openapi_types.UUID, body ResolveSecurityAlertJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewResolveSecurityAlertRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewResolveSecurityAlertRequestWithBody constructs an http.Request for the ResolveSecurityAlert method, with any body, and a specified content type
+func NewResolveSecurityAlertRequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/security-alerts/" + pathParam0 + "/resolve"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -5818,6 +6643,11 @@ func WithBaseURL(baseURL string) ClientOption {
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
 
+	// GetAdminAnalyticsWithResponse performs a GET /api/v1/admin/analytics (the `GetAdminAnalytics` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetAdminAnalyticsWithResponse(ctx context.Context, params *GetAdminAnalyticsParams, reqEditors ...RequestEditorFn) (*GetAdminAnalyticsResponse, error)
+
 	// ListAPIKeysWithResponse performs a GET /api/v1/admin/api-keys (the `ListAPIKeys` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -5872,6 +6702,13 @@ type ClientWithResponsesInterface interface {
 	// SaveBrokerWithResponse performs a PUT /api/v1/admin/brokers/{brokerSlug} (the `SaveBroker` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	SaveBrokerWithResponse(ctx context.Context, brokerSlug string, body SaveBrokerJSONRequestBody, reqEditors ...RequestEditorFn) (*SaveBrokerResponse, error)
+
+	// TestBrokerWithResponse Probe a configured identity provider endpoint or validate SAML metadata
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/brokers/{brokerSlug}/test (the `TestBroker` operationId).
+	TestBrokerWithResponse(ctx context.Context, brokerSlug string, reqEditors ...RequestEditorFn) (*TestBrokerResponse, error)
 
 	// ListClientsWithResponse performs a GET /api/v1/admin/clients (the `ListClients` operationId) request.
 	//
@@ -6028,7 +6865,7 @@ type ClientWithResponsesInterface interface {
 	// ListOrganizationsWithResponse performs a GET /api/v1/admin/organizations (the `ListOrganizations` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	ListOrganizationsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListOrganizationsResponse, error)
+	ListOrganizationsWithResponse(ctx context.Context, params *ListOrganizationsParams, reqEditors ...RequestEditorFn) (*ListOrganizationsResponse, error)
 
 	// CreateOrganizationWithBodyWithResponse performs a POST /api/v1/admin/organizations (the `CreateOrganization` operationId) request,
 	// with any type of body and a specified content type.
@@ -6154,6 +6991,31 @@ type ClientWithResponsesInterface interface {
 	// UpdateSecurityWithResponse performs a PUT /api/v1/admin/security (the `UpdateSecurity` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	UpdateSecurityWithResponse(ctx context.Context, body UpdateSecurityJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateSecurityResponse, error)
+
+	// ListSecurityAlertsWithResponse performs a GET /api/v1/admin/security-alerts (the `ListSecurityAlerts` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListSecurityAlertsWithResponse(ctx context.Context, params *ListSecurityAlertsParams, reqEditors ...RequestEditorFn) (*ListSecurityAlertsResponse, error)
+
+	// AcknowledgeSecurityAlertWithBodyWithResponse performs a POST /api/v1/admin/security-alerts/{id}/acknowledge (the `AcknowledgeSecurityAlert` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AcknowledgeSecurityAlertWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcknowledgeSecurityAlertResponse, error)
+
+	// AcknowledgeSecurityAlertWithResponse performs a POST /api/v1/admin/security-alerts/{id}/acknowledge (the `AcknowledgeSecurityAlert` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	AcknowledgeSecurityAlertWithResponse(ctx context.Context, id openapi_types.UUID, body AcknowledgeSecurityAlertJSONRequestBody, reqEditors ...RequestEditorFn) (*AcknowledgeSecurityAlertResponse, error)
+
+	// ResolveSecurityAlertWithBodyWithResponse performs a POST /api/v1/admin/security-alerts/{id}/resolve (the `ResolveSecurityAlert` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ResolveSecurityAlertWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ResolveSecurityAlertResponse, error)
+
+	// ResolveSecurityAlertWithResponse performs a POST /api/v1/admin/security-alerts/{id}/resolve (the `ResolveSecurityAlert` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	ResolveSecurityAlertWithResponse(ctx context.Context, id openapi_types.UUID, body ResolveSecurityAlertJSONRequestBody, reqEditors ...RequestEditorFn) (*ResolveSecurityAlertResponse, error)
 
 	// RotateSigningKeyWithResponse performs a POST /api/v1/admin/security/rotate (the `RotateSigningKey` operationId) request.
 	//
@@ -6327,6 +7189,54 @@ type ClientWithResponsesInterface interface {
 	// CreateTenantApiKeysWithResponse performs a POST /internal/v1/tenants/{id}/api-keys (the `CreateTenantApiKeys` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	CreateTenantApiKeysWithResponse(ctx context.Context, id ResourceID, body CreateTenantApiKeysJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateTenantApiKeysResponse, error)
+}
+
+type GetAdminAnalyticsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AdminAnalyticsResponse
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetAdminAnalyticsResponse) GetJSON200() *AdminAnalyticsResponse {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetAdminAnalyticsResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetAdminAnalyticsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetAdminAnalyticsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetAdminAnalyticsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetAdminAnalyticsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
 }
 
 type ListAPIKeysResponse struct {
@@ -6686,6 +7596,54 @@ func (r SaveBrokerResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r SaveBrokerResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TestBrokerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *BrokerTestResult
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TestBrokerResponse) GetJSON200() *BrokerTestResult {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r TestBrokerResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r TestBrokerResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TestBrokerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TestBrokerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TestBrokerResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -8356,6 +9314,150 @@ func (r UpdateSecurityResponse) ContentType() string {
 	return ""
 }
 
+type ListSecurityAlertsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SecurityAlertPage
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListSecurityAlertsResponse) GetJSON200() *SecurityAlertPage {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r ListSecurityAlertsResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListSecurityAlertsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListSecurityAlertsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListSecurityAlertsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListSecurityAlertsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AcknowledgeSecurityAlertResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SecurityAlert
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AcknowledgeSecurityAlertResponse) GetJSON200() *SecurityAlert {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r AcknowledgeSecurityAlertResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r AcknowledgeSecurityAlertResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AcknowledgeSecurityAlertResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AcknowledgeSecurityAlertResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AcknowledgeSecurityAlertResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ResolveSecurityAlertResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SecurityAlert
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ResolveSecurityAlertResponse) GetJSON200() *SecurityAlert {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r ResolveSecurityAlertResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ResolveSecurityAlertResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ResolveSecurityAlertResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ResolveSecurityAlertResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ResolveSecurityAlertResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type RotateSigningKeyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -9493,6 +10595,17 @@ func (r CreateTenantApiKeysResponse) ContentType() string {
 	return ""
 }
 
+// GetAdminAnalyticsWithResponse performs a GET /api/v1/admin/analytics (the `GetAdminAnalytics` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetAdminAnalyticsWithResponse(ctx context.Context, params *GetAdminAnalyticsParams, reqEditors ...RequestEditorFn) (*GetAdminAnalyticsResponse, error) {
+	rsp, err := c.GetAdminAnalytics(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetAdminAnalyticsResponse(rsp)
+}
+
 // ListAPIKeysWithResponse performs a GET /api/v1/admin/api-keys (the `ListAPIKeys` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -9612,6 +10725,19 @@ func (c *ClientWithResponses) SaveBrokerWithResponse(ctx context.Context, broker
 		return nil, err
 	}
 	return ParseSaveBrokerResponse(rsp)
+}
+
+// TestBrokerWithResponse Probe a configured identity provider endpoint or validate SAML metadata
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/brokers/{brokerSlug}/test (the `TestBroker` operationId).
+func (c *ClientWithResponses) TestBrokerWithResponse(ctx context.Context, brokerSlug string, reqEditors ...RequestEditorFn) (*TestBrokerResponse, error) {
+	rsp, err := c.TestBroker(ctx, brokerSlug, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTestBrokerResponse(rsp)
 }
 
 // ListClientsWithResponse performs a GET /api/v1/admin/clients (the `ListClients` operationId) request.
@@ -9937,8 +11063,8 @@ func (c *ClientWithResponses) SendTestSMSWithResponse(ctx context.Context, body 
 // ListOrganizationsWithResponse performs a GET /api/v1/admin/organizations (the `ListOrganizations` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) ListOrganizationsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListOrganizationsResponse, error) {
-	rsp, err := c.ListOrganizations(ctx, reqEditors...)
+func (c *ClientWithResponses) ListOrganizationsWithResponse(ctx context.Context, params *ListOrganizationsParams, reqEditors ...RequestEditorFn) (*ListOrganizationsResponse, error) {
+	rsp, err := c.ListOrganizations(ctx, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -10218,6 +11344,61 @@ func (c *ClientWithResponses) UpdateSecurityWithResponse(ctx context.Context, bo
 		return nil, err
 	}
 	return ParseUpdateSecurityResponse(rsp)
+}
+
+// ListSecurityAlertsWithResponse performs a GET /api/v1/admin/security-alerts (the `ListSecurityAlerts` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListSecurityAlertsWithResponse(ctx context.Context, params *ListSecurityAlertsParams, reqEditors ...RequestEditorFn) (*ListSecurityAlertsResponse, error) {
+	rsp, err := c.ListSecurityAlerts(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListSecurityAlertsResponse(rsp)
+}
+
+// AcknowledgeSecurityAlertWithBodyWithResponse performs a POST /api/v1/admin/security-alerts/{id}/acknowledge (the `AcknowledgeSecurityAlert` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AcknowledgeSecurityAlertWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcknowledgeSecurityAlertResponse, error) {
+	rsp, err := c.AcknowledgeSecurityAlertWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAcknowledgeSecurityAlertResponse(rsp)
+}
+
+// AcknowledgeSecurityAlertWithResponse performs a POST /api/v1/admin/security-alerts/{id}/acknowledge (the `AcknowledgeSecurityAlert` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AcknowledgeSecurityAlertWithResponse(ctx context.Context, id openapi_types.UUID, body AcknowledgeSecurityAlertJSONRequestBody, reqEditors ...RequestEditorFn) (*AcknowledgeSecurityAlertResponse, error) {
+	rsp, err := c.AcknowledgeSecurityAlert(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAcknowledgeSecurityAlertResponse(rsp)
+}
+
+// ResolveSecurityAlertWithBodyWithResponse performs a POST /api/v1/admin/security-alerts/{id}/resolve (the `ResolveSecurityAlert` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ResolveSecurityAlertWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ResolveSecurityAlertResponse, error) {
+	rsp, err := c.ResolveSecurityAlertWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseResolveSecurityAlertResponse(rsp)
+}
+
+// ResolveSecurityAlertWithResponse performs a POST /api/v1/admin/security-alerts/{id}/resolve (the `ResolveSecurityAlert` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ResolveSecurityAlertWithResponse(ctx context.Context, id openapi_types.UUID, body ResolveSecurityAlertJSONRequestBody, reqEditors ...RequestEditorFn) (*ResolveSecurityAlertResponse, error) {
+	rsp, err := c.ResolveSecurityAlert(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseResolveSecurityAlertResponse(rsp)
 }
 
 // RotateSigningKeyWithResponse performs a POST /api/v1/admin/security/rotate (the `RotateSigningKey` operationId) request.
@@ -10591,6 +11772,39 @@ func (c *ClientWithResponses) CreateTenantApiKeysWithResponse(ctx context.Contex
 	return ParseCreateTenantApiKeysResponse(rsp)
 }
 
+// ParseGetAdminAnalyticsResponse parses an HTTP response from a GetAdminAnalyticsWithResponse call
+func ParseGetAdminAnalyticsResponse(rsp *http.Response) (*GetAdminAnalyticsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetAdminAnalyticsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AdminAnalyticsResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListAPIKeysResponse parses an HTTP response from a ListAPIKeysWithResponse call
 func ParseListAPIKeysResponse(rsp *http.Response) (*ListAPIKeysResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -10830,6 +12044,39 @@ func ParseSaveBrokerResponse(rsp *http.Response) (*SaveBrokerResponse, error) {
 	switch {
 	case rsp.StatusCode == 204:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTestBrokerResponse parses an HTTP response from a TestBrokerWithResponse call
+func ParseTestBrokerResponse(rsp *http.Response) (*TestBrokerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TestBrokerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BrokerTestResult
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest Error
@@ -11987,6 +13234,105 @@ func ParseUpdateSecurityResponse(rsp *http.Response) (*UpdateSecurityResponse, e
 	switch {
 	case rsp.StatusCode == 204:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListSecurityAlertsResponse parses an HTTP response from a ListSecurityAlertsWithResponse call
+func ParseListSecurityAlertsResponse(rsp *http.Response) (*ListSecurityAlertsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListSecurityAlertsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SecurityAlertPage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAcknowledgeSecurityAlertResponse parses an HTTP response from a AcknowledgeSecurityAlertWithResponse call
+func ParseAcknowledgeSecurityAlertResponse(rsp *http.Response) (*AcknowledgeSecurityAlertResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AcknowledgeSecurityAlertResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SecurityAlert
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseResolveSecurityAlertResponse parses an HTTP response from a ResolveSecurityAlertWithResponse call
+func ParseResolveSecurityAlertResponse(rsp *http.Response) (*ResolveSecurityAlertResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ResolveSecurityAlertResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SecurityAlert
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest Error
