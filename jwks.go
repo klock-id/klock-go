@@ -24,7 +24,11 @@ type verificationKey struct {
 }
 
 type keyCache struct {
-	url string
+	url       string
+	tenant    string
+	ttl       time.Duration
+	client    *http.Client
+	onWarning func(string)
 
 	mu          sync.Mutex
 	keys        map[string]verificationKey
@@ -80,14 +84,21 @@ func (c *keyCache) lookup(ctx context.Context, kid string, now time.Time) (verif
 }
 
 func (c *keyCache) refresh(kid, etag string, cold bool, now time.Time) {
-	keys, newTag, unchanged := fetchKeys(c.url, etag)
+	keys, newTag, unchanged, warning := fetchKeys(c.url, etag, c.tenant, c.client)
+	if warning != "" && c.onWarning != nil {
+		c.onWarning(warning)
+	}
+	ttl := c.ttl
+	if ttl <= 0 {
+		ttl = time.Hour
+	}
 	c.mu.Lock()
 	if keys != nil || unchanged {
 		if keys != nil {
 			c.keys = keys
 			c.etag = newTag
 		}
-		c.expires = now.Add(time.Hour) // Klock's JWKS max-age
+		c.expires = now.Add(ttl) // Klock's JWKS max-age
 		// A successful initial hit isn't an unknown-kid refresh. Allow an
 		// immediate rollover, but throttle an initial miss like any other.
 		if _, hit := c.keys[kid]; cold && hit {
@@ -108,57 +119,65 @@ var jwksClient = &http.Client{
 
 // A failed fetch preserves the last successful set until its expiry, whereas
 // an explicit empty set removes every key. A 304 renews only a known set.
-func fetchKeys(endpoint, etag string) (map[string]verificationKey, string, bool) {
+func fetchKeys(endpoint, etag, tenant string, httpClient *http.Client) (map[string]verificationKey, string, bool, string) {
 	req, err := http.NewRequest(http.MethodGet, endpoint, nil)
 	if err != nil {
-		return nil, "", false
+		return nil, "", false, ""
 	}
 	u := req.URL
 	if u.Hostname() == "" || u.User != nil || u.Fragment != "" {
-		return nil, "", false
+		return nil, "", false, ""
 	}
 	if u.Scheme != "https" && !(u.Scheme == "http" && (u.Hostname() == "localhost" || net.ParseIP(u.Hostname()).IsLoopback())) {
-		return nil, "", false
+		return nil, "", false, ""
 	}
 	// An unknown kid may indicate rotation even while an intermediary's
 	// cached set is fresh. Require revalidation against the origin.
 	req.Header.Set("Cache-Control", "no-cache")
+	if tenant != "" {
+		req.Header.Set("X-Klock-Tenant", tenant)
+	}
 	if etag != "" {
 		req.Header.Set("If-None-Match", etag)
 	}
 	sdk.SetHeader(req)
-	res, err := jwksClient.Do(req)
+	client := httpClient
+	if client == nil {
+		client = jwksClient
+	}
+	res, err := client.Do(req)
 	if err != nil {
-		return nil, "", false
+		return nil, "", false, ""
 	}
 	defer res.Body.Close()
+	warning := res.Header.Get("X-Klock-SDK-Warning")
 	if res.StatusCode == http.StatusNotModified {
-		return nil, "", etag != ""
+		return nil, "", etag != "", warning
 	}
 	if res.StatusCode != http.StatusOK {
-		return nil, "", false
+		return nil, "", false, warning
 	}
 	const maxSize = 1 << 20
 	body, err := io.ReadAll(io.LimitReader(res.Body, maxSize+1))
 	if err != nil || len(body) > maxSize {
-		return nil, "", false
+		return nil, "", false, warning
 	}
 	var set struct {
 		Keys []jwk `json:"keys"`
 	}
 	if json.Unmarshal(body, &set) != nil || set.Keys == nil {
-		return nil, "", false
+		return nil, "", false, warning
 	}
 	keys := make(map[string]verificationKey, len(set.Keys))
 	for _, k := range set.Keys {
 		if _, duplicate := keys[k.Kid]; duplicate {
-			return nil, "", false
+			return nil, "", false, warning
 		}
 		if key := k.decode(); key.key != nil {
 			keys[k.Kid] = key
 		}
 	}
-	return keys, res.Header.Get("ETag"), false
+	return keys, res.Header.Get("ETag"), false, warning
 }
 
 type jwk struct {
