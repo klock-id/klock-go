@@ -80,11 +80,11 @@ func TestClientSCIMAdminSurface(t *testing.T) {
 	}
 
 	want := []call{
-		{method: http.MethodGet, path: "/api/v1/admin/scim/tokens", sdk: "klock-go/0.4.2"},
-		{method: http.MethodPost, path: "/api/v1/admin/scim/tokens", sdk: "klock-go/0.4.2", body: map[string]any{"name": "Okta"}},
-		{method: http.MethodGet, path: "/api/v1/admin/scim/groups", sdk: "klock-go/0.4.2"},
-		{method: http.MethodPut, path: "/api/v1/admin/scim/groups/" + groupID.String(), sdk: "klock-go/0.4.2", body: map[string]any{}},
-		{method: http.MethodDelete, path: "/api/v1/admin/scim/tokens/" + tokenID.String(), sdk: "klock-go/0.4.2"},
+		{method: http.MethodGet, path: "/api/v1/admin/scim/tokens", sdk: "klock-go/0.5.0"},
+		{method: http.MethodPost, path: "/api/v1/admin/scim/tokens", sdk: "klock-go/0.5.0", body: map[string]any{"name": "Okta"}},
+		{method: http.MethodGet, path: "/api/v1/admin/scim/groups", sdk: "klock-go/0.5.0"},
+		{method: http.MethodPut, path: "/api/v1/admin/scim/groups/" + groupID.String(), sdk: "klock-go/0.5.0", body: map[string]any{}},
+		{method: http.MethodDelete, path: "/api/v1/admin/scim/tokens/" + tokenID.String(), sdk: "klock-go/0.5.0"},
 	}
 	if len(calls) != len(want) {
 		t.Fatalf("calls = %+v", calls)

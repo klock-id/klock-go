@@ -20,7 +20,7 @@ import (
 
 func checkSDKHeader(t *testing.T, r *http.Request) {
 	t.Helper()
-	if values := r.Header.Values("X-Klock-SDK"); len(values) != 1 || values[0] != "klock-go/0.4.2" {
+	if values := r.Header.Values("X-Klock-SDK"); len(values) != 1 || values[0] != "klock-go/0.5.0" {
 		t.Errorf("%s %s: X-Klock-SDK = %q", r.Method, r.URL.Path, values)
 	}
 }
