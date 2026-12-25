@@ -8,7 +8,6 @@ import (
 	"io"
 	"net/http"
 	"slices"
-	"strings"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
@@ -41,35 +40,21 @@ func ClaimsFromContext(ctx context.Context) (*Claims, bool) {
 // (<issuer>/.well-known/jwks.json). Reuse the returned middleware across routes
 // to share its key cache. Verification is local; it does not check revocation.
 func RequireAuth(jwksURL string) func(http.Handler) http.Handler {
-	issuer := strings.TrimSuffix(jwksURL, "/.well-known/jwks.json")
-	parser := jwt.NewParser(jwt.WithValidMethods([]string{"EdDSA", "RS256"}), jwt.WithStrictDecoding(),
-		jwt.WithIssuer(issuer), jwt.WithAudience("klock"), jwt.WithExpirationRequired(), jwt.WithIssuedAt())
-	cache := &keyCache{url: jwksURL}
-	return func(next http.Handler) http.Handler {
-		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			auth := r.Header.Values("Authorization")
-			if len(auth) != 1 {
-				unauthorized(w)
-				return
-			}
-			scheme, raw, ok := strings.Cut(auth[0], " ")
-			if !ok || !strings.EqualFold(scheme, "Bearer") || raw == "" {
-				unauthorized(w)
-				return
-			}
-			// Zero is a valid auth_time, but a missing claim is not.
-			claims := &Claims{AuthTime: -1}
-			_, err := parser.ParseWithClaims(raw, claims, func(token *jwt.Token) (any, error) {
-				return cache.verificationKey(r.Context(), token)
-			})
-			if err != nil || !claims.validSession() {
-				unauthorized(w)
-				return
-			}
-			ctx := context.WithValue(r.Context(), claimsKey{}, claims)
-			next.ServeHTTP(w, r.WithContext(ctx))
-		})
-	}
+	return NewVerifier(jwksURL).RequireAuth()
+}
+
+// OptionalAuth attaches verified Claims when a valid Bearer token is present,
+// passes through requests with no Authorization header, and rejects invalid tokens.
+func OptionalAuth(jwksURL string) func(http.Handler) http.Handler {
+	return NewVerifier(jwksURL).OptionalAuth()
+}
+
+// RequireOrg requires an active organization claim matching orgID.
+// Apply it inside RequireAuth.
+func RequireOrg(orgID uuid.UUID) func(http.Handler) http.Handler {
+	return require(func(c *Claims) bool {
+		return orgID != uuid.Nil && c.OrgID != nil && *c.OrgID == orgID
+	}, `{"code":"forbidden"}`)
 }
 
 // Match the session engine's access-token contract, not an OIDC login's
