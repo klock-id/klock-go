@@ -57,7 +57,7 @@ jobs:
           GITHUB_REPO: ${{ github.repository }}
           OUTPUT: RELEASE_NOTES.md
       - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
           name: Klock Go ${{ steps.meta.outputs.tag }}
