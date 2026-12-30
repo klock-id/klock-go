@@ -17,6 +17,81 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// Defines values for AdminClientAccessPolicy.
+const (
+	AdminClientAccessPolicyAssigned AdminClientAccessPolicy = "assigned"
+	AdminClientAccessPolicyEveryone AdminClientAccessPolicy = "everyone"
+)
+
+// Valid indicates whether the value is a known member of the AdminClientAccessPolicy enum.
+func (e AdminClientAccessPolicy) Valid() bool {
+	switch e {
+	case AdminClientAccessPolicyAssigned:
+		return true
+	case AdminClientAccessPolicyEveryone:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AdminClientIdTokenSignedResponseAlg.
+const (
+	AdminClientIdTokenSignedResponseAlgEdDSA AdminClientIdTokenSignedResponseAlg = "EdDSA"
+	AdminClientIdTokenSignedResponseAlgEmpty AdminClientIdTokenSignedResponseAlg = ""
+	AdminClientIdTokenSignedResponseAlgRS256 AdminClientIdTokenSignedResponseAlg = "RS256"
+)
+
+// Valid indicates whether the value is a known member of the AdminClientIdTokenSignedResponseAlg enum.
+func (e AdminClientIdTokenSignedResponseAlg) Valid() bool {
+	switch e {
+	case AdminClientIdTokenSignedResponseAlgEdDSA:
+		return true
+	case AdminClientIdTokenSignedResponseAlgEmpty:
+		return true
+	case AdminClientIdTokenSignedResponseAlgRS256:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AdminClientScopeAssignedType.
+const (
+	AdminClientScopeAssignedTypeDefault  AdminClientScopeAssignedType = "default"
+	AdminClientScopeAssignedTypeNone     AdminClientScopeAssignedType = "none"
+	AdminClientScopeAssignedTypeOptional AdminClientScopeAssignedType = "optional"
+)
+
+// Valid indicates whether the value is a known member of the AdminClientScopeAssignedType enum.
+func (e AdminClientScopeAssignedType) Valid() bool {
+	switch e {
+	case AdminClientScopeAssignedTypeDefault:
+		return true
+	case AdminClientScopeAssignedTypeNone:
+		return true
+	case AdminClientScopeAssignedTypeOptional:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AdminClientScopeProtocol.
+const (
+	AdminClientScopeProtocolOpenidConnect AdminClientScopeProtocol = "openid-connect"
+)
+
+// Valid indicates whether the value is a known member of the AdminClientScopeProtocol enum.
+func (e AdminClientScopeProtocol) Valid() bool {
+	switch e {
+	case AdminClientScopeProtocolOpenidConnect:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AdminWebhookStatus.
 const (
 	AdminWebhookStatusActive   AdminWebhookStatus = "active"
@@ -56,6 +131,81 @@ func (e BrokerProtocol) Valid() bool {
 	case Oidc:
 		return true
 	case Saml:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClientInputAccessPolicy.
+const (
+	ClientInputAccessPolicyAssigned ClientInputAccessPolicy = "assigned"
+	ClientInputAccessPolicyEveryone ClientInputAccessPolicy = "everyone"
+)
+
+// Valid indicates whether the value is a known member of the ClientInputAccessPolicy enum.
+func (e ClientInputAccessPolicy) Valid() bool {
+	switch e {
+	case ClientInputAccessPolicyAssigned:
+		return true
+	case ClientInputAccessPolicyEveryone:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClientInputIdTokenSignedResponseAlg.
+const (
+	ClientInputIdTokenSignedResponseAlgEdDSA ClientInputIdTokenSignedResponseAlg = "EdDSA"
+	ClientInputIdTokenSignedResponseAlgEmpty ClientInputIdTokenSignedResponseAlg = ""
+	ClientInputIdTokenSignedResponseAlgRS256 ClientInputIdTokenSignedResponseAlg = "RS256"
+)
+
+// Valid indicates whether the value is a known member of the ClientInputIdTokenSignedResponseAlg enum.
+func (e ClientInputIdTokenSignedResponseAlg) Valid() bool {
+	switch e {
+	case ClientInputIdTokenSignedResponseAlgEdDSA:
+		return true
+	case ClientInputIdTokenSignedResponseAlgEmpty:
+		return true
+	case ClientInputIdTokenSignedResponseAlgRS256:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClientScopeInputAssignedType.
+const (
+	ClientScopeInputAssignedTypeDefault  ClientScopeInputAssignedType = "default"
+	ClientScopeInputAssignedTypeNone     ClientScopeInputAssignedType = "none"
+	ClientScopeInputAssignedTypeOptional ClientScopeInputAssignedType = "optional"
+)
+
+// Valid indicates whether the value is a known member of the ClientScopeInputAssignedType enum.
+func (e ClientScopeInputAssignedType) Valid() bool {
+	switch e {
+	case ClientScopeInputAssignedTypeDefault:
+		return true
+	case ClientScopeInputAssignedTypeNone:
+		return true
+	case ClientScopeInputAssignedTypeOptional:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClientScopeInputProtocol.
+const (
+	ClientScopeInputProtocolOpenidConnect ClientScopeInputProtocol = "openid-connect"
+)
+
+// Valid indicates whether the value is a known member of the ClientScopeInputProtocol enum.
+func (e ClientScopeInputProtocol) Valid() bool {
+	switch e {
+	case ClientScopeInputProtocolOpenidConnect:
 		return true
 	default:
 		return false
@@ -146,21 +296,177 @@ func (e NotificationSettingsInputSmtpTlsMode) Valid() bool {
 	}
 }
 
+// Defines values for OutboundScimJobStatus.
+const (
+	OutboundScimJobStatusDead      OutboundScimJobStatus = "dead"
+	OutboundScimJobStatusDelivered OutboundScimJobStatus = "delivered"
+	OutboundScimJobStatusPending   OutboundScimJobStatus = "pending"
+)
+
+// Valid indicates whether the value is a known member of the OutboundScimJobStatus enum.
+func (e OutboundScimJobStatus) Valid() bool {
+	switch e {
+	case OutboundScimJobStatusDead:
+		return true
+	case OutboundScimJobStatusDelivered:
+		return true
+	case OutboundScimJobStatusPending:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OutboundScimTargetAuthType.
+const (
+	OutboundScimTargetAuthTypeBearer                  OutboundScimTargetAuthType = "bearer"
+	OutboundScimTargetAuthTypeOauth2ClientCredentials OutboundScimTargetAuthType = "oauth2_client_credentials"
+)
+
+// Valid indicates whether the value is a known member of the OutboundScimTargetAuthType enum.
+func (e OutboundScimTargetAuthType) Valid() bool {
+	switch e {
+	case OutboundScimTargetAuthTypeBearer:
+		return true
+	case OutboundScimTargetAuthTypeOauth2ClientCredentials:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OutboundScimTargetDeprovisionAction.
+const (
+	OutboundScimTargetDeprovisionActionDeactivate OutboundScimTargetDeprovisionAction = "deactivate"
+	OutboundScimTargetDeprovisionActionDelete     OutboundScimTargetDeprovisionAction = "delete"
+)
+
+// Valid indicates whether the value is a known member of the OutboundScimTargetDeprovisionAction enum.
+func (e OutboundScimTargetDeprovisionAction) Valid() bool {
+	switch e {
+	case OutboundScimTargetDeprovisionActionDeactivate:
+		return true
+	case OutboundScimTargetDeprovisionActionDelete:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OutboundScimTargetScopeMode.
+const (
+	OutboundScimTargetScopeModeAllUsers      OutboundScimTargetScopeMode = "all_users"
+	OutboundScimTargetScopeModeAppPolicy     OutboundScimTargetScopeMode = "app_policy"
+	OutboundScimTargetScopeModeAssignedRoles OutboundScimTargetScopeMode = "assigned_roles"
+)
+
+// Valid indicates whether the value is a known member of the OutboundScimTargetScopeMode enum.
+func (e OutboundScimTargetScopeMode) Valid() bool {
+	switch e {
+	case OutboundScimTargetScopeModeAllUsers:
+		return true
+	case OutboundScimTargetScopeModeAppPolicy:
+		return true
+	case OutboundScimTargetScopeModeAssignedRoles:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OutboundScimTargetInputAuthType.
+const (
+	OutboundScimTargetInputAuthTypeBearer                  OutboundScimTargetInputAuthType = "bearer"
+	OutboundScimTargetInputAuthTypeOauth2ClientCredentials OutboundScimTargetInputAuthType = "oauth2_client_credentials"
+)
+
+// Valid indicates whether the value is a known member of the OutboundScimTargetInputAuthType enum.
+func (e OutboundScimTargetInputAuthType) Valid() bool {
+	switch e {
+	case OutboundScimTargetInputAuthTypeBearer:
+		return true
+	case OutboundScimTargetInputAuthTypeOauth2ClientCredentials:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OutboundScimTargetInputDeprovisionAction.
+const (
+	OutboundScimTargetInputDeprovisionActionDeactivate OutboundScimTargetInputDeprovisionAction = "deactivate"
+	OutboundScimTargetInputDeprovisionActionDelete     OutboundScimTargetInputDeprovisionAction = "delete"
+)
+
+// Valid indicates whether the value is a known member of the OutboundScimTargetInputDeprovisionAction enum.
+func (e OutboundScimTargetInputDeprovisionAction) Valid() bool {
+	switch e {
+	case OutboundScimTargetInputDeprovisionActionDeactivate:
+		return true
+	case OutboundScimTargetInputDeprovisionActionDelete:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OutboundScimTargetInputScopeMode.
+const (
+	OutboundScimTargetInputScopeModeAllUsers      OutboundScimTargetInputScopeMode = "all_users"
+	OutboundScimTargetInputScopeModeAppPolicy     OutboundScimTargetInputScopeMode = "app_policy"
+	OutboundScimTargetInputScopeModeAssignedRoles OutboundScimTargetInputScopeMode = "assigned_roles"
+)
+
+// Valid indicates whether the value is a known member of the OutboundScimTargetInputScopeMode enum.
+func (e OutboundScimTargetInputScopeMode) Valid() bool {
+	switch e {
+	case OutboundScimTargetInputScopeModeAllUsers:
+		return true
+	case OutboundScimTargetInputScopeModeAppPolicy:
+		return true
+	case OutboundScimTargetInputScopeModeAssignedRoles:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SecurityPolicyMfaPolicy.
 const (
-	Optional       SecurityPolicyMfaPolicy = "optional"
-	RequiredAll    SecurityPolicyMfaPolicy = "required_all"
-	RequiredNonSso SecurityPolicyMfaPolicy = "required_non_sso"
+	SecurityPolicyMfaPolicyOptional       SecurityPolicyMfaPolicy = "optional"
+	SecurityPolicyMfaPolicyRequiredAll    SecurityPolicyMfaPolicy = "required_all"
+	SecurityPolicyMfaPolicyRequiredNonSso SecurityPolicyMfaPolicy = "required_non_sso"
 )
 
 // Valid indicates whether the value is a known member of the SecurityPolicyMfaPolicy enum.
 func (e SecurityPolicyMfaPolicy) Valid() bool {
 	switch e {
-	case Optional:
+	case SecurityPolicyMfaPolicyOptional:
 		return true
-	case RequiredAll:
+	case SecurityPolicyMfaPolicyRequiredAll:
 		return true
-	case RequiredNonSso:
+	case SecurityPolicyMfaPolicyRequiredNonSso:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SecurityPolicyUpdateMfaPolicy.
+const (
+	SecurityPolicyUpdateMfaPolicyOptional       SecurityPolicyUpdateMfaPolicy = "optional"
+	SecurityPolicyUpdateMfaPolicyRequiredAll    SecurityPolicyUpdateMfaPolicy = "required_all"
+	SecurityPolicyUpdateMfaPolicyRequiredNonSso SecurityPolicyUpdateMfaPolicy = "required_non_sso"
+)
+
+// Valid indicates whether the value is a known member of the SecurityPolicyUpdateMfaPolicy enum.
+func (e SecurityPolicyUpdateMfaPolicy) Valid() bool {
+	switch e {
+	case SecurityPolicyUpdateMfaPolicyOptional:
+		return true
+	case SecurityPolicyUpdateMfaPolicyRequiredAll:
+		return true
+	case SecurityPolicyUpdateMfaPolicyRequiredNonSso:
 		return true
 	default:
 		return false
@@ -191,6 +497,7 @@ const (
 	TokenEndpointAuthMethodClientSecretBoth  TokenEndpointAuthMethod = "client_secret_both"
 	TokenEndpointAuthMethodClientSecretPost  TokenEndpointAuthMethod = "client_secret_post"
 	TokenEndpointAuthMethodNone              TokenEndpointAuthMethod = "none"
+	TokenEndpointAuthMethodPrivateKeyJwt     TokenEndpointAuthMethod = "private_key_jwt"
 )
 
 // Valid indicates whether the value is a known member of the TokenEndpointAuthMethod enum.
@@ -203,6 +510,8 @@ func (e TokenEndpointAuthMethod) Valid() bool {
 	case TokenEndpointAuthMethodClientSecretPost:
 		return true
 	case TokenEndpointAuthMethodNone:
+		return true
+	case TokenEndpointAuthMethodPrivateKeyJwt:
 		return true
 	default:
 		return false
@@ -484,28 +793,153 @@ type AdminAnalyticsSummary struct {
 
 // AdminClient defines model for AdminClient.
 type AdminClient struct {
-	ClientId     string             `json:"clientId"`
-	Confidential bool               `json:"confidential"`
-	Description  *string            `json:"description,omitempty"`
-	GrantTypes   []string           `json:"grantTypes"`
-	Id           openapi_types.UUID `json:"id"`
-	LaunchUrl    *string            `json:"launchUrl,omitempty"`
-	Logo         *string            `json:"logo,omitempty"`
-	Name         string             `json:"name"`
+	// AccessPolicy Whether any tenant user can sign in or only assigned roles/users.
+	AccessPolicy *AdminClientAccessPolicy `json:"accessPolicy,omitempty"`
+
+	// AccessTokenTtlSeconds Access token lifetime in seconds (0 uses tenant default of 600s).
+	AccessTokenTtlSeconds *int `json:"accessTokenTtlSeconds,omitempty"`
+
+	// AdminUrl Client administration endpoint URL.
+	AdminUrl *string `json:"adminUrl,omitempty"`
+
+	// AllowedRoles Tenant role names allowed to sign in when accessPolicy is assigned.
+	AllowedRoles *[]string `json:"allowedRoles,omitempty"`
+
+	// AllowedUserIds Tenant user IDs allowed to sign in when accessPolicy is assigned.
+	AllowedUserIds *[]string `json:"allowedUserIds,omitempty"`
+
+	// AlwaysDisplayInUi Always display this client in the user-facing application directory.
+	AlwaysDisplayInUi *bool `json:"alwaysDisplayInUi,omitempty"`
+
+	// BackchannelLogoutRevokeOffline Revoke offline refresh tokens on backchannel logout.
+	BackchannelLogoutRevokeOffline *bool `json:"backchannelLogoutRevokeOffline,omitempty"`
+
+	// BackchannelLogoutSessionRequired Include sid claim in backchannel logout tokens.
+	BackchannelLogoutSessionRequired *bool `json:"backchannelLogoutSessionRequired,omitempty"`
+
+	// BackchannelLogoutUrl Exact HTTPS or loopback URL notified on backchannel logout.
+	BackchannelLogoutUrl *string `json:"backchannelLogoutUrl,omitempty"`
+	ClientId             string  `json:"clientId"`
+	Confidential         bool    `json:"confidential"`
+
+	// ConsentRequired Require user consent on authorization code sign-ins.
+	ConsentRequired *bool `json:"consentRequired,omitempty"`
+
+	// ConsentScreenText Custom text shown on the consent screen.
+	ConsentScreenText *string `json:"consentScreenText,omitempty"`
+
+	// DefaultMaxAgeSeconds Maximum authentication age in seconds before re-authentication is required (0 disables).
+	DefaultMaxAgeSeconds *int `json:"defaultMaxAgeSeconds,omitempty"`
+
+	// DefaultScopes Scopes automatically included in tokens for this client when not explicitly requested.
+	DefaultScopes *[]string `json:"defaultScopes,omitempty"`
+
+	// Description Optional summary shown in client settings and My Apps.
+	Description *string `json:"description,omitempty"`
+
+	// DisplayClientOnScreen Display client branding banner on hosted login and consent screens.
+	DisplayClientOnScreen *bool `json:"displayClientOnScreen,omitempty"`
+
+	// Enabled Whether this client can authenticate users or exchange tokens.
+	Enabled *bool `json:"enabled,omitempty"`
+
+	// FrontChannelLogoutEnabled Enable OIDC front-channel logout for this client.
+	FrontChannelLogoutEnabled *bool    `json:"frontChannelLogoutEnabled,omitempty"`
+	GrantTypes                []string `json:"grantTypes"`
+
+	// HomeUrl Default client application home URL.
+	HomeUrl *string            `json:"homeUrl,omitempty"`
+	Id      openapi_types.UUID `json:"id"`
+
+	// IdTokenSignedResponseAlg Preferred ID token signing algorithm (empty uses tenant active key).
+	IdTokenSignedResponseAlg *AdminClientIdTokenSignedResponseAlg `json:"idTokenSignedResponseAlg,omitempty"`
+
+	// IdTokenTtlSeconds ID token lifetime in seconds (0 matches access token lifetime).
+	IdTokenTtlSeconds *int `json:"idTokenTtlSeconds,omitempty"`
+
+	// JwksJson Inline public JWKS JSON for private_key_jwt client authentication.
+	JwksJson *string `json:"jwksJson,omitempty"`
+
+	// JwksUri HTTPS or loopback JWKS endpoint URI for private_key_jwt client authentication.
+	JwksUri   *string `json:"jwksUri,omitempty"`
+	LaunchUrl *string `json:"launchUrl,omitempty"`
+
+	// LoginCss Sanitized CSS rules applied to the client's hosted login and consent screens.
+	LoginCss *string `json:"loginCss,omitempty"`
+
+	// LoginHtml Sanitized HTML snippet rendered on the client's hosted login and consent screens.
+	LoginHtml *string `json:"loginHtml,omitempty"`
+
+	// LoginTheme Hosted login theme identifier for this client.
+	LoginTheme *string `json:"loginTheme,omitempty"`
+	Logo       *string `json:"logo,omitempty"`
+
+	// LogoutConfirmation Require confirmation before completing RP-initiated logout.
+	LogoutConfirmation *bool  `json:"logoutConfirmation,omitempty"`
+	Name               string `json:"name"`
 
 	// PostLogoutRedirectUris Exact URIs allowed for RP-Initiated Logout redirects.
 	PostLogoutRedirectUris *[]string `json:"postLogoutRedirectUris,omitempty"`
 	Published              *bool     `json:"published,omitempty"`
 	RedirectUris           []string  `json:"redirectUris"`
 
+	// RefreshTokenTtlSeconds Refresh token lifetime in seconds (0 uses tenant default of 30 days).
+	RefreshTokenTtlSeconds *int `json:"refreshTokenTtlSeconds,omitempty"`
+
+	// RequireDpop Require DPoP-bound access tokens for this client.
+	RequireDpop *bool `json:"requireDpop,omitempty"`
+
 	// RequirePkce Require PKCE S256 for authorization code flows. Public clients always require PKCE.
 	RequirePkce *bool     `json:"requirePkce,omitempty"`
 	Roles       *[]string `json:"roles,omitempty"`
-	Scopes      []string  `json:"scopes"`
+
+	// RootUrl Base URL prepended to relative client URLs.
+	RootUrl *string  `json:"rootUrl,omitempty"`
+	Scopes  []string `json:"scopes"`
 
 	// TokenEndpointAuthMethod Client authentication method accepted at the token endpoint.
 	TokenEndpointAuthMethod *TokenEndpointAuthMethod `json:"tokenEndpointAuthMethod,omitempty"`
 	UserIds                 *[]string                `json:"userIds,omitempty"`
+
+	// WebOrigins Allowed browser origins for this client.
+	WebOrigins *[]string `json:"webOrigins,omitempty"`
+}
+
+// AdminClientAccessPolicy Whether any tenant user can sign in or only assigned roles/users.
+type AdminClientAccessPolicy string
+
+// AdminClientIdTokenSignedResponseAlg Preferred ID token signing algorithm (empty uses tenant active key).
+type AdminClientIdTokenSignedResponseAlg string
+
+// AdminClientScope defines model for AdminClientScope.
+type AdminClientScope struct {
+	AssignedType           *AdminClientScopeAssignedType `json:"assignedType,omitempty"`
+	BuiltIn                bool                          `json:"builtIn"`
+	Claims                 *[]ClientScopeClaimMapper     `json:"claims,omitempty"`
+	ConsentScreenText      *string                       `json:"consentScreenText,omitempty"`
+	Description            *string                       `json:"description,omitempty"`
+	DisplayOnConsentScreen *bool                         `json:"displayOnConsentScreen,omitempty"`
+	Id                     openapi_types.UUID            `json:"id"`
+	IncludeInTokenScope    *bool                         `json:"includeInTokenScope,omitempty"`
+	Name                   string                        `json:"name"`
+	Protocol               *AdminClientScopeProtocol     `json:"protocol,omitempty"`
+}
+
+// AdminClientScopeAssignedType defines model for AdminClientScope.AssignedType.
+type AdminClientScopeAssignedType string
+
+// AdminClientScopeProtocol defines model for AdminClientScope.Protocol.
+type AdminClientScopeProtocol string
+
+// AdminClientSession defines model for AdminClientSession.
+type AdminClientSession struct {
+	Email     *string   `json:"email,omitempty"`
+	ExpiresAt time.Time `json:"expiresAt"`
+	GrantId   string    `json:"grantId"`
+	GrantType string    `json:"grantType"`
+	IssuedAt  time.Time `json:"issuedAt"`
+	Scope     string    `json:"scope"`
+	UserId    *string   `json:"userId,omitempty"`
 }
 
 // AdminDirectory defines model for AdminDirectory.
@@ -535,6 +969,38 @@ type AdminRole struct {
 	TenantAssignmentCount       *int               `json:"tenantAssignmentCount,omitempty"`
 }
 
+// AdminSAMLApp defines model for AdminSAMLApp.
+type AdminSAMLApp struct {
+	AccessPolicy      *string               `json:"accessPolicy,omitempty"`
+	AcsUrl            string                `json:"acsUrl"`
+	AllowedRoleIds    *[]openapi_types.UUID `json:"allowedRoleIds,omitempty"`
+	AllowedUserIds    *[]openapi_types.UUID `json:"allowedUserIds,omitempty"`
+	AlwaysDisplayInUi *bool                 `json:"alwaysDisplayInUi,omitempty"`
+	AttributeMapping  *map[string]string    `json:"attributeMapping,omitempty"`
+	CreatedAt         time.Time             `json:"createdAt"`
+	Description       *string               `json:"description,omitempty"`
+	Enabled           *bool                 `json:"enabled,omitempty"`
+	EntityId          string                `json:"entityId"`
+	Id                openapi_types.UUID    `json:"id"`
+	IdpInitUrl        string                `json:"idpInitUrl"`
+	LaunchUrl         *string               `json:"launchUrl,omitempty"`
+	LogoUrl           *string               `json:"logoUrl,omitempty"`
+	Name              string                `json:"name"`
+	NameIdFormat      *string               `json:"nameIdFormat,omitempty"`
+	SignAssertion     *bool                 `json:"signAssertion,omitempty"`
+	SignResponse      *bool                 `json:"signResponse,omitempty"`
+	Slug              string                `json:"slug"`
+}
+
+// AdminSAMLAppsResponse defines model for AdminSAMLAppsResponse.
+type AdminSAMLAppsResponse struct {
+	Apps           []AdminSAMLApp `json:"apps"`
+	IdpCertPem     string         `json:"idpCertPem"`
+	IdpEntityId    string         `json:"idpEntityId"`
+	IdpMetadataUrl string         `json:"idpMetadataUrl"`
+	IdpSsoUrl      string         `json:"idpSsoUrl"`
+}
+
 // AdminSession defines model for AdminSession.
 type AdminSession struct {
 	Amr       []string           `json:"amr"`
@@ -559,17 +1025,22 @@ type AdminUser struct {
 	PrivateMetadata map[string]any        `json:"privateMetadata"`
 	PublicMetadata  map[string]any        `json:"publicMetadata"`
 	RoleIds         []openapi_types.UUID  `json:"roleIds"`
-	Status          string                `json:"status"`
+
+	// SetupUrl One-time password setup link returned only on creation when generateSetupLink or sendSetupEmail is true
+	SetupUrl *string `json:"setupUrl,omitempty"`
+	Status   string  `json:"status"`
 }
 
 // AdminUserDetail defines model for AdminUserDetail.
 type AdminUserDetail struct {
-	Activity      []AuditEntry       `json:"activity"`
-	Organizations []UserOrganization `json:"organizations"`
-	Passkeys      []Passkey          `json:"passkeys"`
-	Roles         []AdminRole        `json:"roles"`
-	Sessions      []AdminSession     `json:"sessions"`
-	User          AdminUser          `json:"user"`
+	Activity      []AuditEntry           `json:"activity"`
+	Identities    *[]UserIdentitySummary `json:"identities,omitempty"`
+	LockedOut     *bool                  `json:"lockedOut,omitempty"`
+	Organizations []UserOrganization     `json:"organizations"`
+	Passkeys      []Passkey              `json:"passkeys"`
+	Roles         []AdminRole            `json:"roles"`
+	Sessions      []AdminSession         `json:"sessions"`
+	User          AdminUser              `json:"user"`
 }
 
 // AdminWebhook defines model for AdminWebhook.
@@ -619,17 +1090,18 @@ type Broker struct {
 	ClientSecret     *string `json:"clientSecret,omitempty"`
 
 	// EmailDomains Verified email domains routed to this broker for Home Realm Discovery
-	EmailDomains   *[]string           `json:"emailDomains,omitempty"`
-	Enabled        *bool               `json:"enabled,omitempty"`
-	IdpMetadataXml *string             `json:"idpMetadataXml,omitempty"`
-	Issuer         *string             `json:"issuer,omitempty"`
-	JwksUrl        *string             `json:"jwksUrl,omitempty"`
-	OrganizationId *openapi_types.UUID `json:"organizationId,omitempty"`
-	Protocol       BrokerProtocol      `json:"protocol"`
-	Scopes         *[]string           `json:"scopes,omitempty"`
-	Slug           string              `json:"slug"`
-	TokenUrl       *string             `json:"tokenUrl,omitempty"`
-	UserInfoUrl    *string             `json:"userInfoUrl,omitempty"`
+	EmailDomains       *[]string           `json:"emailDomains,omitempty"`
+	Enabled            *bool               `json:"enabled,omitempty"`
+	IdpMetadataXml     *string             `json:"idpMetadataXml,omitempty"`
+	Issuer             *string             `json:"issuer,omitempty"`
+	JwksUrl            *string             `json:"jwksUrl,omitempty"`
+	OrganizationId     *openapi_types.UUID `json:"organizationId,omitempty"`
+	Protocol           BrokerProtocol      `json:"protocol"`
+	Scopes             *[]string           `json:"scopes,omitempty"`
+	Slug               string              `json:"slug"`
+	TokenUrl           *string             `json:"tokenUrl,omitempty"`
+	UserInfoUrl        *string             `json:"userInfoUrl,omitempty"`
+	VerifiedEmailOptIn *bool               `json:"verifiedEmailOptIn,omitempty"`
 }
 
 // BrokerProtocol defines model for Broker.Protocol.
@@ -666,21 +1138,150 @@ type ClientAppInput struct {
 
 // ClientInput defines model for ClientInput.
 type ClientInput struct {
-	ClientId     string   `json:"clientId"`
-	Confidential bool     `json:"confidential"`
-	GrantTypes   []string `json:"grantTypes"`
-	Name         string   `json:"name"`
+	// AccessPolicy Whether any tenant user can sign in or only assigned roles/users.
+	AccessPolicy *ClientInputAccessPolicy `json:"accessPolicy,omitempty"`
+
+	// AccessTokenTtlSeconds Access token lifetime in seconds (0 uses tenant default of 600s).
+	AccessTokenTtlSeconds *int `json:"accessTokenTtlSeconds,omitempty"`
+
+	// AdminUrl Client administration endpoint URL.
+	AdminUrl *string `json:"adminUrl,omitempty"`
+
+	// AllowedRoles Tenant role names allowed to sign in when accessPolicy is assigned.
+	AllowedRoles *[]string `json:"allowedRoles,omitempty"`
+
+	// AllowedUserIds Tenant user IDs allowed to sign in when accessPolicy is assigned.
+	AllowedUserIds *[]string `json:"allowedUserIds,omitempty"`
+
+	// AlwaysDisplayInUi Always display this client in the user-facing application directory.
+	AlwaysDisplayInUi *bool `json:"alwaysDisplayInUi,omitempty"`
+
+	// BackchannelLogoutRevokeOffline Revoke offline refresh tokens on backchannel logout.
+	BackchannelLogoutRevokeOffline *bool `json:"backchannelLogoutRevokeOffline,omitempty"`
+
+	// BackchannelLogoutSessionRequired Include sid claim in backchannel logout tokens.
+	BackchannelLogoutSessionRequired *bool `json:"backchannelLogoutSessionRequired,omitempty"`
+
+	// BackchannelLogoutUrl Exact HTTPS or loopback URL notified on backchannel logout.
+	BackchannelLogoutUrl *string `json:"backchannelLogoutUrl,omitempty"`
+	ClientId             string  `json:"clientId"`
+	Confidential         bool    `json:"confidential"`
+
+	// ConsentRequired Require user consent on authorization code sign-ins.
+	ConsentRequired *bool `json:"consentRequired,omitempty"`
+
+	// ConsentScreenText Custom text shown on the consent screen.
+	ConsentScreenText *string `json:"consentScreenText,omitempty"`
+
+	// DefaultMaxAgeSeconds Maximum authentication age in seconds before re-authentication is required (0 disables).
+	DefaultMaxAgeSeconds *int `json:"defaultMaxAgeSeconds,omitempty"`
+
+	// DefaultScopes Scopes automatically included in tokens for this client when not explicitly requested.
+	DefaultScopes *[]string `json:"defaultScopes,omitempty"`
+
+	// Description Optional summary shown in client settings and My Apps.
+	Description *string `json:"description,omitempty"`
+
+	// DisplayClientOnScreen Display client branding banner on hosted login and consent screens.
+	DisplayClientOnScreen *bool `json:"displayClientOnScreen,omitempty"`
+
+	// Enabled Whether this client can authenticate users or exchange tokens.
+	Enabled *bool `json:"enabled,omitempty"`
+
+	// FrontChannelLogoutEnabled Enable OIDC front-channel logout for this client.
+	FrontChannelLogoutEnabled *bool    `json:"frontChannelLogoutEnabled,omitempty"`
+	GrantTypes                []string `json:"grantTypes"`
+
+	// HomeUrl Default client application home URL.
+	HomeUrl *string `json:"homeUrl,omitempty"`
+
+	// IdTokenSignedResponseAlg Preferred ID token signing algorithm (empty uses tenant active key).
+	IdTokenSignedResponseAlg *ClientInputIdTokenSignedResponseAlg `json:"idTokenSignedResponseAlg,omitempty"`
+
+	// IdTokenTtlSeconds ID token lifetime in seconds (0 matches access token lifetime).
+	IdTokenTtlSeconds *int `json:"idTokenTtlSeconds,omitempty"`
+
+	// JwksJson Inline public JWKS JSON for private_key_jwt client authentication.
+	JwksJson *string `json:"jwksJson,omitempty"`
+
+	// JwksUri HTTPS or loopback JWKS endpoint URI for private_key_jwt client authentication.
+	JwksUri *string `json:"jwksUri,omitempty"`
+
+	// LoginCss Sanitized CSS rules applied to the client's hosted login and consent screens.
+	LoginCss *string `json:"loginCss,omitempty"`
+
+	// LoginHtml Sanitized HTML snippet rendered on the client's hosted login and consent screens.
+	LoginHtml *string `json:"loginHtml,omitempty"`
+
+	// LoginTheme Hosted login theme identifier for this client.
+	LoginTheme *string `json:"loginTheme,omitempty"`
+
+	// LogoutConfirmation Require confirmation before completing RP-initiated logout.
+	LogoutConfirmation *bool  `json:"logoutConfirmation,omitempty"`
+	Name               string `json:"name"`
 
 	// PostLogoutRedirectUris Exact URIs allowed for RP-Initiated Logout redirects.
 	PostLogoutRedirectUris *[]string `json:"postLogoutRedirectUris,omitempty"`
 	RedirectUris           []string  `json:"redirectUris"`
 
+	// RefreshTokenTtlSeconds Refresh token lifetime in seconds (0 uses tenant default of 30 days).
+	RefreshTokenTtlSeconds *int `json:"refreshTokenTtlSeconds,omitempty"`
+
+	// RequireDpop Require DPoP-bound access tokens for this client.
+	RequireDpop *bool `json:"requireDpop,omitempty"`
+
 	// RequirePkce Require PKCE S256 for authorization code flows. Public clients always require PKCE.
-	RequirePkce *bool    `json:"requirePkce,omitempty"`
-	Scopes      []string `json:"scopes"`
+	RequirePkce *bool `json:"requirePkce,omitempty"`
+
+	// RootUrl Base URL prepended to relative client URLs.
+	RootUrl *string  `json:"rootUrl,omitempty"`
+	Scopes  []string `json:"scopes"`
 
 	// TokenEndpointAuthMethod Client authentication method accepted at the token endpoint.
 	TokenEndpointAuthMethod *TokenEndpointAuthMethod `json:"tokenEndpointAuthMethod,omitempty"`
+
+	// WebOrigins Allowed browser origins for this client.
+	WebOrigins *[]string `json:"webOrigins,omitempty"`
+}
+
+// ClientInputAccessPolicy Whether any tenant user can sign in or only assigned roles/users.
+type ClientInputAccessPolicy string
+
+// ClientInputIdTokenSignedResponseAlg Preferred ID token signing algorithm (empty uses tenant active key).
+type ClientInputIdTokenSignedResponseAlg string
+
+// ClientScopeClaimMapper defines model for ClientScopeClaimMapper.
+type ClientScopeClaimMapper struct {
+	AddToAccessToken *bool  `json:"addToAccessToken,omitempty"`
+	AddToIdToken     *bool  `json:"addToIdToken,omitempty"`
+	AddToUserinfo    *bool  `json:"addToUserinfo,omitempty"`
+	Claim            string `json:"claim"`
+	Source           string `json:"source"`
+}
+
+// ClientScopeInput defines model for ClientScopeInput.
+type ClientScopeInput struct {
+	AssignedType           *ClientScopeInputAssignedType `json:"assignedType,omitempty"`
+	Claims                 *[]ClientScopeClaimMapper     `json:"claims,omitempty"`
+	ConsentScreenText      *string                       `json:"consentScreenText,omitempty"`
+	Description            *string                       `json:"description,omitempty"`
+	DisplayOnConsentScreen *bool                         `json:"displayOnConsentScreen,omitempty"`
+	IncludeInTokenScope    *bool                         `json:"includeInTokenScope,omitempty"`
+	Name                   string                        `json:"name"`
+	Protocol               *ClientScopeInputProtocol     `json:"protocol,omitempty"`
+}
+
+// ClientScopeInputAssignedType defines model for ClientScopeInput.AssignedType.
+type ClientScopeInputAssignedType string
+
+// ClientScopeInputProtocol defines model for ClientScopeInput.Protocol.
+type ClientScopeInputProtocol string
+
+// CreateOrgSetupLinkRequest defines model for CreateOrgSetupLinkRequest.
+type CreateOrgSetupLinkRequest struct {
+	AllowedScopes *[]string `json:"allowedScopes,omitempty"`
+	Label         *string   `json:"label,omitempty"`
+	TtlHours      *int      `json:"ttlHours,omitempty"`
 }
 
 // CreateUserRequest defines model for CreateUserRequest.
@@ -688,14 +1289,45 @@ type CreateUserRequest struct {
 	Email         openapi_types.Email `json:"email"`
 	EmailVerified *bool               `json:"emailVerified,omitempty"`
 	FirstName     *string             `json:"firstName,omitempty"`
-	LastName      *string             `json:"lastName,omitempty"`
-	Name          *string             `json:"name,omitempty"`
+
+	// GenerateSetupLink Generate and return a one-time setupUrl in the 201 response
+	GenerateSetupLink *bool   `json:"generateSetupLink,omitempty"`
+	LastName          *string `json:"lastName,omitempty"`
+	Name              *string `json:"name,omitempty"`
 
 	// Password Optional initial password hashed with Argon2id
 	Password        *string               `json:"password,omitempty"`
 	PrivateMetadata *map[string]any       `json:"privateMetadata,omitempty"`
 	PublicMetadata  *map[string]any       `json:"publicMetadata,omitempty"`
 	RoleIds         *[]openapi_types.UUID `json:"roleIds,omitempty"`
+
+	// SendSetupEmail Send a one-time password setup link email after creating the user
+	SendSetupEmail *bool `json:"sendSetupEmail,omitempty"`
+}
+
+// DelegatedOrgConsole defines model for DelegatedOrgConsole.
+type DelegatedOrgConsole struct {
+	Brokers    []Broker             `json:"brokers"`
+	Id         openapi_types.UUID   `json:"id"`
+	Invites    []OrgInvite          `json:"invites"`
+	Members    []DelegatedOrgMember `json:"members"`
+	Name       string               `json:"name"`
+	Roles      []AdminRole          `json:"roles"`
+	ScimGroups []ScimGroup          `json:"scimGroups"`
+	ScimTokens []ScimToken          `json:"scimTokens"`
+	SetupLinks []OrgSetupLinkInfo   `json:"setupLinks"`
+	Slug       string               `json:"slug"`
+}
+
+// DelegatedOrgMember defines model for DelegatedOrgMember.
+type DelegatedOrgMember struct {
+	Email    string             `json:"email"`
+	Id       openapi_types.UUID `json:"id"`
+	Name     *string            `json:"name,omitempty"`
+	RoleId   openapi_types.UUID `json:"roleId"`
+	RoleName *string            `json:"roleName,omitempty"`
+	Source   *string            `json:"source,omitempty"`
+	UserId   openapi_types.UUID `json:"userId"`
 }
 
 // DomainVerification defines model for DomainVerification.
@@ -801,6 +1433,136 @@ type OrgMember struct {
 	UserId openapi_types.UUID `json:"userId"`
 }
 
+// OrgSetupLinkCreated defines model for OrgSetupLinkCreated.
+type OrgSetupLinkCreated struct {
+	Link      OrgSetupLinkInfo `json:"link"`
+	SetupPath string           `json:"setupPath"`
+	Token     string           `json:"token"`
+}
+
+// OrgSetupLinkInfo defines model for OrgSetupLinkInfo.
+type OrgSetupLinkInfo struct {
+	AllowedScopes []string           `json:"allowedScopes"`
+	CreatedAt     time.Time          `json:"createdAt"`
+	ExpiresAt     time.Time          `json:"expiresAt"`
+	Id            openapi_types.UUID `json:"id"`
+	Label         *string            `json:"label,omitempty"`
+	LastUsedAt    *time.Time         `json:"lastUsedAt,omitempty"`
+	OrgId         openapi_types.UUID `json:"orgId"`
+	RevokedAt     *time.Time         `json:"revokedAt,omitempty"`
+}
+
+// OrgSetupSession defines model for OrgSetupSession.
+type OrgSetupSession struct {
+	AllowedScopes   []string          `json:"allowedScopes"`
+	Brokers         []Broker          `json:"brokers"`
+	ExpiresAt       time.Time         `json:"expiresAt"`
+	IssuerUrl       string            `json:"issuerUrl"`
+	Organization    SessionOrgSummary `json:"organization"`
+	Roles           []AdminRole       `json:"roles"`
+	ScimEndpointUrl string            `json:"scimEndpointUrl"`
+	ScimTokens      []ScimToken       `json:"scimTokens"`
+}
+
+// OutboundScimJob defines model for OutboundScimJob.
+type OutboundScimJob struct {
+	Attempts     int                   `json:"attempts"`
+	CreatedAt    time.Time             `json:"createdAt"`
+	DeliveredAt  *time.Time            `json:"deliveredAt,omitempty"`
+	ErrorSummary string                `json:"errorSummary"`
+	HttpStatus   int                   `json:"httpStatus"`
+	Id           openapi_types.UUID    `json:"id"`
+	LatencyMs    int                   `json:"latencyMs"`
+	LocalId      *openapi_types.UUID   `json:"localId,omitempty"`
+	NextRetryAt  time.Time             `json:"nextRetryAt"`
+	Operation    string                `json:"operation"`
+	ResourceType string                `json:"resourceType"`
+	Status       OutboundScimJobStatus `json:"status"`
+	TargetId     openapi_types.UUID    `json:"targetId"`
+}
+
+// OutboundScimJobStatus defines model for OutboundScimJob.Status.
+type OutboundScimJobStatus string
+
+// OutboundScimTarget defines model for OutboundScimTarget.
+type OutboundScimTarget struct {
+	AllowedRoleIds    []openapi_types.UUID                `json:"allowedRoleIds"`
+	AuthType          OutboundScimTargetAuthType          `json:"authType"`
+	BaseUrl           string                              `json:"baseUrl"`
+	CreatedAt         time.Time                           `json:"createdAt"`
+	DeprovisionAction OutboundScimTargetDeprovisionAction `json:"deprovisionAction"`
+	Enabled           bool                                `json:"enabled"`
+	FailedJobs        int                                 `json:"failedJobs"`
+	Id                openapi_types.UUID                  `json:"id"`
+	LastSyncAt        *time.Time                          `json:"lastSyncAt,omitempty"`
+	LastSyncError     string                              `json:"lastSyncError"`
+	LastSyncStatus    string                              `json:"lastSyncStatus"`
+	LinkedAppName     *string                             `json:"linkedAppName,omitempty"`
+	LinkedAppProtocol *string                             `json:"linkedAppProtocol,omitempty"`
+	LinkedGroups      int                                 `json:"linkedGroups"`
+	LinkedUsers       int                                 `json:"linkedUsers"`
+	Name              string                              `json:"name"`
+	OauthClientId     *string                             `json:"oauthClientId,omitempty"`
+	OauthClientIdRef  *openapi_types.UUID                 `json:"oauthClientIdRef,omitempty"`
+	OauthScopes       *string                             `json:"oauthScopes,omitempty"`
+	OauthTokenUrl     *string                             `json:"oauthTokenUrl,omitempty"`
+	PendingJobs       int                                 `json:"pendingJobs"`
+	SamlAppIdRef      *openapi_types.UUID                 `json:"samlAppIdRef,omitempty"`
+	ScopeMode         OutboundScimTargetScopeMode         `json:"scopeMode"`
+	SyncGroups        bool                                `json:"syncGroups"`
+	SyncUsers         bool                                `json:"syncUsers"`
+	UpdatedAt         time.Time                           `json:"updatedAt"`
+}
+
+// OutboundScimTargetAuthType defines model for OutboundScimTarget.AuthType.
+type OutboundScimTargetAuthType string
+
+// OutboundScimTargetDeprovisionAction defines model for OutboundScimTarget.DeprovisionAction.
+type OutboundScimTargetDeprovisionAction string
+
+// OutboundScimTargetScopeMode defines model for OutboundScimTarget.ScopeMode.
+type OutboundScimTargetScopeMode string
+
+// OutboundScimTargetInput defines model for OutboundScimTargetInput.
+type OutboundScimTargetInput struct {
+	AllowedRoleIds    *[]openapi_types.UUID                     `json:"allowedRoleIds,omitempty"`
+	AuthType          *OutboundScimTargetInputAuthType          `json:"authType,omitempty"`
+	BaseUrl           string                                    `json:"baseUrl"`
+	DeprovisionAction *OutboundScimTargetInputDeprovisionAction `json:"deprovisionAction,omitempty"`
+	Enabled           *bool                                     `json:"enabled,omitempty"`
+	Name              string                                    `json:"name"`
+	OauthClientId     *string                                   `json:"oauthClientId,omitempty"`
+	OauthClientIdRef  *openapi_types.UUID                       `json:"oauthClientIdRef,omitempty"`
+	OauthScopes       *string                                   `json:"oauthScopes,omitempty"`
+	OauthTokenUrl     *string                                   `json:"oauthTokenUrl,omitempty"`
+	SamlAppIdRef      *openapi_types.UUID                       `json:"samlAppIdRef,omitempty"`
+	ScopeMode         *OutboundScimTargetInputScopeMode         `json:"scopeMode,omitempty"`
+
+	// Secret Bearer token or OAuth2 client secret (required on create; optional on update to preserve existing secret).
+	Secret     *string `json:"secret,omitempty"`
+	SyncGroups *bool   `json:"syncGroups,omitempty"`
+	SyncUsers  *bool   `json:"syncUsers,omitempty"`
+}
+
+// OutboundScimTargetInputAuthType defines model for OutboundScimTargetInput.AuthType.
+type OutboundScimTargetInputAuthType string
+
+// OutboundScimTargetInputDeprovisionAction defines model for OutboundScimTargetInput.DeprovisionAction.
+type OutboundScimTargetInputDeprovisionAction string
+
+// OutboundScimTargetInputScopeMode defines model for OutboundScimTargetInput.ScopeMode.
+type OutboundScimTargetInputScopeMode string
+
+// OutboundScimTestResult defines model for OutboundScimTestResult.
+type OutboundScimTestResult struct {
+	LatencyMs      int    `json:"latencyMs"`
+	Message        string `json:"message"`
+	Ok             bool   `json:"ok"`
+	StatusCode     int    `json:"statusCode"`
+	SupportsFilter bool   `json:"supportsFilter"`
+	SupportsPatch  bool   `json:"supportsPatch"`
+}
+
 // Passkey defines model for Passkey.
 type Passkey struct {
 	CreatedAt  time.Time          `json:"createdAt"`
@@ -814,6 +1576,43 @@ type RoleInput struct {
 	Description string   `json:"description"`
 	Name        string   `json:"name"`
 	Permissions []string `json:"permissions"`
+}
+
+// SAMLAppInput defines model for SAMLAppInput.
+type SAMLAppInput struct {
+	AccessPolicy      *string               `json:"accessPolicy,omitempty"`
+	AcsUrl            string                `json:"acsUrl"`
+	AllowedRoleIds    *[]openapi_types.UUID `json:"allowedRoleIds,omitempty"`
+	AllowedUserIds    *[]openapi_types.UUID `json:"allowedUserIds,omitempty"`
+	AlwaysDisplayInUi *bool                 `json:"alwaysDisplayInUi,omitempty"`
+	AttributeMapping  *map[string]string    `json:"attributeMapping,omitempty"`
+	Description       *string               `json:"description,omitempty"`
+	Enabled           *bool                 `json:"enabled,omitempty"`
+	EntityId          string                `json:"entityId"`
+	LaunchUrl         *string               `json:"launchUrl,omitempty"`
+	LogoUrl           *string               `json:"logoUrl,omitempty"`
+	Name              string                `json:"name"`
+	NameIdFormat      *string               `json:"nameIdFormat,omitempty"`
+	SignAssertion     *bool                 `json:"signAssertion,omitempty"`
+	SignResponse      *bool                 `json:"signResponse,omitempty"`
+	Slug              *string               `json:"slug,omitempty"`
+}
+
+// SamlAssertionPreviewRequest defines model for SamlAssertionPreviewRequest.
+type SamlAssertionPreviewRequest struct {
+	UserId openapi_types.UUID `json:"userId"`
+}
+
+// SamlAssertionPreviewResponse defines model for SamlAssertionPreviewResponse.
+type SamlAssertionPreviewResponse struct {
+	AcsUrl       string              `json:"acsUrl"`
+	Allowed      bool                `json:"allowed"`
+	AssertionXml string              `json:"assertionXml"`
+	Attributes   map[string][]string `json:"attributes"`
+	Audience     string              `json:"audience"`
+	DenyReason   *string             `json:"denyReason,omitempty"`
+	NameId       string              `json:"nameId"`
+	NameIdFormat string              `json:"nameIdFormat"`
 }
 
 // ScimGroup defines model for ScimGroup.
@@ -956,12 +1755,89 @@ type SecurityPolicy struct {
 // SecurityPolicyMfaPolicy Per-tenant MFA enforcement policy
 type SecurityPolicyMfaPolicy string
 
+// SecurityPolicyUpdate Partial security policy update; omitted fields keep their stored values.
+type SecurityPolicyUpdate struct {
+	AllowedOrigins                *[]string `json:"allowedOrigins,omitempty"`
+	AutoLinkVerifiedEmails        *bool     `json:"autoLinkVerifiedEmails,omitempty"`
+	BlockBreachedPasswords        *bool     `json:"blockBreachedPasswords,omitempty"`
+	BotProvider                   *string   `json:"botProvider,omitempty"`
+	BotSecret                     *string   `json:"botSecret,omitempty"`
+	CredentialIpRateLimit         *int      `json:"credentialIpRateLimit,omitempty"`
+	CredentialIpRateWindowSeconds *int      `json:"credentialIpRateWindowSeconds,omitempty"`
+	FailedLoginLimit              *int      `json:"failedLoginLimit,omitempty"`
+	FailedLoginWindowSeconds      *int      `json:"failedLoginWindowSeconds,omitempty"`
+	LockoutSeconds                *int      `json:"lockoutSeconds,omitempty"`
+	MaxConcurrentSessions         *int      `json:"maxConcurrentSessions,omitempty"`
+
+	// MfaPolicy Per-tenant MFA enforcement policy
+	MfaPolicy               *SecurityPolicyUpdateMfaPolicy `json:"mfaPolicy,omitempty"`
+	PreTokenWebhookFailOpen *bool                          `json:"preTokenWebhookFailOpen,omitempty"`
+	PreTokenWebhookSecret   *string                        `json:"preTokenWebhookSecret,omitempty"`
+	PreTokenWebhookUrl      *string                        `json:"preTokenWebhookUrl,omitempty"`
+	SelfSignup              *bool                          `json:"selfSignup,omitempty"`
+	SiteKey                 *string                        `json:"siteKey,omitempty"`
+	SmsOtpEnabled           *bool                          `json:"smsOtpEnabled,omitempty"`
+}
+
+// SecurityPolicyUpdateMfaPolicy Per-tenant MFA enforcement policy
+type SecurityPolicyUpdateMfaPolicy string
+
+// SessionOrgSummary defines model for SessionOrgSummary.
+type SessionOrgSummary struct {
+	Id   openapi_types.UUID `json:"id"`
+	Name string             `json:"name"`
+	Slug string             `json:"slug"`
+}
+
 // SigningKeyInfo defines model for SigningKeyInfo.
 type SigningKeyInfo struct {
 	CreatedAt time.Time  `json:"createdAt"`
 	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
 	Kid       string     `json:"kid"`
 	Status    string     `json:"status"`
+}
+
+// SsoRoutingMatchedBroker defines model for SsoRoutingMatchedBroker.
+type SsoRoutingMatchedBroker struct {
+	DomainVerified bool                `json:"domainVerified"`
+	Enabled        bool                `json:"enabled"`
+	Name           string              `json:"name"`
+	OrganizationId *openapi_types.UUID `json:"organizationId,omitempty"`
+	Protocol       string              `json:"protocol"`
+	Slug           string              `json:"slug"`
+}
+
+// SsoRoutingMatchedOrg defines model for SsoRoutingMatchedOrg.
+type SsoRoutingMatchedOrg struct {
+	Id   openapi_types.UUID `json:"id"`
+	Name string             `json:"name"`
+	Slug string             `json:"slug"`
+}
+
+// SsoRoutingStep defines model for SsoRoutingStep.
+type SsoRoutingStep struct {
+	Detail string `json:"detail"`
+	Stage  string `json:"stage"`
+	Status string `json:"status"`
+}
+
+// SsoRoutingTestRequest defines model for SsoRoutingTestRequest.
+type SsoRoutingTestRequest struct {
+	Email openapi_types.Email `json:"email"`
+}
+
+// SsoRoutingTestResponse defines model for SsoRoutingTestResponse.
+type SsoRoutingTestResponse struct {
+	AvailableMethods    []string                 `json:"availableMethods"`
+	Domain              string                   `json:"domain"`
+	Email               string                   `json:"email"`
+	MatchedBroker       *SsoRoutingMatchedBroker `json:"matchedBroker,omitempty"`
+	MatchedOrganization *SsoRoutingMatchedOrg    `json:"matchedOrganization,omitempty"`
+	MfaPolicy           string                   `json:"mfaPolicy"`
+	MfaRequiredForRoute bool                     `json:"mfaRequiredForRoute"`
+	Route               string                   `json:"route"`
+	Steps               []SsoRoutingStep         `json:"steps"`
+	UserExists          bool                     `json:"userExists"`
 }
 
 // TenantFeatures defines model for TenantFeatures.
@@ -991,8 +1867,41 @@ type TestSMSInput struct {
 	To string `json:"to"`
 }
 
+// TokenClaimSource defines model for TokenClaimSource.
+type TokenClaimSource struct {
+	Claim   string   `json:"claim"`
+	Scope   string   `json:"scope"`
+	Source  string   `json:"source"`
+	Targets []string `json:"targets"`
+}
+
 // TokenEndpointAuthMethod Client authentication method accepted at the token endpoint.
 type TokenEndpointAuthMethod string
+
+// TokenPreviewRequest defines model for TokenPreviewRequest.
+type TokenPreviewRequest struct {
+	OrgId  *openapi_types.UUID `json:"orgId,omitempty"`
+	Scope  *string             `json:"scope,omitempty"`
+	UserId openapi_types.UUID  `json:"userId"`
+}
+
+// TokenPreviewResponse defines model for TokenPreviewResponse.
+type TokenPreviewResponse struct {
+	AccessTokenClaims map[string]any     `json:"accessTokenClaims"`
+	Allowed           bool               `json:"allowed"`
+	ClaimSources      []TokenClaimSource `json:"claimSources"`
+	DenyReason        *string            `json:"denyReason,omitempty"`
+	EffectiveScope    string             `json:"effectiveScope"`
+	IdTokenClaims     map[string]any     `json:"idTokenClaims"`
+	UserinfoClaims    map[string]any     `json:"userinfoClaims"`
+}
+
+// UserIdentitySummary defines model for UserIdentitySummary.
+type UserIdentitySummary struct {
+	CreatedAt   time.Time `json:"createdAt"`
+	Provider    string    `json:"provider"`
+	ProviderSub *string   `json:"providerSub,omitempty"`
+}
 
 // UserImportItem defines model for UserImportItem.
 type UserImportItem struct {
@@ -1215,6 +2124,43 @@ type ListWebhookDeliveriesParams struct {
 // ListWebhookDeliveriesParamsStatus defines parameters for ListWebhookDeliveries.
 type ListWebhookDeliveriesParamsStatus string
 
+// VerifyOrgSetupDomainJSONBody defines body for VerifyOrgSetupDomain for application/json ContentType.
+type VerifyOrgSetupDomainJSONBody struct {
+	Domain string `json:"domain"`
+}
+
+// CreateOrgSetupScimTokenJSONBody defines body for CreateOrgSetupScimToken for application/json ContentType.
+type CreateOrgSetupScimTokenJSONBody struct {
+	ExpiresAt *time.Time         `json:"expiresAt,omitempty"`
+	Name      string             `json:"name"`
+	RoleId    openapi_types.UUID `json:"roleId"`
+}
+
+// ListDelegatedOrgAuditLogsParams defines parameters for ListDelegatedOrgAuditLogs.
+type ListDelegatedOrgAuditLogsParams struct {
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// CreateDelegatedOrgInviteJSONBody defines body for CreateDelegatedOrgInvite for application/json ContentType.
+type CreateDelegatedOrgInviteJSONBody struct {
+	Email  string             `json:"email"`
+	RoleId openapi_types.UUID `json:"roleId"`
+}
+
+// SetDelegatedOrgMemberJSONBody defines body for SetDelegatedOrgMember for application/json ContentType.
+type SetDelegatedOrgMemberJSONBody struct {
+	Email  *string             `json:"email,omitempty"`
+	RoleId openapi_types.UUID  `json:"roleId"`
+	UserId *openapi_types.UUID `json:"userId,omitempty"`
+}
+
+// CreateDelegatedOrgScimTokenJSONBody defines body for CreateDelegatedOrgScimToken for application/json ContentType.
+type CreateDelegatedOrgScimTokenJSONBody struct {
+	ExpiresAt *time.Time         `json:"expiresAt,omitempty"`
+	Name      string             `json:"name"`
+	RoleId    openapi_types.UUID `json:"roleId"`
+}
+
 // UpdateTenantJSONBody defines body for UpdateTenant for application/json ContentType.
 type UpdateTenantJSONBody struct {
 	IssuerUrl *string                     `json:"issuerUrl,omitempty"`
@@ -1245,6 +2191,12 @@ type FetchClientIconJSONRequestBody FetchClientIconJSONBody
 // SaveBrokerJSONRequestBody defines body for SaveBroker for application/json ContentType.
 type SaveBrokerJSONRequestBody = Broker
 
+// CreateClientScopeJSONRequestBody defines body for CreateClientScope for application/json ContentType.
+type CreateClientScopeJSONRequestBody = ClientScopeInput
+
+// UpdateClientScopeJSONRequestBody defines body for UpdateClientScope for application/json ContentType.
+type UpdateClientScopeJSONRequestBody = ClientScopeInput
+
 // CreateClientJSONRequestBody defines body for CreateClient for application/json ContentType.
 type CreateClientJSONRequestBody = ClientInput
 
@@ -1253,6 +2205,9 @@ type UpdateClientJSONRequestBody = ClientInput
 
 // UpdateClientAppJSONRequestBody defines body for UpdateClientApp for application/json ContentType.
 type UpdateClientAppJSONRequestBody = ClientAppInput
+
+// PreviewClientTokenJSONRequestBody defines body for PreviewClientToken for application/json ContentType.
+type PreviewClientTokenJSONRequestBody = TokenPreviewRequest
 
 // VerifyEmailDomainJSONRequestBody defines body for VerifyEmailDomain for application/json ContentType.
 type VerifyEmailDomainJSONRequestBody = DomainVerificationInput
@@ -1287,20 +2242,38 @@ type CreateRoleJSONRequestBody = RoleInput
 // UpdateRoleJSONRequestBody defines body for UpdateRole for application/json ContentType.
 type UpdateRoleJSONRequestBody = RoleInput
 
+// CreateSamlAppJSONRequestBody defines body for CreateSamlApp for application/json ContentType.
+type CreateSamlAppJSONRequestBody = SAMLAppInput
+
+// UpdateSamlAppJSONRequestBody defines body for UpdateSamlApp for application/json ContentType.
+type UpdateSamlAppJSONRequestBody = SAMLAppInput
+
+// PreviewSamlAssertionJSONRequestBody defines body for PreviewSamlAssertion for application/json ContentType.
+type PreviewSamlAssertionJSONRequestBody = SamlAssertionPreviewRequest
+
 // UpdateScimGroupMappingJSONRequestBody defines body for UpdateScimGroupMapping for application/json ContentType.
 type UpdateScimGroupMappingJSONRequestBody = ScimGroupMappingInput
+
+// CreateOutboundScimTargetJSONRequestBody defines body for CreateOutboundScimTarget for application/json ContentType.
+type CreateOutboundScimTargetJSONRequestBody = OutboundScimTargetInput
+
+// UpdateOutboundScimTargetJSONRequestBody defines body for UpdateOutboundScimTarget for application/json ContentType.
+type UpdateOutboundScimTargetJSONRequestBody = OutboundScimTargetInput
 
 // CreateScimTokenJSONRequestBody defines body for CreateScimToken for application/json ContentType.
 type CreateScimTokenJSONRequestBody = ScimTokenInput
 
 // UpdateSecurityJSONRequestBody defines body for UpdateSecurity for application/json ContentType.
-type UpdateSecurityJSONRequestBody = SecurityPolicy
+type UpdateSecurityJSONRequestBody = SecurityPolicyUpdate
 
 // AcknowledgeSecurityAlertJSONRequestBody defines body for AcknowledgeSecurityAlert for application/json ContentType.
 type AcknowledgeSecurityAlertJSONRequestBody = SecurityAlertResolution
 
 // ResolveSecurityAlertJSONRequestBody defines body for ResolveSecurityAlert for application/json ContentType.
 type ResolveSecurityAlertJSONRequestBody = SecurityAlertResolution
+
+// TestSsoRoutingJSONRequestBody defines body for TestSsoRouting for application/json ContentType.
+type TestSsoRoutingJSONRequestBody = SsoRoutingTestRequest
 
 // CreateUserJSONRequestBody defines body for CreateUser for application/json ContentType.
 type CreateUserJSONRequestBody = CreateUserRequest
@@ -1316,6 +2289,27 @@ type CreateWebhookJSONRequestBody = WebhookInput
 
 // UpdateWebhookJSONRequestBody defines body for UpdateWebhook for application/json ContentType.
 type UpdateWebhookJSONRequestBody = WebhookInput
+
+// VerifyOrgSetupDomainJSONRequestBody defines body for VerifyOrgSetupDomain for application/json ContentType.
+type VerifyOrgSetupDomainJSONRequestBody VerifyOrgSetupDomainJSONBody
+
+// CreateOrgSetupScimTokenJSONRequestBody defines body for CreateOrgSetupScimToken for application/json ContentType.
+type CreateOrgSetupScimTokenJSONRequestBody CreateOrgSetupScimTokenJSONBody
+
+// UpsertOrgSetupSsoJSONRequestBody defines body for UpsertOrgSetupSso for application/json ContentType.
+type UpsertOrgSetupSsoJSONRequestBody = Broker
+
+// CreateDelegatedOrgInviteJSONRequestBody defines body for CreateDelegatedOrgInvite for application/json ContentType.
+type CreateDelegatedOrgInviteJSONRequestBody CreateDelegatedOrgInviteJSONBody
+
+// SetDelegatedOrgMemberJSONRequestBody defines body for SetDelegatedOrgMember for application/json ContentType.
+type SetDelegatedOrgMemberJSONRequestBody SetDelegatedOrgMemberJSONBody
+
+// CreateDelegatedOrgScimTokenJSONRequestBody defines body for CreateDelegatedOrgScimToken for application/json ContentType.
+type CreateDelegatedOrgScimTokenJSONRequestBody CreateDelegatedOrgScimTokenJSONBody
+
+// CreateOrgSetupLinkJSONRequestBody defines body for CreateOrgSetupLink for application/json ContentType.
+type CreateOrgSetupLinkJSONRequestBody = CreateOrgSetupLinkRequest
 
 // CreateTenantJSONRequestBody defines body for CreateTenant for application/json ContentType.
 type CreateTenantJSONRequestBody = TenantInfo
@@ -1447,6 +2441,28 @@ type ClientInterface interface {
 	// Corresponds with POST /api/v1/admin/brokers/{brokerSlug}/test (the `TestBroker` operationId).
 	TestBroker(ctx context.Context, brokerSlug string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListClientScopes performs a GET /api/v1/admin/client-scopes (the `ListClientScopes` operationId) request.
+	ListClientScopes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateClientScopeWithBody performs a POST /api/v1/admin/client-scopes (the `CreateClientScope` operationId) request,
+	// with any type of body and a specified content type.
+	CreateClientScopeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateClientScope performs a POST /api/v1/admin/client-scopes (the `CreateClientScope` operationId) request.
+	// Takes a body of the `application/json` content type.
+	CreateClientScope(ctx context.Context, body CreateClientScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteClientScope performs a DELETE /api/v1/admin/client-scopes/{id} (the `DeleteClientScope` operationId) request.
+	DeleteClientScope(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateClientScopeWithBody performs a PUT /api/v1/admin/client-scopes/{id} (the `UpdateClientScope` operationId) request,
+	// with any type of body and a specified content type.
+	UpdateClientScopeWithBody(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateClientScope performs a PUT /api/v1/admin/client-scopes/{id} (the `UpdateClientScope` operationId) request.
+	// Takes a body of the `application/json` content type.
+	UpdateClientScope(ctx context.Context, id ResourceID, body UpdateClientScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListClients performs a GET /api/v1/admin/clients (the `ListClients` operationId) request.
 	ListClients(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -1477,8 +2493,31 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	UpdateClientApp(ctx context.Context, id ResourceID, body UpdateClientAppJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// PreviewClientTokenWithBody Simulate decoded ID token, access token, and UserInfo claims for a user without minting live tokens
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/admin/clients/{id}/preview-token (the `PreviewClientToken` operationId).
+	PreviewClientTokenWithBody(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PreviewClientToken Simulate decoded ID token, access token, and UserInfo claims for a user without minting live tokens
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/admin/clients/{id}/preview-token (the `PreviewClientToken` operationId).
+	PreviewClientToken(ctx context.Context, id ResourceID, body PreviewClientTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// RotateClientSecret performs a POST /api/v1/admin/clients/{id}/rotate (the `RotateClientSecret` operationId) request.
 	RotateClientSecret(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeClientSessions performs a DELETE /api/v1/admin/clients/{id}/sessions (the `RevokeClientSessions` operationId) request.
+	RevokeClientSessions(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListClientSessions performs a GET /api/v1/admin/clients/{id}/sessions (the `ListClientSessions` operationId) request.
+	ListClientSessions(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeClientSession performs a DELETE /api/v1/admin/clients/{id}/sessions/{grantId} (the `RevokeClientSession` operationId) request.
+	RevokeClientSession(ctx context.Context, id ResourceID, grantId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListDirectory Search and filter tenant users with server-side pagination
 	//
@@ -1614,6 +2653,42 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	UpdateRole(ctx context.Context, id ResourceID, body UpdateRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListSamlApps performs a GET /api/v1/admin/saml-apps (the `ListSamlApps` operationId) request.
+	ListSamlApps(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateSamlAppWithBody performs a POST /api/v1/admin/saml-apps (the `CreateSamlApp` operationId) request,
+	// with any type of body and a specified content type.
+	CreateSamlAppWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateSamlApp performs a POST /api/v1/admin/saml-apps (the `CreateSamlApp` operationId) request.
+	// Takes a body of the `application/json` content type.
+	CreateSamlApp(ctx context.Context, body CreateSamlAppJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteSamlApp performs a DELETE /api/v1/admin/saml-apps/{id} (the `DeleteSamlApp` operationId) request.
+	DeleteSamlApp(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateSamlAppWithBody performs a PUT /api/v1/admin/saml-apps/{id} (the `UpdateSamlApp` operationId) request,
+	// with any type of body and a specified content type.
+	UpdateSamlAppWithBody(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateSamlApp performs a PUT /api/v1/admin/saml-apps/{id} (the `UpdateSamlApp` operationId) request.
+	// Takes a body of the `application/json` content type.
+	UpdateSamlApp(ctx context.Context, id ResourceID, body UpdateSamlAppJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PreviewSamlAssertionWithBody Simulate SAML 2.0 access policy, NameID, attribute statements, and unsigned assertion XML for a user
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/admin/saml-apps/{id}/preview-assertion (the `PreviewSamlAssertion` operationId).
+	PreviewSamlAssertionWithBody(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PreviewSamlAssertion Simulate SAML 2.0 access policy, NameID, attribute statements, and unsigned assertion XML for a user
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/admin/saml-apps/{id}/preview-assertion (the `PreviewSamlAssertion` operationId).
+	PreviewSamlAssertion(ctx context.Context, id ResourceID, body PreviewSamlAssertionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListScimGroups performs a GET /api/v1/admin/scim/groups (the `ListScimGroups` operationId) request.
 	ListScimGroups(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -1624,6 +2699,40 @@ type ClientInterface interface {
 	// UpdateScimGroupMapping performs a PUT /api/v1/admin/scim/groups/{id} (the `UpdateScimGroupMapping` operationId) request.
 	// Takes a body of the `application/json` content type.
 	UpdateScimGroupMapping(ctx context.Context, id ResourceID, body UpdateScimGroupMappingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListOutboundScimTargets performs a GET /api/v1/admin/scim/outbound (the `ListOutboundScimTargets` operationId) request.
+	ListOutboundScimTargets(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateOutboundScimTargetWithBody performs a POST /api/v1/admin/scim/outbound (the `CreateOutboundScimTarget` operationId) request,
+	// with any type of body and a specified content type.
+	CreateOutboundScimTargetWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateOutboundScimTarget performs a POST /api/v1/admin/scim/outbound (the `CreateOutboundScimTarget` operationId) request.
+	// Takes a body of the `application/json` content type.
+	CreateOutboundScimTarget(ctx context.Context, body CreateOutboundScimTargetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteOutboundScimTarget performs a DELETE /api/v1/admin/scim/outbound/{id} (the `DeleteOutboundScimTarget` operationId) request.
+	DeleteOutboundScimTarget(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetOutboundScimTarget performs a GET /api/v1/admin/scim/outbound/{id} (the `GetOutboundScimTarget` operationId) request.
+	GetOutboundScimTarget(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateOutboundScimTargetWithBody performs a PUT /api/v1/admin/scim/outbound/{id} (the `UpdateOutboundScimTarget` operationId) request,
+	// with any type of body and a specified content type.
+	UpdateOutboundScimTargetWithBody(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateOutboundScimTarget performs a PUT /api/v1/admin/scim/outbound/{id} (the `UpdateOutboundScimTarget` operationId) request.
+	// Takes a body of the `application/json` content type.
+	UpdateOutboundScimTarget(ctx context.Context, id ResourceID, body UpdateOutboundScimTargetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListOutboundScimJobs performs a GET /api/v1/admin/scim/outbound/{id}/jobs (the `ListOutboundScimJobs` operationId) request.
+	ListOutboundScimJobs(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SyncOutboundScimTarget performs a POST /api/v1/admin/scim/outbound/{id}/sync (the `SyncOutboundScimTarget` operationId) request.
+	SyncOutboundScimTarget(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TestOutboundScimTarget performs a POST /api/v1/admin/scim/outbound/{id}/test (the `TestOutboundScimTarget` operationId) request.
+	TestOutboundScimTarget(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetScimStats performs a GET /api/v1/admin/scim/stats (the `GetScimStats` operationId) request.
 	GetScimStats(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -1684,6 +2793,20 @@ type ClientInterface interface {
 	// RevokeSession performs a DELETE /api/v1/admin/sessions/{id} (the `RevokeSession` operationId) request.
 	RevokeSession(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// TestSsoRoutingWithBody Trace how an email address resolves across domain verification, organizations, identity providers, and MFA policy
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/admin/sso/test-routing (the `TestSsoRouting` operationId).
+	TestSsoRoutingWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TestSsoRouting Trace how an email address resolves across domain verification, organizations, identity providers, and MFA policy
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/admin/sso/test-routing (the `TestSsoRouting` operationId).
+	TestSsoRouting(ctx context.Context, body TestSsoRoutingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// AdminTenants performs a GET /api/v1/admin/tenants (the `AdminTenants` operationId) request.
 	AdminTenants(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -1741,6 +2864,9 @@ type ClientInterface interface {
 	// ListSessions performs a GET /api/v1/admin/users/{id}/sessions (the `ListSessions` operationId) request.
 	ListSessions(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// UnlockUser performs a POST /api/v1/admin/users/{id}/unlock (the `UnlockUser` operationId) request.
+	UnlockUser(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListWebhooks performs a GET /api/v1/admin/webhooks (the `ListWebhooks` operationId) request.
 	ListWebhooks(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -1774,6 +2900,114 @@ type ClientInterface interface {
 
 	// TestWebhook performs a POST /api/v1/admin/webhooks/{id}/test (the `TestWebhook` operationId) request.
 	TestWebhook(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// VerifyOrgSetupDomainWithBody Start or verify DNS TXT ownership for an organization email domain
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/org-setup/domains (the `VerifyOrgSetupDomain` operationId).
+	VerifyOrgSetupDomainWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// VerifyOrgSetupDomain Start or verify DNS TXT ownership for an organization email domain
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/org-setup/domains (the `VerifyOrgSetupDomain` operationId).
+	VerifyOrgSetupDomain(ctx context.Context, body VerifyOrgSetupDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateOrgSetupScimTokenWithBody Issue an org-scoped SCIM 2.0 bearer token for the setup link organization
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/org-setup/scim/tokens (the `CreateOrgSetupScimToken` operationId).
+	CreateOrgSetupScimTokenWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateOrgSetupScimToken Issue an org-scoped SCIM 2.0 bearer token for the setup link organization
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/org-setup/scim/tokens (the `CreateOrgSetupScimToken` operationId).
+	CreateOrgSetupScimToken(ctx context.Context, body CreateOrgSetupScimTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeOrgSetupScimToken performs a DELETE /api/v1/org-setup/scim/tokens/{tokenId} (the `RevokeOrgSetupScimToken` operationId) request.
+	RevokeOrgSetupScimToken(ctx context.Context, tokenId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetOrgSetupSession Inspect scoped organization SSO/SCIM setup state authenticated by X-Klock-Setup-Token
+	//
+	// Corresponds with GET /api/v1/org-setup/session (the `GetOrgSetupSession` operationId).
+	GetOrgSetupSession(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpsertOrgSetupSsoWithBody Configure an enterprise SAML or OIDC provider bound strictly to the setup link organization
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/v1/org-setup/sso/{brokerSlug} (the `UpsertOrgSetupSso` operationId).
+	UpsertOrgSetupSsoWithBody(ctx context.Context, brokerSlug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpsertOrgSetupSso Configure an enterprise SAML or OIDC provider bound strictly to the setup link organization
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/v1/org-setup/sso/{brokerSlug} (the `UpsertOrgSetupSso` operationId).
+	UpsertOrgSetupSso(ctx context.Context, brokerSlug string, body UpsertOrgSetupSsoJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetDelegatedOrg Delegated organization console overview (authorized for klock.admin or org.admin of orgId)
+	//
+	// Corresponds with GET /api/v1/orgs/{orgId} (the `GetDelegatedOrg` operationId).
+	GetDelegatedOrg(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListDelegatedOrgAuditLogs performs a GET /api/v1/orgs/{orgId}/audit-logs (the `ListDelegatedOrgAuditLogs` operationId) request.
+	ListDelegatedOrgAuditLogs(ctx context.Context, orgId openapi_types.UUID, params *ListDelegatedOrgAuditLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateDelegatedOrgInviteWithBody performs a POST /api/v1/orgs/{orgId}/invites (the `CreateDelegatedOrgInvite` operationId) request,
+	// with any type of body and a specified content type.
+	CreateDelegatedOrgInviteWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateDelegatedOrgInvite performs a POST /api/v1/orgs/{orgId}/invites (the `CreateDelegatedOrgInvite` operationId) request.
+	// Takes a body of the `application/json` content type.
+	CreateDelegatedOrgInvite(ctx context.Context, orgId openapi_types.UUID, body CreateDelegatedOrgInviteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CancelDelegatedOrgInvite performs a DELETE /api/v1/orgs/{orgId}/invites/{inviteId} (the `CancelDelegatedOrgInvite` operationId) request.
+	CancelDelegatedOrgInvite(ctx context.Context, orgId openapi_types.UUID, inviteId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetDelegatedOrgMemberWithBody performs a POST /api/v1/orgs/{orgId}/members (the `SetDelegatedOrgMember` operationId) request,
+	// with any type of body and a specified content type.
+	SetDelegatedOrgMemberWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetDelegatedOrgMember performs a POST /api/v1/orgs/{orgId}/members (the `SetDelegatedOrgMember` operationId) request.
+	// Takes a body of the `application/json` content type.
+	SetDelegatedOrgMember(ctx context.Context, orgId openapi_types.UUID, body SetDelegatedOrgMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RemoveDelegatedOrgMember performs a DELETE /api/v1/orgs/{orgId}/members/{userId} (the `RemoveDelegatedOrgMember` operationId) request.
+	RemoveDelegatedOrgMember(ctx context.Context, orgId openapi_types.UUID, userId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateDelegatedOrgScimTokenWithBody performs a POST /api/v1/orgs/{orgId}/scim/tokens (the `CreateDelegatedOrgScimToken` operationId) request,
+	// with any type of body and a specified content type.
+	CreateDelegatedOrgScimTokenWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateDelegatedOrgScimToken performs a POST /api/v1/orgs/{orgId}/scim/tokens (the `CreateDelegatedOrgScimToken` operationId) request.
+	// Takes a body of the `application/json` content type.
+	CreateDelegatedOrgScimToken(ctx context.Context, orgId openapi_types.UUID, body CreateDelegatedOrgScimTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeDelegatedOrgScimToken performs a DELETE /api/v1/orgs/{orgId}/scim/tokens/{tokenId} (the `RevokeDelegatedOrgScimToken` operationId) request.
+	RevokeDelegatedOrgScimToken(ctx context.Context, orgId openapi_types.UUID, tokenId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateOrgSetupLinkWithBody Generate a time-limited self-service IT admin setup link for this organization
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/orgs/{orgId}/setup-links (the `CreateOrgSetupLink` operationId).
+	CreateOrgSetupLinkWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateOrgSetupLink Generate a time-limited self-service IT admin setup link for this organization
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/orgs/{orgId}/setup-links (the `CreateOrgSetupLink` operationId).
+	CreateOrgSetupLink(ctx context.Context, orgId openapi_types.UUID, body CreateOrgSetupLinkJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeOrgSetupLink performs a DELETE /api/v1/orgs/{orgId}/setup-links/{linkId} (the `RevokeOrgSetupLink` operationId) request.
+	RevokeOrgSetupLink(ctx context.Context, orgId openapi_types.UUID, linkId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListTenants performs a GET /internal/v1/tenants (the `ListTenants` operationId) request.
 	ListTenants(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -1983,6 +3217,88 @@ func (c *Client) TestBroker(ctx context.Context, brokerSlug string, reqEditors .
 	return c.Client.Do(req)
 }
 
+// ListClientScopes performs a GET /api/v1/admin/client-scopes (the `ListClientScopes` operationId) request.
+func (c *Client) ListClientScopes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListClientScopesRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateClientScopeWithBody performs a POST /api/v1/admin/client-scopes (the `CreateClientScope` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) CreateClientScopeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateClientScopeRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateClientScope performs a POST /api/v1/admin/client-scopes (the `CreateClientScope` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) CreateClientScope(ctx context.Context, body CreateClientScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateClientScopeRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteClientScope performs a DELETE /api/v1/admin/client-scopes/{id} (the `DeleteClientScope` operationId) request.
+func (c *Client) DeleteClientScope(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteClientScopeRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateClientScopeWithBody performs a PUT /api/v1/admin/client-scopes/{id} (the `UpdateClientScope` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) UpdateClientScopeWithBody(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateClientScopeRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateClientScope performs a PUT /api/v1/admin/client-scopes/{id} (the `UpdateClientScope` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) UpdateClientScope(ctx context.Context, id ResourceID, body UpdateClientScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateClientScopeRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListClients performs a GET /api/v1/admin/clients (the `ListClients` operationId) request.
 func (c *Client) ListClients(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListClientsRequest(c.Server)
@@ -2093,9 +3409,82 @@ func (c *Client) UpdateClientApp(ctx context.Context, id ResourceID, body Update
 	return c.Client.Do(req)
 }
 
+// PreviewClientTokenWithBody Simulate decoded ID token, access token, and UserInfo claims for a user without minting live tokens
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/admin/clients/{id}/preview-token (the `PreviewClientToken` operationId).
+func (c *Client) PreviewClientTokenWithBody(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewClientTokenRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PreviewClientToken Simulate decoded ID token, access token, and UserInfo claims for a user without minting live tokens
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/admin/clients/{id}/preview-token (the `PreviewClientToken` operationId).
+func (c *Client) PreviewClientToken(ctx context.Context, id ResourceID, body PreviewClientTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewClientTokenRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // RotateClientSecret performs a POST /api/v1/admin/clients/{id}/rotate (the `RotateClientSecret` operationId) request.
 func (c *Client) RotateClientSecret(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRotateClientSecretRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevokeClientSessions performs a DELETE /api/v1/admin/clients/{id}/sessions (the `RevokeClientSessions` operationId) request.
+func (c *Client) RevokeClientSessions(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeClientSessionsRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListClientSessions performs a GET /api/v1/admin/clients/{id}/sessions (the `ListClientSessions` operationId) request.
+func (c *Client) ListClientSessions(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListClientSessionsRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevokeClientSession performs a DELETE /api/v1/admin/clients/{id}/sessions/{grantId} (the `RevokeClientSession` operationId) request.
+func (c *Client) RevokeClientSession(ctx context.Context, id ResourceID, grantId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeClientSessionRequest(c.Server, id, grantId)
 	if err != nil {
 		return nil, err
 	}
@@ -2560,6 +3949,122 @@ func (c *Client) UpdateRole(ctx context.Context, id ResourceID, body UpdateRoleJ
 	return c.Client.Do(req)
 }
 
+// ListSamlApps performs a GET /api/v1/admin/saml-apps (the `ListSamlApps` operationId) request.
+func (c *Client) ListSamlApps(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListSamlAppsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateSamlAppWithBody performs a POST /api/v1/admin/saml-apps (the `CreateSamlApp` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) CreateSamlAppWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateSamlAppRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateSamlApp performs a POST /api/v1/admin/saml-apps (the `CreateSamlApp` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) CreateSamlApp(ctx context.Context, body CreateSamlAppJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateSamlAppRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteSamlApp performs a DELETE /api/v1/admin/saml-apps/{id} (the `DeleteSamlApp` operationId) request.
+func (c *Client) DeleteSamlApp(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteSamlAppRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateSamlAppWithBody performs a PUT /api/v1/admin/saml-apps/{id} (the `UpdateSamlApp` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) UpdateSamlAppWithBody(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateSamlAppRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateSamlApp performs a PUT /api/v1/admin/saml-apps/{id} (the `UpdateSamlApp` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) UpdateSamlApp(ctx context.Context, id ResourceID, body UpdateSamlAppJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateSamlAppRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PreviewSamlAssertionWithBody Simulate SAML 2.0 access policy, NameID, attribute statements, and unsigned assertion XML for a user
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/admin/saml-apps/{id}/preview-assertion (the `PreviewSamlAssertion` operationId).
+func (c *Client) PreviewSamlAssertionWithBody(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewSamlAssertionRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PreviewSamlAssertion Simulate SAML 2.0 access policy, NameID, attribute statements, and unsigned assertion XML for a user
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/admin/saml-apps/{id}/preview-assertion (the `PreviewSamlAssertion` operationId).
+func (c *Client) PreviewSamlAssertion(ctx context.Context, id ResourceID, body PreviewSamlAssertionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewSamlAssertionRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListScimGroups performs a GET /api/v1/admin/scim/groups (the `ListScimGroups` operationId) request.
 func (c *Client) ListScimGroups(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListScimGroupsRequest(c.Server)
@@ -2591,6 +4096,140 @@ func (c *Client) UpdateScimGroupMappingWithBody(ctx context.Context, id Resource
 // Takes a body of the `application/json` content type.
 func (c *Client) UpdateScimGroupMapping(ctx context.Context, id ResourceID, body UpdateScimGroupMappingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateScimGroupMappingRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListOutboundScimTargets performs a GET /api/v1/admin/scim/outbound (the `ListOutboundScimTargets` operationId) request.
+func (c *Client) ListOutboundScimTargets(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListOutboundScimTargetsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateOutboundScimTargetWithBody performs a POST /api/v1/admin/scim/outbound (the `CreateOutboundScimTarget` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) CreateOutboundScimTargetWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateOutboundScimTargetRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateOutboundScimTarget performs a POST /api/v1/admin/scim/outbound (the `CreateOutboundScimTarget` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) CreateOutboundScimTarget(ctx context.Context, body CreateOutboundScimTargetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateOutboundScimTargetRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteOutboundScimTarget performs a DELETE /api/v1/admin/scim/outbound/{id} (the `DeleteOutboundScimTarget` operationId) request.
+func (c *Client) DeleteOutboundScimTarget(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteOutboundScimTargetRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetOutboundScimTarget performs a GET /api/v1/admin/scim/outbound/{id} (the `GetOutboundScimTarget` operationId) request.
+func (c *Client) GetOutboundScimTarget(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetOutboundScimTargetRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateOutboundScimTargetWithBody performs a PUT /api/v1/admin/scim/outbound/{id} (the `UpdateOutboundScimTarget` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) UpdateOutboundScimTargetWithBody(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateOutboundScimTargetRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateOutboundScimTarget performs a PUT /api/v1/admin/scim/outbound/{id} (the `UpdateOutboundScimTarget` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) UpdateOutboundScimTarget(ctx context.Context, id ResourceID, body UpdateOutboundScimTargetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateOutboundScimTargetRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListOutboundScimJobs performs a GET /api/v1/admin/scim/outbound/{id}/jobs (the `ListOutboundScimJobs` operationId) request.
+func (c *Client) ListOutboundScimJobs(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListOutboundScimJobsRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SyncOutboundScimTarget performs a POST /api/v1/admin/scim/outbound/{id}/sync (the `SyncOutboundScimTarget` operationId) request.
+func (c *Client) SyncOutboundScimTarget(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSyncOutboundScimTargetRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TestOutboundScimTarget performs a POST /api/v1/admin/scim/outbound/{id}/test (the `TestOutboundScimTarget` operationId) request.
+func (c *Client) TestOutboundScimTarget(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTestOutboundScimTargetRequest(c.Server, id)
 	if err != nil {
 		return nil, err
 	}
@@ -2830,6 +4469,40 @@ func (c *Client) RevokeSession(ctx context.Context, id ResourceID, reqEditors ..
 	return c.Client.Do(req)
 }
 
+// TestSsoRoutingWithBody Trace how an email address resolves across domain verification, organizations, identity providers, and MFA policy
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/admin/sso/test-routing (the `TestSsoRouting` operationId).
+func (c *Client) TestSsoRoutingWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTestSsoRoutingRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TestSsoRouting Trace how an email address resolves across domain verification, organizations, identity providers, and MFA policy
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/admin/sso/test-routing (the `TestSsoRouting` operationId).
+func (c *Client) TestSsoRouting(ctx context.Context, body TestSsoRoutingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTestSsoRoutingRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // AdminTenants performs a GET /api/v1/admin/tenants (the `AdminTenants` operationId) request.
 func (c *Client) AdminTenants(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAdminTenantsRequest(c.Server)
@@ -3017,6 +4690,19 @@ func (c *Client) ListSessions(ctx context.Context, id ResourceID, reqEditors ...
 	return c.Client.Do(req)
 }
 
+// UnlockUser performs a POST /api/v1/admin/users/{id}/unlock (the `UnlockUser` operationId) request.
+func (c *Client) UnlockUser(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUnlockUserRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListWebhooks performs a GET /api/v1/admin/webhooks (the `ListWebhooks` operationId) request.
 func (c *Client) ListWebhooks(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListWebhooksRequest(c.Server)
@@ -3141,6 +4827,334 @@ func (c *Client) RotateWebhookSecret(ctx context.Context, id ResourceID, reqEdit
 // TestWebhook performs a POST /api/v1/admin/webhooks/{id}/test (the `TestWebhook` operationId) request.
 func (c *Client) TestWebhook(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTestWebhookRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// VerifyOrgSetupDomainWithBody Start or verify DNS TXT ownership for an organization email domain
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/org-setup/domains (the `VerifyOrgSetupDomain` operationId).
+func (c *Client) VerifyOrgSetupDomainWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewVerifyOrgSetupDomainRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// VerifyOrgSetupDomain Start or verify DNS TXT ownership for an organization email domain
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/org-setup/domains (the `VerifyOrgSetupDomain` operationId).
+func (c *Client) VerifyOrgSetupDomain(ctx context.Context, body VerifyOrgSetupDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewVerifyOrgSetupDomainRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateOrgSetupScimTokenWithBody Issue an org-scoped SCIM 2.0 bearer token for the setup link organization
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/org-setup/scim/tokens (the `CreateOrgSetupScimToken` operationId).
+func (c *Client) CreateOrgSetupScimTokenWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateOrgSetupScimTokenRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateOrgSetupScimToken Issue an org-scoped SCIM 2.0 bearer token for the setup link organization
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/org-setup/scim/tokens (the `CreateOrgSetupScimToken` operationId).
+func (c *Client) CreateOrgSetupScimToken(ctx context.Context, body CreateOrgSetupScimTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateOrgSetupScimTokenRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevokeOrgSetupScimToken performs a DELETE /api/v1/org-setup/scim/tokens/{tokenId} (the `RevokeOrgSetupScimToken` operationId) request.
+func (c *Client) RevokeOrgSetupScimToken(ctx context.Context, tokenId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeOrgSetupScimTokenRequest(c.Server, tokenId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetOrgSetupSession Inspect scoped organization SSO/SCIM setup state authenticated by X-Klock-Setup-Token
+//
+// Corresponds with GET /api/v1/org-setup/session (the `GetOrgSetupSession` operationId).
+func (c *Client) GetOrgSetupSession(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetOrgSetupSessionRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpsertOrgSetupSsoWithBody Configure an enterprise SAML or OIDC provider bound strictly to the setup link organization
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/v1/org-setup/sso/{brokerSlug} (the `UpsertOrgSetupSso` operationId).
+func (c *Client) UpsertOrgSetupSsoWithBody(ctx context.Context, brokerSlug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpsertOrgSetupSsoRequestWithBody(c.Server, brokerSlug, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpsertOrgSetupSso Configure an enterprise SAML or OIDC provider bound strictly to the setup link organization
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/v1/org-setup/sso/{brokerSlug} (the `UpsertOrgSetupSso` operationId).
+func (c *Client) UpsertOrgSetupSso(ctx context.Context, brokerSlug string, body UpsertOrgSetupSsoJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpsertOrgSetupSsoRequest(c.Server, brokerSlug, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetDelegatedOrg Delegated organization console overview (authorized for klock.admin or org.admin of orgId)
+//
+// Corresponds with GET /api/v1/orgs/{orgId} (the `GetDelegatedOrg` operationId).
+func (c *Client) GetDelegatedOrg(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDelegatedOrgRequest(c.Server, orgId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListDelegatedOrgAuditLogs performs a GET /api/v1/orgs/{orgId}/audit-logs (the `ListDelegatedOrgAuditLogs` operationId) request.
+func (c *Client) ListDelegatedOrgAuditLogs(ctx context.Context, orgId openapi_types.UUID, params *ListDelegatedOrgAuditLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDelegatedOrgAuditLogsRequest(c.Server, orgId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateDelegatedOrgInviteWithBody performs a POST /api/v1/orgs/{orgId}/invites (the `CreateDelegatedOrgInvite` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) CreateDelegatedOrgInviteWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDelegatedOrgInviteRequestWithBody(c.Server, orgId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateDelegatedOrgInvite performs a POST /api/v1/orgs/{orgId}/invites (the `CreateDelegatedOrgInvite` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) CreateDelegatedOrgInvite(ctx context.Context, orgId openapi_types.UUID, body CreateDelegatedOrgInviteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDelegatedOrgInviteRequest(c.Server, orgId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CancelDelegatedOrgInvite performs a DELETE /api/v1/orgs/{orgId}/invites/{inviteId} (the `CancelDelegatedOrgInvite` operationId) request.
+func (c *Client) CancelDelegatedOrgInvite(ctx context.Context, orgId openapi_types.UUID, inviteId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCancelDelegatedOrgInviteRequest(c.Server, orgId, inviteId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetDelegatedOrgMemberWithBody performs a POST /api/v1/orgs/{orgId}/members (the `SetDelegatedOrgMember` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) SetDelegatedOrgMemberWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetDelegatedOrgMemberRequestWithBody(c.Server, orgId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetDelegatedOrgMember performs a POST /api/v1/orgs/{orgId}/members (the `SetDelegatedOrgMember` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) SetDelegatedOrgMember(ctx context.Context, orgId openapi_types.UUID, body SetDelegatedOrgMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetDelegatedOrgMemberRequest(c.Server, orgId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RemoveDelegatedOrgMember performs a DELETE /api/v1/orgs/{orgId}/members/{userId} (the `RemoveDelegatedOrgMember` operationId) request.
+func (c *Client) RemoveDelegatedOrgMember(ctx context.Context, orgId openapi_types.UUID, userId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRemoveDelegatedOrgMemberRequest(c.Server, orgId, userId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateDelegatedOrgScimTokenWithBody performs a POST /api/v1/orgs/{orgId}/scim/tokens (the `CreateDelegatedOrgScimToken` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) CreateDelegatedOrgScimTokenWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDelegatedOrgScimTokenRequestWithBody(c.Server, orgId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateDelegatedOrgScimToken performs a POST /api/v1/orgs/{orgId}/scim/tokens (the `CreateDelegatedOrgScimToken` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) CreateDelegatedOrgScimToken(ctx context.Context, orgId openapi_types.UUID, body CreateDelegatedOrgScimTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDelegatedOrgScimTokenRequest(c.Server, orgId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevokeDelegatedOrgScimToken performs a DELETE /api/v1/orgs/{orgId}/scim/tokens/{tokenId} (the `RevokeDelegatedOrgScimToken` operationId) request.
+func (c *Client) RevokeDelegatedOrgScimToken(ctx context.Context, orgId openapi_types.UUID, tokenId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeDelegatedOrgScimTokenRequest(c.Server, orgId, tokenId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateOrgSetupLinkWithBody Generate a time-limited self-service IT admin setup link for this organization
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/orgs/{orgId}/setup-links (the `CreateOrgSetupLink` operationId).
+func (c *Client) CreateOrgSetupLinkWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateOrgSetupLinkRequestWithBody(c.Server, orgId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateOrgSetupLink Generate a time-limited self-service IT admin setup link for this organization
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/orgs/{orgId}/setup-links (the `CreateOrgSetupLink` operationId).
+func (c *Client) CreateOrgSetupLink(ctx context.Context, orgId openapi_types.UUID, body CreateOrgSetupLinkJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateOrgSetupLinkRequest(c.Server, orgId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevokeOrgSetupLink performs a DELETE /api/v1/orgs/{orgId}/setup-links/{linkId} (the `RevokeOrgSetupLink` operationId) request.
+func (c *Client) RevokeOrgSetupLink(ctx context.Context, orgId openapi_types.UUID, linkId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeOrgSetupLinkRequest(c.Server, orgId, linkId)
 	if err != nil {
 		return nil, err
 	}
@@ -3861,6 +5875,160 @@ func NewTestBrokerRequest(server string, brokerSlug string) (*http.Request, erro
 	return req, nil
 }
 
+// NewListClientScopesRequest constructs an http.Request for the ListClientScopes method
+func NewListClientScopesRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/client-scopes"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewCreateClientScopeRequest calls the generic CreateClientScope builder with application/json body
+func NewCreateClientScopeRequest(server string, body CreateClientScopeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateClientScopeRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateClientScopeRequestWithBody constructs an http.Request for the CreateClientScope method, with any body, and a specified content type
+func NewCreateClientScopeRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/client-scopes"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewDeleteClientScopeRequest constructs an http.Request for the DeleteClientScope method
+func NewDeleteClientScopeRequest(server string, id ResourceID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/client-scopes/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewUpdateClientScopeRequest calls the generic UpdateClientScope builder with application/json body
+func NewUpdateClientScopeRequest(server string, id ResourceID, body UpdateClientScopeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateClientScopeRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewUpdateClientScopeRequestWithBody constructs an http.Request for the UpdateClientScope method, with any body, and a specified content type
+func NewUpdateClientScopeRequestWithBody(server string, id ResourceID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/client-scopes/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
 // NewListClientsRequest constructs an http.Request for the ListClients method
 func NewListClientsRequest(server string) (*http.Request, error) {
 	var err error
@@ -4063,6 +6231,54 @@ func NewUpdateClientAppRequestWithBody(server string, id ResourceID, contentType
 	return req, nil
 }
 
+// NewPreviewClientTokenRequest calls the generic PreviewClientToken builder with application/json body
+func NewPreviewClientTokenRequest(server string, id ResourceID, body PreviewClientTokenJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPreviewClientTokenRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewPreviewClientTokenRequestWithBody constructs an http.Request for the PreviewClientToken method, with any body, and a specified content type
+func NewPreviewClientTokenRequestWithBody(server string, id ResourceID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/clients/" + pathParam0 + "/preview-token"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
 // NewRotateClientSecretRequest constructs an http.Request for the RotateClientSecret method
 func NewRotateClientSecretRequest(server string, id ResourceID) (*http.Request, error) {
 	var err error
@@ -4090,6 +6306,121 @@ func NewRotateClientSecretRequest(server string, id ResourceID) (*http.Request, 
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewRevokeClientSessionsRequest constructs an http.Request for the RevokeClientSessions method
+func NewRevokeClientSessionsRequest(server string, id ResourceID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/clients/" + pathParam0 + "/sessions"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewListClientSessionsRequest constructs an http.Request for the ListClientSessions method
+func NewListClientSessionsRequest(server string, id ResourceID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/clients/" + pathParam0 + "/sessions"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewRevokeClientSessionRequest constructs an http.Request for the RevokeClientSession method
+func NewRevokeClientSessionRequest(server string, id ResourceID, grantId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "grantId", grantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/clients/" + pathParam0 + "/sessions/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -5015,6 +7346,208 @@ func NewUpdateRoleRequestWithBody(server string, id ResourceID, contentType stri
 	return req, nil
 }
 
+// NewListSamlAppsRequest constructs an http.Request for the ListSamlApps method
+func NewListSamlAppsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/saml-apps"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewCreateSamlAppRequest calls the generic CreateSamlApp builder with application/json body
+func NewCreateSamlAppRequest(server string, body CreateSamlAppJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateSamlAppRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateSamlAppRequestWithBody constructs an http.Request for the CreateSamlApp method, with any body, and a specified content type
+func NewCreateSamlAppRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/saml-apps"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewDeleteSamlAppRequest constructs an http.Request for the DeleteSamlApp method
+func NewDeleteSamlAppRequest(server string, id ResourceID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/saml-apps/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewUpdateSamlAppRequest calls the generic UpdateSamlApp builder with application/json body
+func NewUpdateSamlAppRequest(server string, id ResourceID, body UpdateSamlAppJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateSamlAppRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewUpdateSamlAppRequestWithBody constructs an http.Request for the UpdateSamlApp method, with any body, and a specified content type
+func NewUpdateSamlAppRequestWithBody(server string, id ResourceID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/saml-apps/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewPreviewSamlAssertionRequest calls the generic PreviewSamlAssertion builder with application/json body
+func NewPreviewSamlAssertionRequest(server string, id ResourceID, body PreviewSamlAssertionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPreviewSamlAssertionRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewPreviewSamlAssertionRequestWithBody constructs an http.Request for the PreviewSamlAssertion method, with any body, and a specified content type
+func NewPreviewSamlAssertionRequestWithBody(server string, id ResourceID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/saml-apps/" + pathParam0 + "/preview-assertion"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
 // NewListScimGroupsRequest constructs an http.Request for the ListScimGroups method
 func NewListScimGroupsRequest(server string) (*http.Request, error) {
 	var err error
@@ -5087,6 +7620,304 @@ func NewUpdateScimGroupMappingRequestWithBody(server string, id ResourceID, cont
 	}
 
 	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewListOutboundScimTargetsRequest constructs an http.Request for the ListOutboundScimTargets method
+func NewListOutboundScimTargetsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/scim/outbound"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewCreateOutboundScimTargetRequest calls the generic CreateOutboundScimTarget builder with application/json body
+func NewCreateOutboundScimTargetRequest(server string, body CreateOutboundScimTargetJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateOutboundScimTargetRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateOutboundScimTargetRequestWithBody constructs an http.Request for the CreateOutboundScimTarget method, with any body, and a specified content type
+func NewCreateOutboundScimTargetRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/scim/outbound"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewDeleteOutboundScimTargetRequest constructs an http.Request for the DeleteOutboundScimTarget method
+func NewDeleteOutboundScimTargetRequest(server string, id ResourceID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/scim/outbound/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewGetOutboundScimTargetRequest constructs an http.Request for the GetOutboundScimTarget method
+func NewGetOutboundScimTargetRequest(server string, id ResourceID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/scim/outbound/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewUpdateOutboundScimTargetRequest calls the generic UpdateOutboundScimTarget builder with application/json body
+func NewUpdateOutboundScimTargetRequest(server string, id ResourceID, body UpdateOutboundScimTargetJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateOutboundScimTargetRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewUpdateOutboundScimTargetRequestWithBody constructs an http.Request for the UpdateOutboundScimTarget method, with any body, and a specified content type
+func NewUpdateOutboundScimTargetRequestWithBody(server string, id ResourceID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/scim/outbound/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewListOutboundScimJobsRequest constructs an http.Request for the ListOutboundScimJobs method
+func NewListOutboundScimJobsRequest(server string, id ResourceID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/scim/outbound/" + pathParam0 + "/jobs"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewSyncOutboundScimTargetRequest constructs an http.Request for the SyncOutboundScimTarget method
+func NewSyncOutboundScimTargetRequest(server string, id ResourceID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/scim/outbound/" + pathParam0 + "/sync"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewTestOutboundScimTargetRequest constructs an http.Request for the TestOutboundScimTarget method
+func NewTestOutboundScimTargetRequest(server string, id ResourceID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/scim/outbound/" + pathParam0 + "/test"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
 	sdk.SetHeader(req)
 
 	return req, nil
@@ -5634,6 +8465,47 @@ func NewRevokeSessionRequest(server string, id ResourceID) (*http.Request, error
 	return req, nil
 }
 
+// NewTestSsoRoutingRequest calls the generic TestSsoRouting builder with application/json body
+func NewTestSsoRoutingRequest(server string, body TestSsoRoutingJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewTestSsoRoutingRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewTestSsoRoutingRequestWithBody constructs an http.Request for the TestSsoRouting method, with any body, and a specified content type
+func NewTestSsoRoutingRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/sso/test-routing"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
 // NewAdminTenantsRequest constructs an http.Request for the AdminTenants method
 func NewAdminTenantsRequest(server string) (*http.Request, error) {
 	var err error
@@ -6029,6 +8901,42 @@ func NewListSessionsRequest(server string, id ResourceID) (*http.Request, error)
 	return req, nil
 }
 
+// NewUnlockUserRequest constructs an http.Request for the UnlockUser method
+func NewUnlockUserRequest(server string, id ResourceID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/users/" + pathParam0 + "/unlock"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
 // NewListWebhooksRequest constructs an http.Request for the ListWebhooks method
 func NewListWebhooksRequest(server string) (*http.Request, error) {
 	var err error
@@ -6397,6 +9305,664 @@ func NewTestWebhookRequest(server string, id ResourceID) (*http.Request, error) 
 	return req, nil
 }
 
+// NewVerifyOrgSetupDomainRequest calls the generic VerifyOrgSetupDomain builder with application/json body
+func NewVerifyOrgSetupDomainRequest(server string, body VerifyOrgSetupDomainJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewVerifyOrgSetupDomainRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewVerifyOrgSetupDomainRequestWithBody constructs an http.Request for the VerifyOrgSetupDomain method, with any body, and a specified content type
+func NewVerifyOrgSetupDomainRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/org-setup/domains"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewCreateOrgSetupScimTokenRequest calls the generic CreateOrgSetupScimToken builder with application/json body
+func NewCreateOrgSetupScimTokenRequest(server string, body CreateOrgSetupScimTokenJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateOrgSetupScimTokenRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateOrgSetupScimTokenRequestWithBody constructs an http.Request for the CreateOrgSetupScimToken method, with any body, and a specified content type
+func NewCreateOrgSetupScimTokenRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/org-setup/scim/tokens"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewRevokeOrgSetupScimTokenRequest constructs an http.Request for the RevokeOrgSetupScimToken method
+func NewRevokeOrgSetupScimTokenRequest(server string, tokenId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "tokenId", tokenId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/org-setup/scim/tokens/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewGetOrgSetupSessionRequest constructs an http.Request for the GetOrgSetupSession method
+func NewGetOrgSetupSessionRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/org-setup/session"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewUpsertOrgSetupSsoRequest calls the generic UpsertOrgSetupSso builder with application/json body
+func NewUpsertOrgSetupSsoRequest(server string, brokerSlug string, body UpsertOrgSetupSsoJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpsertOrgSetupSsoRequestWithBody(server, brokerSlug, "application/json", bodyReader)
+}
+
+// NewUpsertOrgSetupSsoRequestWithBody constructs an http.Request for the UpsertOrgSetupSso method, with any body, and a specified content type
+func NewUpsertOrgSetupSsoRequestWithBody(server string, brokerSlug string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "brokerSlug", brokerSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/org-setup/sso/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewGetDelegatedOrgRequest constructs an http.Request for the GetDelegatedOrg method
+func NewGetDelegatedOrgRequest(server string, orgId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgId", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/orgs/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewListDelegatedOrgAuditLogsRequest constructs an http.Request for the ListDelegatedOrgAuditLogs method
+func NewListDelegatedOrgAuditLogsRequest(server string, orgId openapi_types.UUID, params *ListDelegatedOrgAuditLogsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgId", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/orgs/" + pathParam0 + "/audit-logs"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewCreateDelegatedOrgInviteRequest calls the generic CreateDelegatedOrgInvite builder with application/json body
+func NewCreateDelegatedOrgInviteRequest(server string, orgId openapi_types.UUID, body CreateDelegatedOrgInviteJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateDelegatedOrgInviteRequestWithBody(server, orgId, "application/json", bodyReader)
+}
+
+// NewCreateDelegatedOrgInviteRequestWithBody constructs an http.Request for the CreateDelegatedOrgInvite method, with any body, and a specified content type
+func NewCreateDelegatedOrgInviteRequestWithBody(server string, orgId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgId", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/orgs/" + pathParam0 + "/invites"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewCancelDelegatedOrgInviteRequest constructs an http.Request for the CancelDelegatedOrgInvite method
+func NewCancelDelegatedOrgInviteRequest(server string, orgId openapi_types.UUID, inviteId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgId", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "inviteId", inviteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/orgs/" + pathParam0 + "/invites/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewSetDelegatedOrgMemberRequest calls the generic SetDelegatedOrgMember builder with application/json body
+func NewSetDelegatedOrgMemberRequest(server string, orgId openapi_types.UUID, body SetDelegatedOrgMemberJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetDelegatedOrgMemberRequestWithBody(server, orgId, "application/json", bodyReader)
+}
+
+// NewSetDelegatedOrgMemberRequestWithBody constructs an http.Request for the SetDelegatedOrgMember method, with any body, and a specified content type
+func NewSetDelegatedOrgMemberRequestWithBody(server string, orgId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgId", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/orgs/" + pathParam0 + "/members"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewRemoveDelegatedOrgMemberRequest constructs an http.Request for the RemoveDelegatedOrgMember method
+func NewRemoveDelegatedOrgMemberRequest(server string, orgId openapi_types.UUID, userId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgId", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "userId", userId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/orgs/" + pathParam0 + "/members/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewCreateDelegatedOrgScimTokenRequest calls the generic CreateDelegatedOrgScimToken builder with application/json body
+func NewCreateDelegatedOrgScimTokenRequest(server string, orgId openapi_types.UUID, body CreateDelegatedOrgScimTokenJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateDelegatedOrgScimTokenRequestWithBody(server, orgId, "application/json", bodyReader)
+}
+
+// NewCreateDelegatedOrgScimTokenRequestWithBody constructs an http.Request for the CreateDelegatedOrgScimToken method, with any body, and a specified content type
+func NewCreateDelegatedOrgScimTokenRequestWithBody(server string, orgId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgId", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/orgs/" + pathParam0 + "/scim/tokens"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewRevokeDelegatedOrgScimTokenRequest constructs an http.Request for the RevokeDelegatedOrgScimToken method
+func NewRevokeDelegatedOrgScimTokenRequest(server string, orgId openapi_types.UUID, tokenId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgId", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "tokenId", tokenId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/orgs/" + pathParam0 + "/scim/tokens/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewCreateOrgSetupLinkRequest calls the generic CreateOrgSetupLink builder with application/json body
+func NewCreateOrgSetupLinkRequest(server string, orgId openapi_types.UUID, body CreateOrgSetupLinkJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateOrgSetupLinkRequestWithBody(server, orgId, "application/json", bodyReader)
+}
+
+// NewCreateOrgSetupLinkRequestWithBody constructs an http.Request for the CreateOrgSetupLink method, with any body, and a specified content type
+func NewCreateOrgSetupLinkRequestWithBody(server string, orgId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgId", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/orgs/" + pathParam0 + "/setup-links"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
+// NewRevokeOrgSetupLinkRequest constructs an http.Request for the RevokeOrgSetupLink method
+func NewRevokeOrgSetupLinkRequest(server string, orgId openapi_types.UUID, linkId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgId", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "linkId", linkId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/orgs/" + pathParam0 + "/setup-links/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
 // NewListTenantsRequest constructs an http.Request for the ListTenants method
 func NewListTenantsRequest(server string) (*http.Request, error) {
 	var err error
@@ -6710,6 +10276,36 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/v1/admin/brokers/{brokerSlug}/test (the `TestBroker` operationId).
 	TestBrokerWithResponse(ctx context.Context, brokerSlug string, reqEditors ...RequestEditorFn) (*TestBrokerResponse, error)
 
+	// ListClientScopesWithResponse performs a GET /api/v1/admin/client-scopes (the `ListClientScopes` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListClientScopesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListClientScopesResponse, error)
+
+	// CreateClientScopeWithBodyWithResponse performs a POST /api/v1/admin/client-scopes (the `CreateClientScope` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	CreateClientScopeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateClientScopeResponse, error)
+
+	// CreateClientScopeWithResponse performs a POST /api/v1/admin/client-scopes (the `CreateClientScope` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	CreateClientScopeWithResponse(ctx context.Context, body CreateClientScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateClientScopeResponse, error)
+
+	// DeleteClientScopeWithResponse performs a DELETE /api/v1/admin/client-scopes/{id} (the `DeleteClientScope` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	DeleteClientScopeWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*DeleteClientScopeResponse, error)
+
+	// UpdateClientScopeWithBodyWithResponse performs a PUT /api/v1/admin/client-scopes/{id} (the `UpdateClientScope` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UpdateClientScopeWithBodyWithResponse(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateClientScopeResponse, error)
+
+	// UpdateClientScopeWithResponse performs a PUT /api/v1/admin/client-scopes/{id} (the `UpdateClientScope` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	UpdateClientScopeWithResponse(ctx context.Context, id ResourceID, body UpdateClientScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateClientScopeResponse, error)
+
 	// ListClientsWithResponse performs a GET /api/v1/admin/clients (the `ListClients` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -6750,10 +10346,39 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	UpdateClientAppWithResponse(ctx context.Context, id ResourceID, body UpdateClientAppJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateClientAppResponse, error)
 
+	// PreviewClientTokenWithBodyWithResponse Simulate decoded ID token, access token, and UserInfo claims for a user without minting live tokens
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/clients/{id}/preview-token (the `PreviewClientToken` operationId).
+	PreviewClientTokenWithBodyWithResponse(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewClientTokenResponse, error)
+
+	// PreviewClientTokenWithResponse Simulate decoded ID token, access token, and UserInfo claims for a user without minting live tokens
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/clients/{id}/preview-token (the `PreviewClientToken` operationId).
+	PreviewClientTokenWithResponse(ctx context.Context, id ResourceID, body PreviewClientTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewClientTokenResponse, error)
+
 	// RotateClientSecretWithResponse performs a POST /api/v1/admin/clients/{id}/rotate (the `RotateClientSecret` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	RotateClientSecretWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*RotateClientSecretResponse, error)
+
+	// RevokeClientSessionsWithResponse performs a DELETE /api/v1/admin/clients/{id}/sessions (the `RevokeClientSessions` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	RevokeClientSessionsWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*RevokeClientSessionsResponse, error)
+
+	// ListClientSessionsWithResponse performs a GET /api/v1/admin/clients/{id}/sessions (the `ListClientSessions` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListClientSessionsWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*ListClientSessionsResponse, error)
+
+	// RevokeClientSessionWithResponse performs a DELETE /api/v1/admin/clients/{id}/sessions/{grantId} (the `RevokeClientSession` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	RevokeClientSessionWithResponse(ctx context.Context, id ResourceID, grantId string, reqEditors ...RequestEditorFn) (*RevokeClientSessionResponse, error)
 
 	// ListDirectoryWithResponse Search and filter tenant users with server-side pagination
 	//
@@ -6927,6 +10552,50 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	UpdateRoleWithResponse(ctx context.Context, id ResourceID, body UpdateRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateRoleResponse, error)
 
+	// ListSamlAppsWithResponse performs a GET /api/v1/admin/saml-apps (the `ListSamlApps` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListSamlAppsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListSamlAppsResponse, error)
+
+	// CreateSamlAppWithBodyWithResponse performs a POST /api/v1/admin/saml-apps (the `CreateSamlApp` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	CreateSamlAppWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSamlAppResponse, error)
+
+	// CreateSamlAppWithResponse performs a POST /api/v1/admin/saml-apps (the `CreateSamlApp` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	CreateSamlAppWithResponse(ctx context.Context, body CreateSamlAppJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSamlAppResponse, error)
+
+	// DeleteSamlAppWithResponse performs a DELETE /api/v1/admin/saml-apps/{id} (the `DeleteSamlApp` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	DeleteSamlAppWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*DeleteSamlAppResponse, error)
+
+	// UpdateSamlAppWithBodyWithResponse performs a PUT /api/v1/admin/saml-apps/{id} (the `UpdateSamlApp` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UpdateSamlAppWithBodyWithResponse(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateSamlAppResponse, error)
+
+	// UpdateSamlAppWithResponse performs a PUT /api/v1/admin/saml-apps/{id} (the `UpdateSamlApp` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	UpdateSamlAppWithResponse(ctx context.Context, id ResourceID, body UpdateSamlAppJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateSamlAppResponse, error)
+
+	// PreviewSamlAssertionWithBodyWithResponse Simulate SAML 2.0 access policy, NameID, attribute statements, and unsigned assertion XML for a user
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/saml-apps/{id}/preview-assertion (the `PreviewSamlAssertion` operationId).
+	PreviewSamlAssertionWithBodyWithResponse(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewSamlAssertionResponse, error)
+
+	// PreviewSamlAssertionWithResponse Simulate SAML 2.0 access policy, NameID, attribute statements, and unsigned assertion XML for a user
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/saml-apps/{id}/preview-assertion (the `PreviewSamlAssertion` operationId).
+	PreviewSamlAssertionWithResponse(ctx context.Context, id ResourceID, body PreviewSamlAssertionJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewSamlAssertionResponse, error)
+
 	// ListScimGroupsWithResponse performs a GET /api/v1/admin/scim/groups (the `ListScimGroups` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -6941,6 +10610,56 @@ type ClientWithResponsesInterface interface {
 	// UpdateScimGroupMappingWithResponse performs a PUT /api/v1/admin/scim/groups/{id} (the `UpdateScimGroupMapping` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	UpdateScimGroupMappingWithResponse(ctx context.Context, id ResourceID, body UpdateScimGroupMappingJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateScimGroupMappingResponse, error)
+
+	// ListOutboundScimTargetsWithResponse performs a GET /api/v1/admin/scim/outbound (the `ListOutboundScimTargets` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListOutboundScimTargetsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListOutboundScimTargetsResponse, error)
+
+	// CreateOutboundScimTargetWithBodyWithResponse performs a POST /api/v1/admin/scim/outbound (the `CreateOutboundScimTarget` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	CreateOutboundScimTargetWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOutboundScimTargetResponse, error)
+
+	// CreateOutboundScimTargetWithResponse performs a POST /api/v1/admin/scim/outbound (the `CreateOutboundScimTarget` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	CreateOutboundScimTargetWithResponse(ctx context.Context, body CreateOutboundScimTargetJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOutboundScimTargetResponse, error)
+
+	// DeleteOutboundScimTargetWithResponse performs a DELETE /api/v1/admin/scim/outbound/{id} (the `DeleteOutboundScimTarget` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	DeleteOutboundScimTargetWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*DeleteOutboundScimTargetResponse, error)
+
+	// GetOutboundScimTargetWithResponse performs a GET /api/v1/admin/scim/outbound/{id} (the `GetOutboundScimTarget` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetOutboundScimTargetWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*GetOutboundScimTargetResponse, error)
+
+	// UpdateOutboundScimTargetWithBodyWithResponse performs a PUT /api/v1/admin/scim/outbound/{id} (the `UpdateOutboundScimTarget` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UpdateOutboundScimTargetWithBodyWithResponse(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateOutboundScimTargetResponse, error)
+
+	// UpdateOutboundScimTargetWithResponse performs a PUT /api/v1/admin/scim/outbound/{id} (the `UpdateOutboundScimTarget` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	UpdateOutboundScimTargetWithResponse(ctx context.Context, id ResourceID, body UpdateOutboundScimTargetJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateOutboundScimTargetResponse, error)
+
+	// ListOutboundScimJobsWithResponse performs a GET /api/v1/admin/scim/outbound/{id}/jobs (the `ListOutboundScimJobs` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListOutboundScimJobsWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*ListOutboundScimJobsResponse, error)
+
+	// SyncOutboundScimTargetWithResponse performs a POST /api/v1/admin/scim/outbound/{id}/sync (the `SyncOutboundScimTarget` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	SyncOutboundScimTargetWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*SyncOutboundScimTargetResponse, error)
+
+	// TestOutboundScimTargetWithResponse performs a POST /api/v1/admin/scim/outbound/{id}/test (the `TestOutboundScimTarget` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	TestOutboundScimTargetWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*TestOutboundScimTargetResponse, error)
 
 	// GetScimStatsWithResponse performs a GET /api/v1/admin/scim/stats (the `GetScimStats` operationId) request.
 	//
@@ -7027,6 +10746,20 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	RevokeSessionWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*RevokeSessionResponse, error)
 
+	// TestSsoRoutingWithBodyWithResponse Trace how an email address resolves across domain verification, organizations, identity providers, and MFA policy
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/sso/test-routing (the `TestSsoRouting` operationId).
+	TestSsoRoutingWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TestSsoRoutingResponse, error)
+
+	// TestSsoRoutingWithResponse Trace how an email address resolves across domain verification, organizations, identity providers, and MFA policy
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/sso/test-routing (the `TestSsoRouting` operationId).
+	TestSsoRoutingWithResponse(ctx context.Context, body TestSsoRoutingJSONRequestBody, reqEditors ...RequestEditorFn) (*TestSsoRoutingResponse, error)
+
 	// AdminTenantsWithResponse performs a GET /api/v1/admin/tenants (the `AdminTenants` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -7100,6 +10833,11 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	ListSessionsWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*ListSessionsResponse, error)
 
+	// UnlockUserWithResponse performs a POST /api/v1/admin/users/{id}/unlock (the `UnlockUser` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UnlockUserWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*UnlockUserResponse, error)
+
 	// ListWebhooksWithResponse performs a GET /api/v1/admin/webhooks (the `ListWebhooks` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -7149,6 +10887,136 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	TestWebhookWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*TestWebhookResponse, error)
+
+	// VerifyOrgSetupDomainWithBodyWithResponse Start or verify DNS TXT ownership for an organization email domain
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/org-setup/domains (the `VerifyOrgSetupDomain` operationId).
+	VerifyOrgSetupDomainWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*VerifyOrgSetupDomainResponse, error)
+
+	// VerifyOrgSetupDomainWithResponse Start or verify DNS TXT ownership for an organization email domain
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/org-setup/domains (the `VerifyOrgSetupDomain` operationId).
+	VerifyOrgSetupDomainWithResponse(ctx context.Context, body VerifyOrgSetupDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*VerifyOrgSetupDomainResponse, error)
+
+	// CreateOrgSetupScimTokenWithBodyWithResponse Issue an org-scoped SCIM 2.0 bearer token for the setup link organization
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/org-setup/scim/tokens (the `CreateOrgSetupScimToken` operationId).
+	CreateOrgSetupScimTokenWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOrgSetupScimTokenResponse, error)
+
+	// CreateOrgSetupScimTokenWithResponse Issue an org-scoped SCIM 2.0 bearer token for the setup link organization
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/org-setup/scim/tokens (the `CreateOrgSetupScimToken` operationId).
+	CreateOrgSetupScimTokenWithResponse(ctx context.Context, body CreateOrgSetupScimTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOrgSetupScimTokenResponse, error)
+
+	// RevokeOrgSetupScimTokenWithResponse performs a DELETE /api/v1/org-setup/scim/tokens/{tokenId} (the `RevokeOrgSetupScimToken` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	RevokeOrgSetupScimTokenWithResponse(ctx context.Context, tokenId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RevokeOrgSetupScimTokenResponse, error)
+
+	// GetOrgSetupSessionWithResponse Inspect scoped organization SSO/SCIM setup state authenticated by X-Klock-Setup-Token
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/org-setup/session (the `GetOrgSetupSession` operationId).
+	GetOrgSetupSessionWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetOrgSetupSessionResponse, error)
+
+	// UpsertOrgSetupSsoWithBodyWithResponse Configure an enterprise SAML or OIDC provider bound strictly to the setup link organization
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/org-setup/sso/{brokerSlug} (the `UpsertOrgSetupSso` operationId).
+	UpsertOrgSetupSsoWithBodyWithResponse(ctx context.Context, brokerSlug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpsertOrgSetupSsoResponse, error)
+
+	// UpsertOrgSetupSsoWithResponse Configure an enterprise SAML or OIDC provider bound strictly to the setup link organization
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/org-setup/sso/{brokerSlug} (the `UpsertOrgSetupSso` operationId).
+	UpsertOrgSetupSsoWithResponse(ctx context.Context, brokerSlug string, body UpsertOrgSetupSsoJSONRequestBody, reqEditors ...RequestEditorFn) (*UpsertOrgSetupSsoResponse, error)
+
+	// GetDelegatedOrgWithResponse Delegated organization console overview (authorized for klock.admin or org.admin of orgId)
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/orgs/{orgId} (the `GetDelegatedOrg` operationId).
+	GetDelegatedOrgWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDelegatedOrgResponse, error)
+
+	// ListDelegatedOrgAuditLogsWithResponse performs a GET /api/v1/orgs/{orgId}/audit-logs (the `ListDelegatedOrgAuditLogs` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListDelegatedOrgAuditLogsWithResponse(ctx context.Context, orgId openapi_types.UUID, params *ListDelegatedOrgAuditLogsParams, reqEditors ...RequestEditorFn) (*ListDelegatedOrgAuditLogsResponse, error)
+
+	// CreateDelegatedOrgInviteWithBodyWithResponse performs a POST /api/v1/orgs/{orgId}/invites (the `CreateDelegatedOrgInvite` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	CreateDelegatedOrgInviteWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDelegatedOrgInviteResponse, error)
+
+	// CreateDelegatedOrgInviteWithResponse performs a POST /api/v1/orgs/{orgId}/invites (the `CreateDelegatedOrgInvite` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	CreateDelegatedOrgInviteWithResponse(ctx context.Context, orgId openapi_types.UUID, body CreateDelegatedOrgInviteJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDelegatedOrgInviteResponse, error)
+
+	// CancelDelegatedOrgInviteWithResponse performs a DELETE /api/v1/orgs/{orgId}/invites/{inviteId} (the `CancelDelegatedOrgInvite` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	CancelDelegatedOrgInviteWithResponse(ctx context.Context, orgId openapi_types.UUID, inviteId openapi_types.UUID, reqEditors ...RequestEditorFn) (*CancelDelegatedOrgInviteResponse, error)
+
+	// SetDelegatedOrgMemberWithBodyWithResponse performs a POST /api/v1/orgs/{orgId}/members (the `SetDelegatedOrgMember` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	SetDelegatedOrgMemberWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetDelegatedOrgMemberResponse, error)
+
+	// SetDelegatedOrgMemberWithResponse performs a POST /api/v1/orgs/{orgId}/members (the `SetDelegatedOrgMember` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	SetDelegatedOrgMemberWithResponse(ctx context.Context, orgId openapi_types.UUID, body SetDelegatedOrgMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*SetDelegatedOrgMemberResponse, error)
+
+	// RemoveDelegatedOrgMemberWithResponse performs a DELETE /api/v1/orgs/{orgId}/members/{userId} (the `RemoveDelegatedOrgMember` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	RemoveDelegatedOrgMemberWithResponse(ctx context.Context, orgId openapi_types.UUID, userId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RemoveDelegatedOrgMemberResponse, error)
+
+	// CreateDelegatedOrgScimTokenWithBodyWithResponse performs a POST /api/v1/orgs/{orgId}/scim/tokens (the `CreateDelegatedOrgScimToken` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	CreateDelegatedOrgScimTokenWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDelegatedOrgScimTokenResponse, error)
+
+	// CreateDelegatedOrgScimTokenWithResponse performs a POST /api/v1/orgs/{orgId}/scim/tokens (the `CreateDelegatedOrgScimToken` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	CreateDelegatedOrgScimTokenWithResponse(ctx context.Context, orgId openapi_types.UUID, body CreateDelegatedOrgScimTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDelegatedOrgScimTokenResponse, error)
+
+	// RevokeDelegatedOrgScimTokenWithResponse performs a DELETE /api/v1/orgs/{orgId}/scim/tokens/{tokenId} (the `RevokeDelegatedOrgScimToken` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	RevokeDelegatedOrgScimTokenWithResponse(ctx context.Context, orgId openapi_types.UUID, tokenId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RevokeDelegatedOrgScimTokenResponse, error)
+
+	// CreateOrgSetupLinkWithBodyWithResponse Generate a time-limited self-service IT admin setup link for this organization
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/orgs/{orgId}/setup-links (the `CreateOrgSetupLink` operationId).
+	CreateOrgSetupLinkWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOrgSetupLinkResponse, error)
+
+	// CreateOrgSetupLinkWithResponse Generate a time-limited self-service IT admin setup link for this organization
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/orgs/{orgId}/setup-links (the `CreateOrgSetupLink` operationId).
+	CreateOrgSetupLinkWithResponse(ctx context.Context, orgId openapi_types.UUID, body CreateOrgSetupLinkJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOrgSetupLinkResponse, error)
+
+	// RevokeOrgSetupLinkWithResponse performs a DELETE /api/v1/orgs/{orgId}/setup-links/{linkId} (the `RevokeOrgSetupLink` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	RevokeOrgSetupLinkWithResponse(ctx context.Context, orgId openapi_types.UUID, linkId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RevokeOrgSetupLinkResponse, error)
 
 	// ListTenantsWithResponse performs a GET /internal/v1/tenants (the `ListTenants` operationId) request.
 	//
@@ -7650,6 +11518,191 @@ func (r TestBrokerResponse) ContentType() string {
 	return ""
 }
 
+type ListClientScopesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]AdminClientScope
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListClientScopesResponse) GetJSON200() *[]AdminClientScope {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r ListClientScopesResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListClientScopesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListClientScopesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListClientScopesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListClientScopesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateClientScopeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *AdminClientScope
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateClientScopeResponse) GetJSON201() *AdminClientScope {
+	return r.JSON201
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r CreateClientScopeResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateClientScopeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateClientScopeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateClientScopeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateClientScopeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteClientScopeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r DeleteClientScopeResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteClientScopeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteClientScopeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteClientScopeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteClientScopeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateClientScopeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AdminClientScope
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateClientScopeResponse) GetJSON200() *AdminClientScope {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r UpdateClientScopeResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateClientScopeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateClientScopeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateClientScopeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateClientScopeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListClientsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -7876,6 +11929,54 @@ func (r UpdateClientAppResponse) ContentType() string {
 	return ""
 }
 
+type PreviewClientTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TokenPreviewResponse
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PreviewClientTokenResponse) GetJSON200() *TokenPreviewResponse {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PreviewClientTokenResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PreviewClientTokenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PreviewClientTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PreviewClientTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PreviewClientTokenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type RotateClientSecretResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -7918,6 +12019,136 @@ func (r RotateClientSecretResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r RotateClientSecretResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevokeClientSessionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r RevokeClientSessionsResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r RevokeClientSessionsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeClientSessionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeClientSessionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevokeClientSessionsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListClientSessionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]AdminClientSession
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListClientSessionsResponse) GetJSON200() *[]AdminClientSession {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r ListClientSessionsResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListClientSessionsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListClientSessionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListClientSessionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListClientSessionsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevokeClientSessionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r RevokeClientSessionResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r RevokeClientSessionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeClientSessionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeClientSessionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevokeClientSessionResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -8855,6 +13086,239 @@ func (r UpdateRoleResponse) ContentType() string {
 	return ""
 }
 
+type ListSamlAppsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AdminSAMLAppsResponse
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListSamlAppsResponse) GetJSON200() *AdminSAMLAppsResponse {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r ListSamlAppsResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListSamlAppsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListSamlAppsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListSamlAppsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListSamlAppsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateSamlAppResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *AdminSAMLApp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateSamlAppResponse) GetJSON201() *AdminSAMLApp {
+	return r.JSON201
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r CreateSamlAppResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateSamlAppResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateSamlAppResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateSamlAppResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateSamlAppResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteSamlAppResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r DeleteSamlAppResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteSamlAppResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteSamlAppResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteSamlAppResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteSamlAppResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateSamlAppResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AdminSAMLApp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateSamlAppResponse) GetJSON200() *AdminSAMLApp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r UpdateSamlAppResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateSamlAppResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateSamlAppResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateSamlAppResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateSamlAppResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PreviewSamlAssertionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SamlAssertionPreviewResponse
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PreviewSamlAssertionResponse) GetJSON200() *SamlAssertionPreviewResponse {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PreviewSamlAssertionResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PreviewSamlAssertionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PreviewSamlAssertionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PreviewSamlAssertionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PreviewSamlAssertionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListScimGroupsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -8938,6 +13402,383 @@ func (r UpdateScimGroupMappingResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateScimGroupMappingResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListOutboundScimTargetsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]OutboundScimTarget
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListOutboundScimTargetsResponse) GetJSON200() *[]OutboundScimTarget {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r ListOutboundScimTargetsResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListOutboundScimTargetsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListOutboundScimTargetsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListOutboundScimTargetsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListOutboundScimTargetsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateOutboundScimTargetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *OutboundScimTarget
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateOutboundScimTargetResponse) GetJSON201() *OutboundScimTarget {
+	return r.JSON201
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r CreateOutboundScimTargetResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateOutboundScimTargetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateOutboundScimTargetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateOutboundScimTargetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateOutboundScimTargetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteOutboundScimTargetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r DeleteOutboundScimTargetResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteOutboundScimTargetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteOutboundScimTargetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteOutboundScimTargetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteOutboundScimTargetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetOutboundScimTargetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OutboundScimTarget
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetOutboundScimTargetResponse) GetJSON200() *OutboundScimTarget {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetOutboundScimTargetResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetOutboundScimTargetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetOutboundScimTargetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetOutboundScimTargetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetOutboundScimTargetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateOutboundScimTargetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OutboundScimTarget
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateOutboundScimTargetResponse) GetJSON200() *OutboundScimTarget {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r UpdateOutboundScimTargetResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateOutboundScimTargetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateOutboundScimTargetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateOutboundScimTargetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateOutboundScimTargetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListOutboundScimJobsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]OutboundScimJob
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListOutboundScimJobsResponse) GetJSON200() *[]OutboundScimJob {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r ListOutboundScimJobsResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListOutboundScimJobsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListOutboundScimJobsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListOutboundScimJobsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListOutboundScimJobsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SyncOutboundScimTargetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *OutboundScimJob
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r SyncOutboundScimTargetResponse) GetJSON202() *OutboundScimJob {
+	return r.JSON202
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r SyncOutboundScimTargetResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r SyncOutboundScimTargetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SyncOutboundScimTargetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SyncOutboundScimTargetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SyncOutboundScimTargetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TestOutboundScimTargetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OutboundScimTestResult
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TestOutboundScimTargetResponse) GetJSON200() *OutboundScimTestResult {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r TestOutboundScimTargetResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r TestOutboundScimTargetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TestOutboundScimTargetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TestOutboundScimTargetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TestOutboundScimTargetResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -9540,6 +14381,54 @@ func (r RevokeSessionResponse) ContentType() string {
 	return ""
 }
 
+type TestSsoRoutingResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SsoRoutingTestResponse
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TestSsoRoutingResponse) GetJSON200() *SsoRoutingTestResponse {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r TestSsoRoutingResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r TestSsoRoutingResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TestSsoRoutingResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TestSsoRoutingResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TestSsoRoutingResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type AdminTenantsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -9999,6 +14888,47 @@ func (r ListSessionsResponse) ContentType() string {
 	return ""
 }
 
+type UnlockUserResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r UnlockUserResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UnlockUserResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UnlockUserResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UnlockUserResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UnlockUserResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListWebhooksResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -10363,6 +15293,677 @@ func (r TestWebhookResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r TestWebhookResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type VerifyOrgSetupDomainResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DomainVerification
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r VerifyOrgSetupDomainResponse) GetJSON200() *DomainVerification {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r VerifyOrgSetupDomainResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r VerifyOrgSetupDomainResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r VerifyOrgSetupDomainResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r VerifyOrgSetupDomainResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r VerifyOrgSetupDomainResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateOrgSetupScimTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ScimTokenSecret
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateOrgSetupScimTokenResponse) GetJSON201() *ScimTokenSecret {
+	return r.JSON201
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r CreateOrgSetupScimTokenResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateOrgSetupScimTokenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateOrgSetupScimTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateOrgSetupScimTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateOrgSetupScimTokenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevokeOrgSetupScimTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r RevokeOrgSetupScimTokenResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r RevokeOrgSetupScimTokenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeOrgSetupScimTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeOrgSetupScimTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevokeOrgSetupScimTokenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetOrgSetupSessionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OrgSetupSession
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetOrgSetupSessionResponse) GetJSON200() *OrgSetupSession {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetOrgSetupSessionResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetOrgSetupSessionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetOrgSetupSessionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetOrgSetupSessionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetOrgSetupSessionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpsertOrgSetupSsoResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r UpsertOrgSetupSsoResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UpsertOrgSetupSsoResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpsertOrgSetupSsoResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpsertOrgSetupSsoResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpsertOrgSetupSsoResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDelegatedOrgResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DelegatedOrgConsole
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetDelegatedOrgResponse) GetJSON200() *DelegatedOrgConsole {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetDelegatedOrgResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDelegatedOrgResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDelegatedOrgResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDelegatedOrgResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDelegatedOrgResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListDelegatedOrgAuditLogsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AuditPage
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListDelegatedOrgAuditLogsResponse) GetJSON200() *AuditPage {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r ListDelegatedOrgAuditLogsResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListDelegatedOrgAuditLogsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDelegatedOrgAuditLogsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDelegatedOrgAuditLogsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDelegatedOrgAuditLogsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateDelegatedOrgInviteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Secret
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateDelegatedOrgInviteResponse) GetJSON201() *Secret {
+	return r.JSON201
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r CreateDelegatedOrgInviteResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateDelegatedOrgInviteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateDelegatedOrgInviteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateDelegatedOrgInviteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateDelegatedOrgInviteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CancelDelegatedOrgInviteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r CancelDelegatedOrgInviteResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r CancelDelegatedOrgInviteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CancelDelegatedOrgInviteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CancelDelegatedOrgInviteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CancelDelegatedOrgInviteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SetDelegatedOrgMemberResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r SetDelegatedOrgMemberResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r SetDelegatedOrgMemberResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetDelegatedOrgMemberResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetDelegatedOrgMemberResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetDelegatedOrgMemberResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RemoveDelegatedOrgMemberResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r RemoveDelegatedOrgMemberResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r RemoveDelegatedOrgMemberResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RemoveDelegatedOrgMemberResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RemoveDelegatedOrgMemberResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RemoveDelegatedOrgMemberResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateDelegatedOrgScimTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ScimTokenSecret
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateDelegatedOrgScimTokenResponse) GetJSON201() *ScimTokenSecret {
+	return r.JSON201
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r CreateDelegatedOrgScimTokenResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateDelegatedOrgScimTokenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateDelegatedOrgScimTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateDelegatedOrgScimTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateDelegatedOrgScimTokenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevokeDelegatedOrgScimTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r RevokeDelegatedOrgScimTokenResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r RevokeDelegatedOrgScimTokenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeDelegatedOrgScimTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeDelegatedOrgScimTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevokeDelegatedOrgScimTokenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateOrgSetupLinkResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *OrgSetupLinkCreated
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateOrgSetupLinkResponse) GetJSON201() *OrgSetupLinkCreated {
+	return r.JSON201
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r CreateOrgSetupLinkResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateOrgSetupLinkResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateOrgSetupLinkResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateOrgSetupLinkResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateOrgSetupLinkResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevokeOrgSetupLinkResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r RevokeOrgSetupLinkResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r RevokeOrgSetupLinkResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeOrgSetupLinkResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeOrgSetupLinkResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevokeOrgSetupLinkResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -10740,6 +16341,72 @@ func (c *ClientWithResponses) TestBrokerWithResponse(ctx context.Context, broker
 	return ParseTestBrokerResponse(rsp)
 }
 
+// ListClientScopesWithResponse performs a GET /api/v1/admin/client-scopes (the `ListClientScopes` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListClientScopesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListClientScopesResponse, error) {
+	rsp, err := c.ListClientScopes(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListClientScopesResponse(rsp)
+}
+
+// CreateClientScopeWithBodyWithResponse performs a POST /api/v1/admin/client-scopes (the `CreateClientScope` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) CreateClientScopeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateClientScopeResponse, error) {
+	rsp, err := c.CreateClientScopeWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateClientScopeResponse(rsp)
+}
+
+// CreateClientScopeWithResponse performs a POST /api/v1/admin/client-scopes (the `CreateClientScope` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) CreateClientScopeWithResponse(ctx context.Context, body CreateClientScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateClientScopeResponse, error) {
+	rsp, err := c.CreateClientScope(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateClientScopeResponse(rsp)
+}
+
+// DeleteClientScopeWithResponse performs a DELETE /api/v1/admin/client-scopes/{id} (the `DeleteClientScope` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) DeleteClientScopeWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*DeleteClientScopeResponse, error) {
+	rsp, err := c.DeleteClientScope(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteClientScopeResponse(rsp)
+}
+
+// UpdateClientScopeWithBodyWithResponse performs a PUT /api/v1/admin/client-scopes/{id} (the `UpdateClientScope` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UpdateClientScopeWithBodyWithResponse(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateClientScopeResponse, error) {
+	rsp, err := c.UpdateClientScopeWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateClientScopeResponse(rsp)
+}
+
+// UpdateClientScopeWithResponse performs a PUT /api/v1/admin/client-scopes/{id} (the `UpdateClientScope` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UpdateClientScopeWithResponse(ctx context.Context, id ResourceID, body UpdateClientScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateClientScopeResponse, error) {
+	rsp, err := c.UpdateClientScope(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateClientScopeResponse(rsp)
+}
+
 // ListClientsWithResponse performs a GET /api/v1/admin/clients (the `ListClients` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -10828,6 +16495,32 @@ func (c *ClientWithResponses) UpdateClientAppWithResponse(ctx context.Context, i
 	return ParseUpdateClientAppResponse(rsp)
 }
 
+// PreviewClientTokenWithBodyWithResponse Simulate decoded ID token, access token, and UserInfo claims for a user without minting live tokens
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/clients/{id}/preview-token (the `PreviewClientToken` operationId).
+func (c *ClientWithResponses) PreviewClientTokenWithBodyWithResponse(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewClientTokenResponse, error) {
+	rsp, err := c.PreviewClientTokenWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewClientTokenResponse(rsp)
+}
+
+// PreviewClientTokenWithResponse Simulate decoded ID token, access token, and UserInfo claims for a user without minting live tokens
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/clients/{id}/preview-token (the `PreviewClientToken` operationId).
+func (c *ClientWithResponses) PreviewClientTokenWithResponse(ctx context.Context, id ResourceID, body PreviewClientTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewClientTokenResponse, error) {
+	rsp, err := c.PreviewClientToken(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewClientTokenResponse(rsp)
+}
+
 // RotateClientSecretWithResponse performs a POST /api/v1/admin/clients/{id}/rotate (the `RotateClientSecret` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -10837,6 +16530,39 @@ func (c *ClientWithResponses) RotateClientSecretWithResponse(ctx context.Context
 		return nil, err
 	}
 	return ParseRotateClientSecretResponse(rsp)
+}
+
+// RevokeClientSessionsWithResponse performs a DELETE /api/v1/admin/clients/{id}/sessions (the `RevokeClientSessions` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) RevokeClientSessionsWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*RevokeClientSessionsResponse, error) {
+	rsp, err := c.RevokeClientSessions(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeClientSessionsResponse(rsp)
+}
+
+// ListClientSessionsWithResponse performs a GET /api/v1/admin/clients/{id}/sessions (the `ListClientSessions` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListClientSessionsWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*ListClientSessionsResponse, error) {
+	rsp, err := c.ListClientSessions(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListClientSessionsResponse(rsp)
+}
+
+// RevokeClientSessionWithResponse performs a DELETE /api/v1/admin/clients/{id}/sessions/{grantId} (the `RevokeClientSession` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) RevokeClientSessionWithResponse(ctx context.Context, id ResourceID, grantId string, reqEditors ...RequestEditorFn) (*RevokeClientSessionResponse, error) {
+	rsp, err := c.RevokeClientSession(ctx, id, grantId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeClientSessionResponse(rsp)
 }
 
 // ListDirectoryWithResponse Search and filter tenant users with server-side pagination
@@ -11203,6 +16929,98 @@ func (c *ClientWithResponses) UpdateRoleWithResponse(ctx context.Context, id Res
 	return ParseUpdateRoleResponse(rsp)
 }
 
+// ListSamlAppsWithResponse performs a GET /api/v1/admin/saml-apps (the `ListSamlApps` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListSamlAppsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListSamlAppsResponse, error) {
+	rsp, err := c.ListSamlApps(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListSamlAppsResponse(rsp)
+}
+
+// CreateSamlAppWithBodyWithResponse performs a POST /api/v1/admin/saml-apps (the `CreateSamlApp` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) CreateSamlAppWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSamlAppResponse, error) {
+	rsp, err := c.CreateSamlAppWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSamlAppResponse(rsp)
+}
+
+// CreateSamlAppWithResponse performs a POST /api/v1/admin/saml-apps (the `CreateSamlApp` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) CreateSamlAppWithResponse(ctx context.Context, body CreateSamlAppJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSamlAppResponse, error) {
+	rsp, err := c.CreateSamlApp(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSamlAppResponse(rsp)
+}
+
+// DeleteSamlAppWithResponse performs a DELETE /api/v1/admin/saml-apps/{id} (the `DeleteSamlApp` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) DeleteSamlAppWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*DeleteSamlAppResponse, error) {
+	rsp, err := c.DeleteSamlApp(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteSamlAppResponse(rsp)
+}
+
+// UpdateSamlAppWithBodyWithResponse performs a PUT /api/v1/admin/saml-apps/{id} (the `UpdateSamlApp` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UpdateSamlAppWithBodyWithResponse(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateSamlAppResponse, error) {
+	rsp, err := c.UpdateSamlAppWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateSamlAppResponse(rsp)
+}
+
+// UpdateSamlAppWithResponse performs a PUT /api/v1/admin/saml-apps/{id} (the `UpdateSamlApp` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UpdateSamlAppWithResponse(ctx context.Context, id ResourceID, body UpdateSamlAppJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateSamlAppResponse, error) {
+	rsp, err := c.UpdateSamlApp(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateSamlAppResponse(rsp)
+}
+
+// PreviewSamlAssertionWithBodyWithResponse Simulate SAML 2.0 access policy, NameID, attribute statements, and unsigned assertion XML for a user
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/saml-apps/{id}/preview-assertion (the `PreviewSamlAssertion` operationId).
+func (c *ClientWithResponses) PreviewSamlAssertionWithBodyWithResponse(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewSamlAssertionResponse, error) {
+	rsp, err := c.PreviewSamlAssertionWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewSamlAssertionResponse(rsp)
+}
+
+// PreviewSamlAssertionWithResponse Simulate SAML 2.0 access policy, NameID, attribute statements, and unsigned assertion XML for a user
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/saml-apps/{id}/preview-assertion (the `PreviewSamlAssertion` operationId).
+func (c *ClientWithResponses) PreviewSamlAssertionWithResponse(ctx context.Context, id ResourceID, body PreviewSamlAssertionJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewSamlAssertionResponse, error) {
+	rsp, err := c.PreviewSamlAssertion(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewSamlAssertionResponse(rsp)
+}
+
 // ListScimGroupsWithResponse performs a GET /api/v1/admin/scim/groups (the `ListScimGroups` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -11234,6 +17052,116 @@ func (c *ClientWithResponses) UpdateScimGroupMappingWithResponse(ctx context.Con
 		return nil, err
 	}
 	return ParseUpdateScimGroupMappingResponse(rsp)
+}
+
+// ListOutboundScimTargetsWithResponse performs a GET /api/v1/admin/scim/outbound (the `ListOutboundScimTargets` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListOutboundScimTargetsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListOutboundScimTargetsResponse, error) {
+	rsp, err := c.ListOutboundScimTargets(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListOutboundScimTargetsResponse(rsp)
+}
+
+// CreateOutboundScimTargetWithBodyWithResponse performs a POST /api/v1/admin/scim/outbound (the `CreateOutboundScimTarget` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) CreateOutboundScimTargetWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOutboundScimTargetResponse, error) {
+	rsp, err := c.CreateOutboundScimTargetWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateOutboundScimTargetResponse(rsp)
+}
+
+// CreateOutboundScimTargetWithResponse performs a POST /api/v1/admin/scim/outbound (the `CreateOutboundScimTarget` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) CreateOutboundScimTargetWithResponse(ctx context.Context, body CreateOutboundScimTargetJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOutboundScimTargetResponse, error) {
+	rsp, err := c.CreateOutboundScimTarget(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateOutboundScimTargetResponse(rsp)
+}
+
+// DeleteOutboundScimTargetWithResponse performs a DELETE /api/v1/admin/scim/outbound/{id} (the `DeleteOutboundScimTarget` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) DeleteOutboundScimTargetWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*DeleteOutboundScimTargetResponse, error) {
+	rsp, err := c.DeleteOutboundScimTarget(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteOutboundScimTargetResponse(rsp)
+}
+
+// GetOutboundScimTargetWithResponse performs a GET /api/v1/admin/scim/outbound/{id} (the `GetOutboundScimTarget` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetOutboundScimTargetWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*GetOutboundScimTargetResponse, error) {
+	rsp, err := c.GetOutboundScimTarget(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetOutboundScimTargetResponse(rsp)
+}
+
+// UpdateOutboundScimTargetWithBodyWithResponse performs a PUT /api/v1/admin/scim/outbound/{id} (the `UpdateOutboundScimTarget` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UpdateOutboundScimTargetWithBodyWithResponse(ctx context.Context, id ResourceID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateOutboundScimTargetResponse, error) {
+	rsp, err := c.UpdateOutboundScimTargetWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateOutboundScimTargetResponse(rsp)
+}
+
+// UpdateOutboundScimTargetWithResponse performs a PUT /api/v1/admin/scim/outbound/{id} (the `UpdateOutboundScimTarget` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UpdateOutboundScimTargetWithResponse(ctx context.Context, id ResourceID, body UpdateOutboundScimTargetJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateOutboundScimTargetResponse, error) {
+	rsp, err := c.UpdateOutboundScimTarget(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateOutboundScimTargetResponse(rsp)
+}
+
+// ListOutboundScimJobsWithResponse performs a GET /api/v1/admin/scim/outbound/{id}/jobs (the `ListOutboundScimJobs` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListOutboundScimJobsWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*ListOutboundScimJobsResponse, error) {
+	rsp, err := c.ListOutboundScimJobs(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListOutboundScimJobsResponse(rsp)
+}
+
+// SyncOutboundScimTargetWithResponse performs a POST /api/v1/admin/scim/outbound/{id}/sync (the `SyncOutboundScimTarget` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) SyncOutboundScimTargetWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*SyncOutboundScimTargetResponse, error) {
+	rsp, err := c.SyncOutboundScimTarget(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSyncOutboundScimTargetResponse(rsp)
+}
+
+// TestOutboundScimTargetWithResponse performs a POST /api/v1/admin/scim/outbound/{id}/test (the `TestOutboundScimTarget` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) TestOutboundScimTargetWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*TestOutboundScimTargetResponse, error) {
+	rsp, err := c.TestOutboundScimTarget(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTestOutboundScimTargetResponse(rsp)
 }
 
 // GetScimStatsWithResponse performs a GET /api/v1/admin/scim/stats (the `GetScimStats` operationId) request.
@@ -11423,6 +17351,32 @@ func (c *ClientWithResponses) RevokeSessionWithResponse(ctx context.Context, id 
 	return ParseRevokeSessionResponse(rsp)
 }
 
+// TestSsoRoutingWithBodyWithResponse Trace how an email address resolves across domain verification, organizations, identity providers, and MFA policy
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/sso/test-routing (the `TestSsoRouting` operationId).
+func (c *ClientWithResponses) TestSsoRoutingWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TestSsoRoutingResponse, error) {
+	rsp, err := c.TestSsoRoutingWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTestSsoRoutingResponse(rsp)
+}
+
+// TestSsoRoutingWithResponse Trace how an email address resolves across domain verification, organizations, identity providers, and MFA policy
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/sso/test-routing (the `TestSsoRouting` operationId).
+func (c *ClientWithResponses) TestSsoRoutingWithResponse(ctx context.Context, body TestSsoRoutingJSONRequestBody, reqEditors ...RequestEditorFn) (*TestSsoRoutingResponse, error) {
+	rsp, err := c.TestSsoRouting(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTestSsoRoutingResponse(rsp)
+}
+
 // AdminTenantsWithResponse performs a GET /api/v1/admin/tenants (the `AdminTenants` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -11574,6 +17528,17 @@ func (c *ClientWithResponses) ListSessionsWithResponse(ctx context.Context, id R
 	return ParseListSessionsResponse(rsp)
 }
 
+// UnlockUserWithResponse performs a POST /api/v1/admin/users/{id}/unlock (the `UnlockUser` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UnlockUserWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*UnlockUserResponse, error) {
+	rsp, err := c.UnlockUser(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUnlockUserResponse(rsp)
+}
+
 // ListWebhooksWithResponse performs a GET /api/v1/admin/webhooks (the `ListWebhooks` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -11682,6 +17647,268 @@ func (c *ClientWithResponses) TestWebhookWithResponse(ctx context.Context, id Re
 		return nil, err
 	}
 	return ParseTestWebhookResponse(rsp)
+}
+
+// VerifyOrgSetupDomainWithBodyWithResponse Start or verify DNS TXT ownership for an organization email domain
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/org-setup/domains (the `VerifyOrgSetupDomain` operationId).
+func (c *ClientWithResponses) VerifyOrgSetupDomainWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*VerifyOrgSetupDomainResponse, error) {
+	rsp, err := c.VerifyOrgSetupDomainWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseVerifyOrgSetupDomainResponse(rsp)
+}
+
+// VerifyOrgSetupDomainWithResponse Start or verify DNS TXT ownership for an organization email domain
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/org-setup/domains (the `VerifyOrgSetupDomain` operationId).
+func (c *ClientWithResponses) VerifyOrgSetupDomainWithResponse(ctx context.Context, body VerifyOrgSetupDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*VerifyOrgSetupDomainResponse, error) {
+	rsp, err := c.VerifyOrgSetupDomain(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseVerifyOrgSetupDomainResponse(rsp)
+}
+
+// CreateOrgSetupScimTokenWithBodyWithResponse Issue an org-scoped SCIM 2.0 bearer token for the setup link organization
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/org-setup/scim/tokens (the `CreateOrgSetupScimToken` operationId).
+func (c *ClientWithResponses) CreateOrgSetupScimTokenWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOrgSetupScimTokenResponse, error) {
+	rsp, err := c.CreateOrgSetupScimTokenWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateOrgSetupScimTokenResponse(rsp)
+}
+
+// CreateOrgSetupScimTokenWithResponse Issue an org-scoped SCIM 2.0 bearer token for the setup link organization
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/org-setup/scim/tokens (the `CreateOrgSetupScimToken` operationId).
+func (c *ClientWithResponses) CreateOrgSetupScimTokenWithResponse(ctx context.Context, body CreateOrgSetupScimTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOrgSetupScimTokenResponse, error) {
+	rsp, err := c.CreateOrgSetupScimToken(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateOrgSetupScimTokenResponse(rsp)
+}
+
+// RevokeOrgSetupScimTokenWithResponse performs a DELETE /api/v1/org-setup/scim/tokens/{tokenId} (the `RevokeOrgSetupScimToken` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) RevokeOrgSetupScimTokenWithResponse(ctx context.Context, tokenId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RevokeOrgSetupScimTokenResponse, error) {
+	rsp, err := c.RevokeOrgSetupScimToken(ctx, tokenId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeOrgSetupScimTokenResponse(rsp)
+}
+
+// GetOrgSetupSessionWithResponse Inspect scoped organization SSO/SCIM setup state authenticated by X-Klock-Setup-Token
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/org-setup/session (the `GetOrgSetupSession` operationId).
+func (c *ClientWithResponses) GetOrgSetupSessionWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetOrgSetupSessionResponse, error) {
+	rsp, err := c.GetOrgSetupSession(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetOrgSetupSessionResponse(rsp)
+}
+
+// UpsertOrgSetupSsoWithBodyWithResponse Configure an enterprise SAML or OIDC provider bound strictly to the setup link organization
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/org-setup/sso/{brokerSlug} (the `UpsertOrgSetupSso` operationId).
+func (c *ClientWithResponses) UpsertOrgSetupSsoWithBodyWithResponse(ctx context.Context, brokerSlug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpsertOrgSetupSsoResponse, error) {
+	rsp, err := c.UpsertOrgSetupSsoWithBody(ctx, brokerSlug, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpsertOrgSetupSsoResponse(rsp)
+}
+
+// UpsertOrgSetupSsoWithResponse Configure an enterprise SAML or OIDC provider bound strictly to the setup link organization
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/org-setup/sso/{brokerSlug} (the `UpsertOrgSetupSso` operationId).
+func (c *ClientWithResponses) UpsertOrgSetupSsoWithResponse(ctx context.Context, brokerSlug string, body UpsertOrgSetupSsoJSONRequestBody, reqEditors ...RequestEditorFn) (*UpsertOrgSetupSsoResponse, error) {
+	rsp, err := c.UpsertOrgSetupSso(ctx, brokerSlug, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpsertOrgSetupSsoResponse(rsp)
+}
+
+// GetDelegatedOrgWithResponse Delegated organization console overview (authorized for klock.admin or org.admin of orgId)
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/orgs/{orgId} (the `GetDelegatedOrg` operationId).
+func (c *ClientWithResponses) GetDelegatedOrgWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDelegatedOrgResponse, error) {
+	rsp, err := c.GetDelegatedOrg(ctx, orgId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDelegatedOrgResponse(rsp)
+}
+
+// ListDelegatedOrgAuditLogsWithResponse performs a GET /api/v1/orgs/{orgId}/audit-logs (the `ListDelegatedOrgAuditLogs` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListDelegatedOrgAuditLogsWithResponse(ctx context.Context, orgId openapi_types.UUID, params *ListDelegatedOrgAuditLogsParams, reqEditors ...RequestEditorFn) (*ListDelegatedOrgAuditLogsResponse, error) {
+	rsp, err := c.ListDelegatedOrgAuditLogs(ctx, orgId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDelegatedOrgAuditLogsResponse(rsp)
+}
+
+// CreateDelegatedOrgInviteWithBodyWithResponse performs a POST /api/v1/orgs/{orgId}/invites (the `CreateDelegatedOrgInvite` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) CreateDelegatedOrgInviteWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDelegatedOrgInviteResponse, error) {
+	rsp, err := c.CreateDelegatedOrgInviteWithBody(ctx, orgId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDelegatedOrgInviteResponse(rsp)
+}
+
+// CreateDelegatedOrgInviteWithResponse performs a POST /api/v1/orgs/{orgId}/invites (the `CreateDelegatedOrgInvite` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) CreateDelegatedOrgInviteWithResponse(ctx context.Context, orgId openapi_types.UUID, body CreateDelegatedOrgInviteJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDelegatedOrgInviteResponse, error) {
+	rsp, err := c.CreateDelegatedOrgInvite(ctx, orgId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDelegatedOrgInviteResponse(rsp)
+}
+
+// CancelDelegatedOrgInviteWithResponse performs a DELETE /api/v1/orgs/{orgId}/invites/{inviteId} (the `CancelDelegatedOrgInvite` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) CancelDelegatedOrgInviteWithResponse(ctx context.Context, orgId openapi_types.UUID, inviteId openapi_types.UUID, reqEditors ...RequestEditorFn) (*CancelDelegatedOrgInviteResponse, error) {
+	rsp, err := c.CancelDelegatedOrgInvite(ctx, orgId, inviteId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCancelDelegatedOrgInviteResponse(rsp)
+}
+
+// SetDelegatedOrgMemberWithBodyWithResponse performs a POST /api/v1/orgs/{orgId}/members (the `SetDelegatedOrgMember` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) SetDelegatedOrgMemberWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetDelegatedOrgMemberResponse, error) {
+	rsp, err := c.SetDelegatedOrgMemberWithBody(ctx, orgId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetDelegatedOrgMemberResponse(rsp)
+}
+
+// SetDelegatedOrgMemberWithResponse performs a POST /api/v1/orgs/{orgId}/members (the `SetDelegatedOrgMember` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) SetDelegatedOrgMemberWithResponse(ctx context.Context, orgId openapi_types.UUID, body SetDelegatedOrgMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*SetDelegatedOrgMemberResponse, error) {
+	rsp, err := c.SetDelegatedOrgMember(ctx, orgId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetDelegatedOrgMemberResponse(rsp)
+}
+
+// RemoveDelegatedOrgMemberWithResponse performs a DELETE /api/v1/orgs/{orgId}/members/{userId} (the `RemoveDelegatedOrgMember` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) RemoveDelegatedOrgMemberWithResponse(ctx context.Context, orgId openapi_types.UUID, userId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RemoveDelegatedOrgMemberResponse, error) {
+	rsp, err := c.RemoveDelegatedOrgMember(ctx, orgId, userId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveDelegatedOrgMemberResponse(rsp)
+}
+
+// CreateDelegatedOrgScimTokenWithBodyWithResponse performs a POST /api/v1/orgs/{orgId}/scim/tokens (the `CreateDelegatedOrgScimToken` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) CreateDelegatedOrgScimTokenWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDelegatedOrgScimTokenResponse, error) {
+	rsp, err := c.CreateDelegatedOrgScimTokenWithBody(ctx, orgId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDelegatedOrgScimTokenResponse(rsp)
+}
+
+// CreateDelegatedOrgScimTokenWithResponse performs a POST /api/v1/orgs/{orgId}/scim/tokens (the `CreateDelegatedOrgScimToken` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) CreateDelegatedOrgScimTokenWithResponse(ctx context.Context, orgId openapi_types.UUID, body CreateDelegatedOrgScimTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDelegatedOrgScimTokenResponse, error) {
+	rsp, err := c.CreateDelegatedOrgScimToken(ctx, orgId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDelegatedOrgScimTokenResponse(rsp)
+}
+
+// RevokeDelegatedOrgScimTokenWithResponse performs a DELETE /api/v1/orgs/{orgId}/scim/tokens/{tokenId} (the `RevokeDelegatedOrgScimToken` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) RevokeDelegatedOrgScimTokenWithResponse(ctx context.Context, orgId openapi_types.UUID, tokenId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RevokeDelegatedOrgScimTokenResponse, error) {
+	rsp, err := c.RevokeDelegatedOrgScimToken(ctx, orgId, tokenId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeDelegatedOrgScimTokenResponse(rsp)
+}
+
+// CreateOrgSetupLinkWithBodyWithResponse Generate a time-limited self-service IT admin setup link for this organization
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/orgs/{orgId}/setup-links (the `CreateOrgSetupLink` operationId).
+func (c *ClientWithResponses) CreateOrgSetupLinkWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOrgSetupLinkResponse, error) {
+	rsp, err := c.CreateOrgSetupLinkWithBody(ctx, orgId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateOrgSetupLinkResponse(rsp)
+}
+
+// CreateOrgSetupLinkWithResponse Generate a time-limited self-service IT admin setup link for this organization
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/orgs/{orgId}/setup-links (the `CreateOrgSetupLink` operationId).
+func (c *ClientWithResponses) CreateOrgSetupLinkWithResponse(ctx context.Context, orgId openapi_types.UUID, body CreateOrgSetupLinkJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOrgSetupLinkResponse, error) {
+	rsp, err := c.CreateOrgSetupLink(ctx, orgId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateOrgSetupLinkResponse(rsp)
+}
+
+// RevokeOrgSetupLinkWithResponse performs a DELETE /api/v1/orgs/{orgId}/setup-links/{linkId} (the `RevokeOrgSetupLink` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) RevokeOrgSetupLinkWithResponse(ctx context.Context, orgId openapi_types.UUID, linkId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RevokeOrgSetupLinkResponse, error) {
+	rsp, err := c.RevokeOrgSetupLink(ctx, orgId, linkId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeOrgSetupLinkResponse(rsp)
 }
 
 // ListTenantsWithResponse performs a GET /internal/v1/tenants (the `ListTenants` operationId) request.
@@ -12090,6 +18317,134 @@ func ParseTestBrokerResponse(rsp *http.Response) (*TestBrokerResponse, error) {
 	return response, nil
 }
 
+// ParseListClientScopesResponse parses an HTTP response from a ListClientScopesWithResponse call
+func ParseListClientScopesResponse(rsp *http.Response) (*ListClientScopesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListClientScopesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []AdminClientScope
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateClientScopeResponse parses an HTTP response from a CreateClientScopeWithResponse call
+func ParseCreateClientScopeResponse(rsp *http.Response) (*CreateClientScopeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateClientScopeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AdminClientScope
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteClientScopeResponse parses an HTTP response from a DeleteClientScopeWithResponse call
+func ParseDeleteClientScopeResponse(rsp *http.Response) (*DeleteClientScopeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteClientScopeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateClientScopeResponse parses an HTTP response from a UpdateClientScopeWithResponse call
+func ParseUpdateClientScopeResponse(rsp *http.Response) (*UpdateClientScopeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateClientScopeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AdminClientScope
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListClientsResponse parses an HTTP response from a ListClientsWithResponse call
 func ParseListClientsResponse(rsp *http.Response) (*ListClientsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -12247,6 +18602,39 @@ func ParseUpdateClientAppResponse(rsp *http.Response) (*UpdateClientAppResponse,
 	return response, nil
 }
 
+// ParsePreviewClientTokenResponse parses an HTTP response from a PreviewClientTokenWithResponse call
+func ParsePreviewClientTokenResponse(rsp *http.Response) (*PreviewClientTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PreviewClientTokenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TokenPreviewResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseRotateClientSecretResponse parses an HTTP response from a RotateClientSecretWithResponse call
 func ParseRotateClientSecretResponse(rsp *http.Response) (*RotateClientSecretResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -12267,6 +18655,97 @@ func ParseRotateClientSecretResponse(rsp *http.Response) (*RotateClientSecretRes
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRevokeClientSessionsResponse parses an HTTP response from a RevokeClientSessionsWithResponse call
+func ParseRevokeClientSessionsResponse(rsp *http.Response) (*RevokeClientSessionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeClientSessionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListClientSessionsResponse parses an HTTP response from a ListClientSessionsWithResponse call
+func ParseListClientSessionsResponse(rsp *http.Response) (*ListClientSessionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListClientSessionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []AdminClientSession
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRevokeClientSessionResponse parses an HTTP response from a RevokeClientSessionWithResponse call
+func ParseRevokeClientSessionResponse(rsp *http.Response) (*RevokeClientSessionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeClientSessionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest Error
@@ -12929,6 +19408,167 @@ func ParseUpdateRoleResponse(rsp *http.Response) (*UpdateRoleResponse, error) {
 	return response, nil
 }
 
+// ParseListSamlAppsResponse parses an HTTP response from a ListSamlAppsWithResponse call
+func ParseListSamlAppsResponse(rsp *http.Response) (*ListSamlAppsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListSamlAppsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AdminSAMLAppsResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateSamlAppResponse parses an HTTP response from a CreateSamlAppWithResponse call
+func ParseCreateSamlAppResponse(rsp *http.Response) (*CreateSamlAppResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateSamlAppResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AdminSAMLApp
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteSamlAppResponse parses an HTTP response from a DeleteSamlAppWithResponse call
+func ParseDeleteSamlAppResponse(rsp *http.Response) (*DeleteSamlAppResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteSamlAppResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateSamlAppResponse parses an HTTP response from a UpdateSamlAppWithResponse call
+func ParseUpdateSamlAppResponse(rsp *http.Response) (*UpdateSamlAppResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateSamlAppResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AdminSAMLApp
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePreviewSamlAssertionResponse parses an HTTP response from a PreviewSamlAssertionWithResponse call
+func ParsePreviewSamlAssertionResponse(rsp *http.Response) (*PreviewSamlAssertionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PreviewSamlAssertionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SamlAssertionPreviewResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListScimGroupsResponse parses an HTTP response from a ListScimGroupsWithResponse call
 func ParseListScimGroupsResponse(rsp *http.Response) (*ListScimGroupsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -12978,6 +19618,266 @@ func ParseUpdateScimGroupMappingResponse(rsp *http.Response) (*UpdateScimGroupMa
 	switch {
 	case rsp.StatusCode == 204:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListOutboundScimTargetsResponse parses an HTTP response from a ListOutboundScimTargetsWithResponse call
+func ParseListOutboundScimTargetsResponse(rsp *http.Response) (*ListOutboundScimTargetsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListOutboundScimTargetsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []OutboundScimTarget
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateOutboundScimTargetResponse parses an HTTP response from a CreateOutboundScimTargetWithResponse call
+func ParseCreateOutboundScimTargetResponse(rsp *http.Response) (*CreateOutboundScimTargetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateOutboundScimTargetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest OutboundScimTarget
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteOutboundScimTargetResponse parses an HTTP response from a DeleteOutboundScimTargetWithResponse call
+func ParseDeleteOutboundScimTargetResponse(rsp *http.Response) (*DeleteOutboundScimTargetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteOutboundScimTargetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetOutboundScimTargetResponse parses an HTTP response from a GetOutboundScimTargetWithResponse call
+func ParseGetOutboundScimTargetResponse(rsp *http.Response) (*GetOutboundScimTargetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetOutboundScimTargetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OutboundScimTarget
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateOutboundScimTargetResponse parses an HTTP response from a UpdateOutboundScimTargetWithResponse call
+func ParseUpdateOutboundScimTargetResponse(rsp *http.Response) (*UpdateOutboundScimTargetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateOutboundScimTargetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OutboundScimTarget
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListOutboundScimJobsResponse parses an HTTP response from a ListOutboundScimJobsWithResponse call
+func ParseListOutboundScimJobsResponse(rsp *http.Response) (*ListOutboundScimJobsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListOutboundScimJobsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []OutboundScimJob
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSyncOutboundScimTargetResponse parses an HTTP response from a SyncOutboundScimTargetWithResponse call
+func ParseSyncOutboundScimTargetResponse(rsp *http.Response) (*SyncOutboundScimTargetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SyncOutboundScimTargetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest OutboundScimJob
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTestOutboundScimTargetResponse parses an HTTP response from a TestOutboundScimTargetWithResponse call
+func ParseTestOutboundScimTargetResponse(rsp *http.Response) (*TestOutboundScimTargetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TestOutboundScimTargetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OutboundScimTestResult
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest Error
@@ -13404,6 +20304,39 @@ func ParseRevokeSessionResponse(rsp *http.Response) (*RevokeSessionResponse, err
 	return response, nil
 }
 
+// ParseTestSsoRoutingResponse parses an HTTP response from a TestSsoRoutingWithResponse call
+func ParseTestSsoRoutingResponse(rsp *http.Response) (*TestSsoRoutingResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TestSsoRoutingResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SsoRoutingTestResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseAdminTenantsResponse parses an HTTP response from a AdminTenantsWithResponse call
 func ParseAdminTenantsResponse(rsp *http.Response) (*AdminTenantsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -13722,6 +20655,35 @@ func ParseListSessionsResponse(rsp *http.Response) (*ListSessionsResponse, error
 	return response, nil
 }
 
+// ParseUnlockUserResponse parses an HTTP response from a UnlockUserWithResponse call
+func ParseUnlockUserResponse(rsp *http.Response) (*UnlockUserResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UnlockUserResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListWebhooksResponse parses an HTTP response from a ListWebhooksWithResponse call
 func ParseListWebhooksResponse(rsp *http.Response) (*ListWebhooksResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -13965,6 +20927,473 @@ func ParseTestWebhookResponse(rsp *http.Response) (*TestWebhookResponse, error) 
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseVerifyOrgSetupDomainResponse parses an HTTP response from a VerifyOrgSetupDomainWithResponse call
+func ParseVerifyOrgSetupDomainResponse(rsp *http.Response) (*VerifyOrgSetupDomainResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &VerifyOrgSetupDomainResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DomainVerification
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateOrgSetupScimTokenResponse parses an HTTP response from a CreateOrgSetupScimTokenWithResponse call
+func ParseCreateOrgSetupScimTokenResponse(rsp *http.Response) (*CreateOrgSetupScimTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateOrgSetupScimTokenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ScimTokenSecret
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRevokeOrgSetupScimTokenResponse parses an HTTP response from a RevokeOrgSetupScimTokenWithResponse call
+func ParseRevokeOrgSetupScimTokenResponse(rsp *http.Response) (*RevokeOrgSetupScimTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeOrgSetupScimTokenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetOrgSetupSessionResponse parses an HTTP response from a GetOrgSetupSessionWithResponse call
+func ParseGetOrgSetupSessionResponse(rsp *http.Response) (*GetOrgSetupSessionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetOrgSetupSessionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OrgSetupSession
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpsertOrgSetupSsoResponse parses an HTTP response from a UpsertOrgSetupSsoWithResponse call
+func ParseUpsertOrgSetupSsoResponse(rsp *http.Response) (*UpsertOrgSetupSsoResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpsertOrgSetupSsoResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDelegatedOrgResponse parses an HTTP response from a GetDelegatedOrgWithResponse call
+func ParseGetDelegatedOrgResponse(rsp *http.Response) (*GetDelegatedOrgResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDelegatedOrgResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DelegatedOrgConsole
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListDelegatedOrgAuditLogsResponse parses an HTTP response from a ListDelegatedOrgAuditLogsWithResponse call
+func ParseListDelegatedOrgAuditLogsResponse(rsp *http.Response) (*ListDelegatedOrgAuditLogsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDelegatedOrgAuditLogsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AuditPage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateDelegatedOrgInviteResponse parses an HTTP response from a CreateDelegatedOrgInviteWithResponse call
+func ParseCreateDelegatedOrgInviteResponse(rsp *http.Response) (*CreateDelegatedOrgInviteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateDelegatedOrgInviteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Secret
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCancelDelegatedOrgInviteResponse parses an HTTP response from a CancelDelegatedOrgInviteWithResponse call
+func ParseCancelDelegatedOrgInviteResponse(rsp *http.Response) (*CancelDelegatedOrgInviteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CancelDelegatedOrgInviteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSetDelegatedOrgMemberResponse parses an HTTP response from a SetDelegatedOrgMemberWithResponse call
+func ParseSetDelegatedOrgMemberResponse(rsp *http.Response) (*SetDelegatedOrgMemberResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetDelegatedOrgMemberResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRemoveDelegatedOrgMemberResponse parses an HTTP response from a RemoveDelegatedOrgMemberWithResponse call
+func ParseRemoveDelegatedOrgMemberResponse(rsp *http.Response) (*RemoveDelegatedOrgMemberResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RemoveDelegatedOrgMemberResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateDelegatedOrgScimTokenResponse parses an HTTP response from a CreateDelegatedOrgScimTokenWithResponse call
+func ParseCreateDelegatedOrgScimTokenResponse(rsp *http.Response) (*CreateDelegatedOrgScimTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateDelegatedOrgScimTokenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ScimTokenSecret
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRevokeDelegatedOrgScimTokenResponse parses an HTTP response from a RevokeDelegatedOrgScimTokenWithResponse call
+func ParseRevokeDelegatedOrgScimTokenResponse(rsp *http.Response) (*RevokeDelegatedOrgScimTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeDelegatedOrgScimTokenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateOrgSetupLinkResponse parses an HTTP response from a CreateOrgSetupLinkWithResponse call
+func ParseCreateOrgSetupLinkResponse(rsp *http.Response) (*CreateOrgSetupLinkResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateOrgSetupLinkResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest OrgSetupLinkCreated
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRevokeOrgSetupLinkResponse parses an HTTP response from a RevokeOrgSetupLinkWithResponse call
+func ParseRevokeOrgSetupLinkResponse(rsp *http.Response) (*RevokeOrgSetupLinkResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeOrgSetupLinkResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest Error
