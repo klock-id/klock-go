@@ -1,8 +1,10 @@
 package klock
 
 import (
+	"bytes"
 	"context"
 	"crypto/ed25519"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strconv"
@@ -141,5 +143,56 @@ func waitForRefresh(t *testing.T, ctx context.Context, cache *keyCache) {
 		case <-ctx.Done():
 			t.Fatal("key refresh did not finish")
 		}
+	}
+}
+
+type roundTripFunc func(*http.Request) (*http.Response, error)
+
+func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) {
+	return f(r)
+}
+
+func TestFetchKeysBlocksRedirectsWithCustomHTTPClient(t *testing.T) {
+	var requests atomic.Int32
+	customRedirectCalled := false
+	origCheckRedirect := func(*http.Request, []*http.Request) error {
+		customRedirectCalled = true
+		return nil
+	}
+	customClient := &http.Client{
+		Timeout:       2 * time.Second,
+		CheckRedirect: origCheckRedirect,
+		Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+			requests.Add(1)
+			if r.URL.Host == "issuer.example" {
+				return &http.Response{
+					StatusCode: http.StatusFound,
+					Header:     http.Header{"Location": {"https://attacker.example/jwks.json"}},
+					Body:       io.NopCloser(bytes.NewReader(nil)),
+					Request:    r,
+				}, nil
+			}
+			return &http.Response{
+				StatusCode: http.StatusOK,
+				Header:     http.Header{"Content-Type": {"application/json"}},
+				Body:       io.NopCloser(bytes.NewReader([]byte(`{"keys":[]}`))),
+				Request:    r,
+			}, nil
+		}),
+	}
+
+	keys, _, _, _ := fetchKeys("https://issuer.example/.well-known/jwks.json", "", "", customClient)
+	if keys != nil {
+		t.Fatalf("expected redirect response to fail closed, got keys: %v", keys)
+	}
+	if got := requests.Load(); got != 1 {
+		t.Fatalf("expected exactly 1 request without following redirect, got %d", got)
+	}
+	if customRedirectCalled {
+		t.Fatal("caller's permissive CheckRedirect must not be invoked during JWKS fetch")
+	}
+	// Verify caller's *http.Client was not mutated.
+	if err := customClient.CheckRedirect(nil, nil); err != nil || !customRedirectCalled {
+		t.Fatal("caller's *http.Client CheckRedirect was mutated")
 	}
 }

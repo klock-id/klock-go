@@ -117,6 +117,17 @@ var jwksClient = &http.Client{
 	},
 }
 
+func noRedirectClient(httpClient *http.Client) *http.Client {
+	if httpClient == nil {
+		return jwksClient
+	}
+	clone := *httpClient
+	clone.CheckRedirect = func(*http.Request, []*http.Request) error {
+		return http.ErrUseLastResponse
+	}
+	return &clone
+}
+
 // A failed fetch preserves the last successful set until its expiry, whereas
 // an explicit empty set removes every key. A 304 renews only a known set.
 func fetchKeys(endpoint, etag, tenant string, httpClient *http.Client) (map[string]verificationKey, string, bool, string) {
@@ -141,11 +152,7 @@ func fetchKeys(endpoint, etag, tenant string, httpClient *http.Client) (map[stri
 		req.Header.Set("If-None-Match", etag)
 	}
 	sdk.SetHeader(req)
-	client := httpClient
-	if client == nil {
-		client = jwksClient
-	}
-	res, err := client.Do(req)
+	res, err := noRedirectClient(httpClient).Do(req)
 	if err != nil {
 		return nil, "", false, ""
 	}

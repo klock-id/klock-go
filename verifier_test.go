@@ -127,3 +127,24 @@ func TestVerifierOptionalAuthRoleOrgPermissionsAndWarning(t *testing.T) {
 		t.Fatalf("expected 403 from wrong org, got %d", recFailOrg.Code)
 	}
 }
+
+func TestDeriveIssuer(t *testing.T) {
+	tests := []struct {
+		jwksURL string
+		want    string
+	}{
+		{"https://auth.klock.id/.well-known/jwks.json", "https://auth.klock.id"},
+		{"https://auth.klock.id/t/alpha/.well-known/jwks.json", "https://auth.klock.id/t/alpha"},
+		{"https://auth.klock.id/t/alpha/.well-known/jwks.json?cachebust=1", "https://auth.klock.id/t/alpha"},
+		{"https://auth.klock.id/t/alpha/.well-known/jwks.json#frag", "https://auth.klock.id/t/alpha"},
+		{"https://user:pass@auth.klock.id/t/alpha/.well-known/jwks.json", "https://auth.klock.id/t/alpha"},
+		{"https://auth.klock.id/custom/keys?foo=bar", "https://auth.klock.id/custom/keys"},
+		{"://not-a-valid-url", ""},
+	}
+	for _, tc := range tests {
+		v := NewVerifier(tc.jwksURL)
+		if v.issuer != tc.want {
+			t.Errorf("deriveIssuer(%q) = %q, want %q", tc.jwksURL, v.issuer, tc.want)
+		}
+	}
+}

@@ -3,6 +3,7 @@ package klock
 import (
 	"context"
 	"net/http"
+	"net/url"
 	"slices"
 	"strings"
 	"sync"
@@ -82,11 +83,26 @@ func WithWarningLogger(fn func(string)) VerifierOption {
 	}
 }
 
+func deriveIssuer(jwksURL string) string {
+	u, err := url.Parse(jwksURL)
+	if err != nil || u.Scheme == "" || u.Host == "" {
+		return ""
+	}
+	u.User = nil
+	u.RawQuery = ""
+	u.Fragment = ""
+	if strings.HasSuffix(u.Path, "/.well-known/jwks.json") {
+		u.Path = strings.TrimSuffix(u.Path, "/.well-known/jwks.json")
+	}
+	u.RawPath = ""
+	return u.String()
+}
+
 // NewVerifier constructs a reusable Verifier for jwksURL.
 func NewVerifier(jwksURL string, opts ...VerifierOption) *Verifier {
 	v := &Verifier{
 		jwksURL:  jwksURL,
-		issuer:   strings.TrimSuffix(jwksURL, "/.well-known/jwks.json"),
+		issuer:   deriveIssuer(jwksURL),
 		audience: "klock",
 		ttl:      time.Hour,
 	}

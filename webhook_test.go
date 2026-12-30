@@ -44,8 +44,30 @@ func TestVerifyWebhookSignature(t *testing.T) {
 	if err := VerifyWebhookSignatureAt(payload, stale, secret, 5*time.Minute, now); !errors.Is(err, ErrExpiredWebhookSignature) {
 		t.Fatalf("expected ErrExpiredWebhookSignature, got %v", err)
 	}
-	if err := VerifyWebhookSignatureAt(payload, stale, secret, -1, now); err != nil {
-		t.Fatalf("expected negative tolerance to skip age check, got %v", err)
+	for _, badTolerance := range []time.Duration{0, -1, -time.Minute} {
+		if err := VerifyWebhookSignatureAt(payload, sig, secret, badTolerance, now); !errors.Is(err, ErrInvalidWebhookTolerance) {
+			t.Fatalf("tolerance=%v: expected ErrInvalidWebhookTolerance, got %v", badTolerance, err)
+		}
+	}
+	if err := VerifyWebhookSignatureAt(payload, sig, "", 5*time.Minute, now); !errors.Is(err, ErrEmptyWebhookSecret) {
+		t.Fatalf("empty secret: expected ErrEmptyWebhookSecret, got %v", err)
+	}
+}
+
+func TestPreTokenWebhookHandlerEmptySecretFailsClosed(t *testing.T) {
+	called := false
+	handler := PreTokenWebhookHandler("", func(_ context.Context, _ PreTokenPayload) error {
+		called = true
+		return nil
+	})
+	req := httptest.NewRequest(http.MethodPost, "/hooks/pre-token", bytes.NewReader([]byte(`{}`)))
+	rec := httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	if rec.Code != http.StatusInternalServerError {
+		t.Fatalf("expected 500 when webhook secret is empty, got %d (%s)", rec.Code, rec.Body.String())
+	}
+	if called {
+		t.Fatal("handler callback must not run when secret is empty")
 	}
 }
 

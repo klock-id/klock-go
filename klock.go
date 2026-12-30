@@ -81,12 +81,21 @@ func RequirePermission(perm string) func(http.Handler) http.Handler {
 	}, `{"code":"forbidden"}`)
 }
 
+const stepUpClockSkew = 5 * time.Second
+
 // RequireStepUpAuth requires a strong authentication less than maxAge ago.
 // Apply it inside RequireAuth.
 func RequireStepUpAuth(maxAge time.Duration) func(http.Handler) http.Handler {
 	return require(func(c *Claims) bool {
-		age := time.Since(time.Unix(c.AuthTime, 0))
-		return c.AuthTime > 0 && age >= 0 && age < maxAge
+		if maxAge <= 0 || c.AuthTime <= 0 {
+			return false
+		}
+		now := time.Now()
+		authAt := time.Unix(c.AuthTime, 0)
+		if authAt.After(now.Add(stepUpClockSkew)) {
+			return false
+		}
+		return now.Sub(authAt) < maxAge
 	}, `{"code":"step_up_required"}`)
 }
 

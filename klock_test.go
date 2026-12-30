@@ -197,3 +197,56 @@ func TestSessionVerification(t *testing.T) {
 		})
 	}
 }
+
+func TestRequireStepUpAuthRejectsFutureAuthTime(t *testing.T) {
+	okHandler := http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusNoContent)
+	})
+	now := time.Now()
+	cases := []struct {
+		name     string
+		maxAge   time.Duration
+		authTime int64
+		wantCode int
+	}{
+		{"recent", 5 * time.Minute, now.Add(-time.Minute).Unix(), http.StatusNoContent},
+		{"small clock skew", 5 * time.Minute, now.Add(2 * time.Second).Unix(), http.StatusNoContent},
+		{"future beyond skew", 5 * time.Minute, now.Add(30 * time.Second).Unix(), http.StatusForbidden},
+		{"far future", 5 * time.Minute, now.Add(time.Hour).Unix(), http.StatusForbidden},
+		{"stale", 5 * time.Minute, now.Add(-6 * time.Minute).Unix(), http.StatusForbidden},
+		{"zero auth_time", 5 * time.Minute, 0, http.StatusForbidden},
+		{"non-positive maxAge", 0, now.Unix(), http.StatusForbidden},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			h := RequireStepUpAuth(tc.maxAge)(okHandler)
+			req := httptest.NewRequest(http.MethodGet, "/", nil)
+			ctx := context.WithValue(req.Context(), claimsKey{}, &Claims{AuthTime: tc.authTime})
+			rec := httptest.NewRecorder()
+			h.ServeHTTP(rec, req.WithContext(ctx))
+			if rec.Code != tc.wantCode {
+				t.Fatalf("got %d (%s), want %d", rec.Code, rec.Body.String(), tc.wantCode)
+			}
+		})
+	}
+}
+
+func TestGeneratedBrokerVerifiedEmailOptIn(t *testing.T) {
+	optIn := true
+	b := client.Broker{
+		Slug:               "google",
+		Protocol:           "oidc",
+		VerifiedEmailOptIn: &optIn,
+	}
+	raw, err := json.Marshal(b)
+	if err != nil {
+		t.Fatalf("marshal Broker: %v", err)
+	}
+	var decoded map[string]any
+	if err := json.Unmarshal(raw, &decoded); err != nil {
+		t.Fatalf("unmarshal Broker: %v", err)
+	}
+	if decoded["verifiedEmailOptIn"] != true {
+		t.Fatalf("expected verifiedEmailOptIn=true in JSON, got %v", decoded)
+	}
+}
