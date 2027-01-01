@@ -1598,6 +1598,19 @@ type SAMLAppInput struct {
 	Slug              *string               `json:"slug,omitempty"`
 }
 
+// SAMLCertificateDates defines model for SAMLCertificateDates.
+type SAMLCertificateDates struct {
+	IdpExpiresAt      *[]time.Time `json:"idpExpiresAt,omitempty"`
+	MetadataExpiresAt *time.Time   `json:"metadataExpiresAt,omitempty"`
+	SpExpiresAt       *time.Time   `json:"spExpiresAt,omitempty"`
+}
+
+// SAMLCertificateDiagnostics defines model for SAMLCertificateDiagnostics.
+type SAMLCertificateDiagnostics struct {
+	Connections map[string]SAMLCertificateDates `json:"connections"`
+	Partial     bool                            `json:"partial"`
+}
+
 // SamlAssertionPreviewRequest defines model for SamlAssertionPreviewRequest.
 type SamlAssertionPreviewRequest struct {
 	UserId openapi_types.UUID `json:"userId"`
@@ -3038,6 +3051,11 @@ type ClientInterface interface {
 	// CreateTenantApiKeys performs a POST /internal/v1/tenants/{id}/api-keys (the `CreateTenantApiKeys` operationId) request.
 	// Takes a body of the `application/json` content type.
 	CreateTenantApiKeys(ctx context.Context, id ResourceID, body CreateTenantApiKeysJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetTenantSamlDiagnostics Read configured SAML certificate and metadata expiry dates for one tenant
+	//
+	// Corresponds with GET /internal/v1/tenants/{id}/saml-diagnostics (the `GetTenantSamlDiagnostics` operationId).
+	GetTenantSamlDiagnostics(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 // GetAdminAnalytics performs a GET /api/v1/admin/analytics (the `GetAdminAnalytics` operationId) request.
@@ -5265,6 +5283,21 @@ func (c *Client) CreateTenantApiKeysWithBody(ctx context.Context, id ResourceID,
 // Takes a body of the `application/json` content type.
 func (c *Client) CreateTenantApiKeys(ctx context.Context, id ResourceID, body CreateTenantApiKeysJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateTenantApiKeysRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetTenantSamlDiagnostics Read configured SAML certificate and metadata expiry dates for one tenant
+//
+// Corresponds with GET /internal/v1/tenants/{id}/saml-diagnostics (the `GetTenantSamlDiagnostics` operationId).
+func (c *Client) GetTenantSamlDiagnostics(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetTenantSamlDiagnosticsRequest(c.Server, id)
 	if err != nil {
 		return nil, err
 	}
@@ -10165,6 +10198,42 @@ func NewCreateTenantApiKeysRequestWithBody(server string, id ResourceID, content
 	return req, nil
 }
 
+// NewGetTenantSamlDiagnosticsRequest constructs an http.Request for the GetTenantSamlDiagnostics method
+func NewGetTenantSamlDiagnosticsRequest(server string, id ResourceID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/internal/v1/tenants/" + pathParam0 + "/saml-diagnostics"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	sdk.SetHeader(req)
+
+	return req, nil
+}
+
 func (c *Client) applyEditors(ctx context.Context, req *http.Request, additionalEditors []RequestEditorFn) error {
 	for _, r := range c.RequestEditors {
 		if err := r(ctx, req); err != nil {
@@ -11057,6 +11126,13 @@ type ClientWithResponsesInterface interface {
 	// CreateTenantApiKeysWithResponse performs a POST /internal/v1/tenants/{id}/api-keys (the `CreateTenantApiKeys` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	CreateTenantApiKeysWithResponse(ctx context.Context, id ResourceID, body CreateTenantApiKeysJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateTenantApiKeysResponse, error)
+
+	// GetTenantSamlDiagnosticsWithResponse Read configured SAML certificate and metadata expiry dates for one tenant
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /internal/v1/tenants/{id}/saml-diagnostics (the `GetTenantSamlDiagnostics` operationId).
+	GetTenantSamlDiagnosticsWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*GetTenantSamlDiagnosticsResponse, error)
 }
 
 type GetAdminAnalyticsResponse struct {
@@ -16196,6 +16272,54 @@ func (r CreateTenantApiKeysResponse) ContentType() string {
 	return ""
 }
 
+type GetTenantSamlDiagnosticsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SAMLCertificateDiagnostics
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetTenantSamlDiagnosticsResponse) GetJSON200() *SAMLCertificateDiagnostics {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetTenantSamlDiagnosticsResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetTenantSamlDiagnosticsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetTenantSamlDiagnosticsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetTenantSamlDiagnosticsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetTenantSamlDiagnosticsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // GetAdminAnalyticsWithResponse performs a GET /api/v1/admin/analytics (the `GetAdminAnalytics` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -17997,6 +18121,19 @@ func (c *ClientWithResponses) CreateTenantApiKeysWithResponse(ctx context.Contex
 		return nil, err
 	}
 	return ParseCreateTenantApiKeysResponse(rsp)
+}
+
+// GetTenantSamlDiagnosticsWithResponse Read configured SAML certificate and metadata expiry dates for one tenant
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /internal/v1/tenants/{id}/saml-diagnostics (the `GetTenantSamlDiagnostics` operationId).
+func (c *ClientWithResponses) GetTenantSamlDiagnosticsWithResponse(ctx context.Context, id ResourceID, reqEditors ...RequestEditorFn) (*GetTenantSamlDiagnosticsResponse, error) {
+	rsp, err := c.GetTenantSamlDiagnostics(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetTenantSamlDiagnosticsResponse(rsp)
 }
 
 // ParseGetAdminAnalyticsResponse parses an HTTP response from a GetAdminAnalyticsWithResponse call
@@ -21551,6 +21688,39 @@ func ParseCreateTenantApiKeysResponse(rsp *http.Response) (*CreateTenantApiKeysR
 			return nil, err
 		}
 		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetTenantSamlDiagnosticsResponse parses an HTTP response from a GetTenantSamlDiagnosticsWithResponse call
+func ParseGetTenantSamlDiagnosticsResponse(rsp *http.Response) (*GetTenantSamlDiagnosticsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetTenantSamlDiagnosticsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SAMLCertificateDiagnostics
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest Error
